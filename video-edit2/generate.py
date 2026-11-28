@@ -4,7 +4,8 @@ import json, html, shutil, os  # noqa
 P = os.path.dirname(os.path.abspath(__file__))
 SFX_SRC = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".claude/skills/media-use/audio/assets/sfx")
 DUR = 39.05  # logo CapCut mulai 39.067
-HI = (11.0, 16.6)  # gambar karaktersheet bawaan video di dada: caption dinaikkan
+HI = (11.0, 16.6)
+HOOK = (1.25, 3.95)  # caption diganti animasi MANCUNG -> PESEK  # gambar karaktersheet bawaan video di dada: caption dinaikkan
 
 CY, MG, LM = (41, 240, 255), (255, 79, 216), (198, 255, 61)
 HEX = {CY: "#29f0ff", MG: "#ff4fd8", LM: "#c6ff3d"}
@@ -61,6 +62,10 @@ for gi, g in enumerate(groups):
     start = max(0.1, g[0][1] - 0.05)
     nxt = groups[gi + 1][0][1] - 0.05 if gi + 1 < len(groups) else DUR
     end = min(DUR, max(g[-1][2] + 0.15, start + 0.4), nxt)
+    if HOOK[0] <= start < HOOK[1]:
+        continue
+    if start < HOOK[0]:
+        end = min(end, HOOK[0])
     hi = " hi" if HI[0] <= start <= HI[1] else ""
     spans = " ".join(f'<span class="w{" kw" if keyof(t) else ""}" id="c{gi}w{wi}">{html.escape(t)}</span>' for wi, (t, s, e) in enumerate(g))
     cap_html.append(f'    <div id="cg{gi}" class="cg{hi} clip" data-start="{start:.2f}" data-duration="{end-start:.2f}" data-track-index="0">{spans}</div>')
@@ -105,6 +110,7 @@ IC = {
     "id": f'<svg {SV} width="46" height="46"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><circle cx="8.5" cy="11" r="2.2"/><path d="M5.5 16c.6-1.6 1.7-2.4 3-2.4s2.4.8 3 2.4M14.5 10h4M14.5 13.5h3"/></svg>',
     "chat": f'<svg {SV} width="46" height="46"><path d="M4 5.5h16v10H10l-4.5 3.5v-3.5H4z"/><path d="M8 9.5h8M8 12.5h5"/></svg>',
     "user": f'<svg {SV} width="46" height="46"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5M17.5 14v6M14.5 17h6"/></svg>',
+    "pill": f'<svg {SV} width="46" height="46"><g transform="rotate(-35 12 12)"><rect x="3" y="8" width="18" height="8" rx="4"/><path d="M12 8.6v6.8"/></g></svg>',
     "chk": f'<svg {SV} width="34" height="34" stroke-width="2.4"><circle cx="12" cy="12" r="9.5"/><path d="M7.5 12.5l3 3 6-6.5"/></svg>',
 }
 def card_vars(c):
@@ -112,7 +118,8 @@ def card_vars(c):
 
 # (id, start, end, kelas, warna, isi, arah masuk)
 items = [
-    ("k1", 6.35, 9.75, "card top", LM, f'{IC["id"]}<div class="tx"><small>Obatnya</small><b>Karaktersheet</b></div>', "y"),
+    ("h2", 4.1, 6.15, "card top pillc", LM, f'{IC["pill"]}<div class="tx"><b>Ada obatnya!</b></div>', "y"),
+    ("k1", 6.35, 9.75, "card top", LM, f'{IC["id"]}<div class="tx"><small>Namanya</small><b>Karaktersheet</b></div>', "y"),
     ("k2", 9.95, 11.25, "card side left", MG, '<div class="tx"><small>Karaktersheet =</small><b>KTP-nya karakter</b></div>', "xl"),
     ("k3", 13.3, 16.6, "card top chips", CY, f'<span class="chip" id="k3a">{IC["chk"]}Depan</span><span class="chip" id="k3b">{IC["chk"]}Samping</span><span class="chip" id="k3c">{IC["chk"]}Baju</span>', "y"),
     ("s1", 16.7, 19.9, "sign", LM, '<small>AI tahu persis</small><b>WAJAH KONSISTEN</b>', "s"),
@@ -123,6 +130,32 @@ items = [
     ("k7", 36.25, DUR, "card top", MG, f'{IC["user"]}<div class="tx"><b>Follow dulu</b><small>biar gak kelewatan tips</small></div>', "y"),
 ]
 c_html, c_js = [], []
+SPLIT = "-8px 0 0 rgba(41,240,255,0.9), 8px 0 0 rgba(255,79,216,0.9), 0 0 16px rgba(255,79,216,0.7), 0 0 32px rgba(255,79,216,0.4)"
+c_html += [
+    f'    <div id="h0" class="sign hook clip" style="{card_vars(MG)}" data-start="0" data-duration="3.90" data-track-index="0"><b class="mid">WAJAH AI <em>BERUBAH?!</em></b></div>',
+    '    <div id="hm" class="morph clip" data-start="1.25" data-duration="2.67" data-track-index="1"><small id="hml">Hidung Ujang</small><div class="mrow">'
+    '<div class="mwrap"><span id="hm1" class="mw cy">MANCUNG<i id="hstrike" class="strike"></i></span></div>'
+    '<div class="mwrap"><span id="hm2" class="mw mg">PESEK?!</span></div></div></div>',
+    '    <div id="hf" class="flash clip" data-start="2.15" data-duration="0.40" data-track-index="2"></div>',
+]
+c_js += [
+    # judul sudah menyala di frame 0 (thumbnail), lalu kedip neon singkat
+    *[f'    tl.set("#h0", {{opacity:{o}}}, {t});' for t, o in ((0.35, 0.3), (0.40, 1), (0.46, 0.45), (0.50, 1))],
+    '    tl.to("#h0 b", {opacity:0.84, duration:0.4, ease:"sine.inOut", yoyo:true, repeat:3}, 1.0);',
+    '    tl.to("#h0", {opacity:0, y:-10, duration:0.3, ease:"power2.in"}, 3.58);',
+    '    tl.fromTo("#hml", {opacity:0, y:10}, {opacity:1, y:0, duration:0.2, ease:"power2.out"}, 1.25);',
+    '    tl.fromTo("#hm1", {opacity:0, scale:0.7}, {opacity:1, scale:1, duration:0.22, ease:"back.out(2.4)"}, 1.30);',
+    '    tl.fromTo("#hstrike", {scaleX:0}, {scaleX:1, duration:0.14, ease:"power2.out"}, 2.04);',
+    *[f'    tl.set("#hm1", {{x:{x}}}, {t});' for t, x in ((2.12, 10), (2.15, -12), (2.18, 6))],
+    '    tl.set("#hm1", {opacity:0}, 2.20);',
+    '    tl.fromTo("#hm2", {opacity:0, scale:1.5}, {opacity:1, scale:1, duration:0.24, ease:"back.out(1.8)"}, 2.20);',
+    f'    tl.fromTo("#hm2", {{textShadow:"{SPLIT}"}}, {{textShadow:"{kglow(MG)}", duration:0.35, ease:"power2.out"}}, 2.20);',
+    *[f'    tl.set("#hm2", {{x:{x}}}, {t});' for t, x in ((2.46, -8), (2.50, 6), (2.54, 0))],
+    f'    tl.to("#hm2", {{textShadow:"{kglow(MG, 1.45)}", duration:0.35, ease:"sine.inOut", yoyo:true, repeat:1}}, 2.9);',
+    '    tl.to("#hm", {opacity:0, duration:0.2, ease:"power2.in"}, 3.72);',
+    '    tl.fromTo("#hf", {opacity:0}, {opacity:0.24, duration:0.06, ease:"none"}, 2.18);',
+    '    tl.to("#hf", {opacity:0, duration:0.25, ease:"power2.out"}, 2.24);',
+]
 for cid, s, e, cls, col, inner, way in items:
     c_html.append(f'    <div id="{cid}" class="{cls} clip" style="{card_vars(col)}" data-start="{s:.2f}" data-duration="{e-s:.2f}" data-track-index="0">{inner}</div>')
     frm = {"y": "{y:18}", "xr": "{x:40}", "xl": "{x:-40}", "s": "{scale:0.9}"}[way]
@@ -170,6 +203,20 @@ open(f"{P}/compositions/cards.html", "w").write(f"""<template>
     .sign b {{ display:block; font-size:72px; font-weight:900; letter-spacing:0.02em; color:#fff; line-height:1.05;
       text-shadow:0 0 4px var(--c), 0 0 12px var(--c), 0 0 28px var(--g1), 0 0 52px var(--g2), 0 3px 10px rgba(0,0,0,0.6); }}
     .sign b.big {{ font-size:132px; letter-spacing:0.08em; }}
+    .sign.hook {{ top:292px; padding:12px 0 14px; }}
+    .sign b.mid {{ font-size:60px; }}
+    .sign b em {{ font-style:normal; color:#ffb8ee; }}
+    .pillc {{ left:300px; width:480px; justify-content:center; }}
+    .morph {{ position:absolute; left:110px; right:192px; bottom:700px; text-align:center; font-family:'Inter',sans-serif; overflow:visible; }}
+    .morph small {{ display:block; font-size:40px; font-weight:800; color:#fff; text-shadow:0 2px 8px rgba(0,0,0,0.9); margin-bottom:2px; }}
+    .mrow {{ position:relative; height:116px; }}
+    .mwrap {{ position:absolute; left:0; right:0; top:0; text-align:center; }}
+    .mw {{ display:inline-block; position:relative; font-size:100px; font-weight:900; line-height:1.1; letter-spacing:0.03em; }}
+    .mw.cy {{ color:#e9fdff; text-shadow:{kglow(CY)}; }}
+    .mw.mg {{ color:#ffe3f8; opacity:0; text-shadow:{kglow(MG)}; }}
+    .strike {{ position:absolute; left:-4%; right:-4%; top:50%; height:10px; margin-top:-5px; border-radius:5px; background:#ff4fd8;
+      box-shadow:0 0 10px #ff4fd8, 0 0 24px rgba(255,79,216,0.7); transform-origin:0 50%; }}
+    .flash {{ position:absolute; inset:0; opacity:0; background:radial-gradient(circle at 50% 58%, rgba(255,79,216,0.6), rgba(255,79,216,0) 70%); }}
   </style>
   <div id="root" data-composition-id="cards" data-width="1080" data-height="1920">
 {chr(10).join(c_html)}
@@ -184,8 +231,9 @@ open(f"{P}/compositions/cards.html", "w").write(f"""<template>
 
 # ---------------- kamera: zoom & geser ----------------
 cam = [  # (waktu, durasi, scale, x, ease)
-    (0.0, 3.2, 1.08, 0, "sine.inOut"),
-    (3.95, 0.9, 1.2, 0, "power2.inOut"),
+    (0.0, 1.2, 1.03, None, "power2.out"),
+    (1.2, 2.6, 1.08, None, "sine.inOut"),
+    (3.95, 0.9, 1.15, 0, "power2.inOut"),
     (5.9, 0.6, 1.0, 0, "power2.inOut"),
     (9.55, 0.55, 1.4, 170, "power2.inOut"),
     (10.95, 0.5, 1.0, 0, "power2.inOut"),
@@ -199,16 +247,17 @@ cam = [  # (waktu, durasi, scale, x, ease)
     (33.65, 0.6, 1.0, 0, "power2.inOut"),
     (36.2, 2.6, 1.2, 0, "sine.inOut"),
 ]
-cam_js = "\n".join(f'      tl.to("#cam", {{scale:{s}, x:{x}, duration:{d}, ease:"{e}"}}, {t});' for t, d, s, x, e in cam)
+cam_js = "\n".join(f'      tl.to("#cam", {{scale:{s},{"" if x is None else f" x:{x},"} duration:{d}, ease:"{e}"}}, {t});' for t, d, s, x, e in cam)
+cam_js += "\n" + "\n".join(f'      tl.set("#cam", {{x:{x}}}, {t});' for t, x in ((2.20, 10), (2.24, -9), (2.28, 6), (2.32, 0)))
 
 # ---------------- SFX (pustaka bawaan skill) ----------------
-PEAK = {"pop": 0.119, "click-soft": 0.072, "whoosh": 0.162, "whoosh-short": 0.162, "glitch-3": 0.455,
+PEAK = {"impact-bass-1": 0.073, "pop": 0.119, "click-soft": 0.072, "whoosh": 0.162, "whoosh-short": 0.162, "glitch-3": 0.455,
         "glitch-1": 0.82, "ping": 0.323, "chime": 0.416, "sparkle": 0.025}
 VOL = {"pop": 0.6, "click-soft": 0.8, "whoosh": 0.36, "whoosh-short": 0.32, "glitch-3": 1.5,
-       "glitch-1": 0.3, "ping": 0.85, "chime": 0.6, "sparkle": 0.35, "riser": 0.3}
-LEN = {"glitch-3": 0.9, "glitch-1": 1.4, "chime": 1.6, "ping": 1.0, "sparkle": 1.2, "pop": 0.72, "click-soft": 0.37, "whoosh": 0.57, "whoosh-short": 0.57}
+       "glitch-1": 0.25, "ping": 0.85, "chime": 0.6, "sparkle": 0.35, "riser": 0.3, "impact-bass-1": 0.15}
+LEN = {"impact-bass-1": 1.3, "glitch-3": 0.9, "glitch-1": 1.4, "chime": 1.6, "ping": 1.0, "sparkle": 1.2, "pop": 0.72, "click-soft": 0.37, "whoosh": 0.57, "whoosh-short": 0.57}
 cues = [  # (efek, waktu visual)
-    ("pop", 2.04), ("whoosh-short", 4.0), ("glitch-3", 6.4), ("ping", 6.4),
+    ("pop", 1.30), ("impact-bass-1", 2.20), ("glitch-1", 2.20), ("sparkle", 4.12), ("whoosh-short", 4.0), ("glitch-3", 6.4), ("ping", 6.4),
     ("whoosh", 9.65), ("glitch-3", 9.97), ("whoosh-short", 11.0), ("glitch-3", 13.3),
     ("pop", 13.94), ("click-soft", 14.67), ("pop", 15.85), ("sparkle", 16.72),
     ("whoosh-short", 19.25), ("pop", 20.52), ("glitch-3", 21.5), ("glitch-1", 25.5),
@@ -232,6 +281,7 @@ for n, (fx, t) in enumerate(cues):
     d = LEN.get(fx, 0.7)
     events.append((s, d, fx, f"sfx{n}", ""))
 # riser halus: bagian naik dari file (detik 1.0-3.3), puncaknya jatuh di "Selesai."
+events.append((0.0, 0.7, "glitch-3", "sfxh0", ' data-media-start="0.1"'))  # dengung neon judul, puncak ~0.35 s
 events.append((27.24, 2.3, "riser", "sfxriser", ' data-media-start="1.0" data-fade-out="0.25"'))
 for s, d, fx, aid, extra in sorted(events):
     d = min(d, DUR - s)
@@ -265,7 +315,7 @@ open(f"{P}/index.html", "w").write(f"""<!doctype html>
     </div>
     <script>
       const tl = gsap.timeline({{ paused: true }});
-      tl.set("#cam", {{ transformOrigin: "50% 35%", scale: 1, x: 0 }}, 0);
+      tl.set("#cam", {{ transformOrigin: "50% 35%", scale: 1.1, x: 0 }}, 0);
 {cam_js}
       window.__timelines["main"] = tl;
       tl.seek(0);
