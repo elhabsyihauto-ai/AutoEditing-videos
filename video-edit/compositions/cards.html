@@ -1,0 +1,58 @@
+<template>
+  <style>
+    #root { position:absolute; inset:0; }
+    .card { position:absolute; top:300px; left:50%; margin-left:-340px; width:680px; min-height:116px; padding:22px 34px;
+      display:flex; align-items:center; gap:22px; border-radius:34px; color:#fff; font-family:'Inter',sans-serif;
+      background:rgba(15,16,22,.74); border:1.5px solid rgba(255,255,255,.2);
+      backdrop-filter:blur(22px); -webkit-backdrop-filter:blur(22px); box-shadow:0 10px 40px rgba(0,0,0,.45); }
+    .tx { display:flex; flex-direction:column; gap:2px; }
+    .tx b { font-size:46px; font-weight:900; letter-spacing:-0.02em; line-height:1.1; }
+    .tx small { font-size:28px; font-weight:700; color:rgba(255,255,255,.62); line-height:1.15; }
+    .step { flex:none; width:64px; height:64px; border-radius:50%; background:#fff; color:#111; font-weight:900; font-size:38px;
+      display:flex; align-items:center; justify-content:center; }
+    .chipscard { width:700px; margin-left:-350px; padding:20px 24px; }
+    .chips { display:flex; gap:20px; width:100%; justify-content:space-between; }
+    .chip { display:flex; align-items:center; gap:10px; font-size:38px; font-weight:900; }
+  </style>
+  <div id="root" data-composition-id="cards" data-width="1080" data-height="1920">
+      <div id="k1" class="card clip" data-start="6.20" data-duration="3.70" data-track-index="0"><svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><circle cx="8.5" cy="11" r="2.2"/><path d="M5.5 16c.6-1.6 1.7-2.4 3-2.4s2.4.8 3 2.4M14.5 10h4M14.5 13.5h3"/></svg><div class="tx"><small>Obatnya</small><b>Karaktersheet</b></div></div>
+      <div id="k2" class="card clip" data-start="10.05" data-duration="2.40" data-track-index="0"><svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><circle cx="8.5" cy="11" r="2.2"/><path d="M5.5 16c.6-1.6 1.7-2.4 3-2.4s2.4.8 3 2.4M14.5 10h4M14.5 13.5h3"/></svg><div class="tx"><small>Karaktersheet itu</small><b>KTP-nya karakter</b></div></div>
+      <div id="k3" class="card chipscard clip" data-start="13.30" data-duration="3.25" data-track-index="0"><div class="chips"><span class="chip" id="k3a"><svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="#7fe3c4" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5" stroke="rgba(255,255,255,.35)"/><path d="M7.5 12.5l3 3 6-6.5"/></svg>Depan</span><span class="chip" id="k3b"><svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="#7fe3c4" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5" stroke="rgba(255,255,255,.35)"/><path d="M7.5 12.5l3 3 6-6.5"/></svg>Samping</span><span class="chip" id="k3c"><svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="#7fe3c4" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5" stroke="rgba(255,255,255,.35)"/><path d="M7.5 12.5l3 3 6-6.5"/></svg>Baju</span></div></div>
+      <div id="k4" class="card clip" data-start="21.45" data-duration="3.90" data-track-index="0"><div class="step">1</div><div class="tx"><b>Foto wajah jelas</b><small>terang, tanpa filter</small></div></div>
+      <div id="k5" class="card clip" data-start="25.40" data-duration="1.95" data-track-index="0"><div class="step">2</div><div class="tx"><b>Masukin ke Flow</b></div></div>
+      <div id="k6" class="card clip" data-start="27.40" data-duration="1.90" data-track-index="0"><div class="step">3</div><div class="tx"><b>Minta karaktersheet</b></div></div>
+      <div id="k7" class="card clip" data-start="33.85" data-duration="2.30" data-track-index="0"><svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5h16v10H10l-4.5 3.5v-3.5H4z"/><path d="M8 9.5h8M8 12.5h5"/></svg><div class="tx"><b>Prompt lengkap</b><small>ada di komentar</small></div></div>
+      <div id="k8" class="card clip" data-start="36.25" data-duration="3.05" data-track-index="0"><svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5M17.5 14v6M14.5 17h6"/></svg><div class="tx"><b>Follow dulu</b><small>biar gak kelewatan tips</small></div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#k1", {opacity:0, y:-26, scale:.94}, {opacity:1, y:0, scale:1, duration:0.4, ease:"power2.out"}, 6.20);
+    tl.to("#k1", {opacity:0, y:-12, duration:0.35, ease:"power2.in"}, 9.55);
+    tl.set("#k1", {opacity:0}, 9.90);
+    tl.fromTo("#k2", {opacity:0, y:-26, scale:.94}, {opacity:1, y:0, scale:1, duration:0.4, ease:"power2.out"}, 10.05);
+    tl.to("#k2", {opacity:0, y:-12, duration:0.35, ease:"power2.in"}, 12.10);
+    tl.set("#k2", {opacity:0}, 12.45);
+    tl.fromTo("#k3", {opacity:0, y:-26, scale:.94}, {opacity:1, y:0, scale:1, duration:0.4, ease:"power2.out"}, 13.30);
+    tl.to("#k3", {opacity:0, y:-12, duration:0.35, ease:"power2.in"}, 16.20);
+    tl.set("#k3", {opacity:0}, 16.55);
+    tl.fromTo("#k4", {opacity:0, y:-26, scale:.94}, {opacity:1, y:0, scale:1, duration:0.4, ease:"power2.out"}, 21.45);
+    tl.to("#k4", {opacity:0, y:-12, duration:0.35, ease:"power2.in"}, 25.00);
+    tl.set("#k4", {opacity:0}, 25.35);
+    tl.fromTo("#k5", {opacity:0, y:-26, scale:.94}, {opacity:1, y:0, scale:1, duration:0.4, ease:"power2.out"}, 25.40);
+    tl.to("#k5", {opacity:0, y:-12, duration:0.35, ease:"power2.in"}, 27.00);
+    tl.set("#k5", {opacity:0}, 27.35);
+    tl.fromTo("#k6", {opacity:0, y:-26, scale:.94}, {opacity:1, y:0, scale:1, duration:0.4, ease:"power2.out"}, 27.40);
+    tl.to("#k6", {opacity:0, y:-12, duration:0.35, ease:"power2.in"}, 28.95);
+    tl.set("#k6", {opacity:0}, 29.30);
+    tl.fromTo("#k7", {opacity:0, y:-26, scale:.94}, {opacity:1, y:0, scale:1, duration:0.4, ease:"power2.out"}, 33.85);
+    tl.to("#k7", {opacity:0, y:-12, duration:0.35, ease:"power2.in"}, 35.80);
+    tl.set("#k7", {opacity:0}, 36.15);
+    tl.fromTo("#k8", {opacity:0, y:-26, scale:.94}, {opacity:1, y:0, scale:1, duration:0.4, ease:"power2.out"}, 36.25);
+    tl.to("#k8", {opacity:0, y:-12, duration:0.35, ease:"power2.in"}, 38.95);
+    tl.set("#k8", {opacity:0}, 39.30);
+    tl.fromTo("#k3a", {opacity:.35}, {opacity:1, duration:0.25, ease:"power2.out"}, 13.67);
+    tl.fromTo("#k3b", {opacity:.35}, {opacity:1, duration:0.25, ease:"power2.out"}, 14.67);
+    tl.fromTo("#k3c", {opacity:.35}, {opacity:1, duration:0.25, ease:"power2.out"}, 15.85);
+    window.__timelines["cards"] = tl;
+  </script>
+</template>
