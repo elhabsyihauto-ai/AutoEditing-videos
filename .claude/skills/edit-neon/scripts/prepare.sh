@@ -17,7 +17,7 @@ sed -i "s/\"name\": \"[^\"]*\"/\"name\": \"$PROJ\"/" package.json
 [ -f meta.json ] || printf '{\n  "id": "%s",\n  "name": "%s",\n  "createdAt": "%s"\n}\n' "$PROJ" "$PROJ" "$(date -u +%FT%TZ)" > meta.json
 
 ffprobe -v error -show_entries format=duration:stream=codec_type,width,height,r_frame_rate -of compact "$VIDEO"
-ffmpeg -v error -y -i "$VIDEO" -c:v libx264 -crf 16 -preset medium -g 24 -pix_fmt yuv420p -c:a aac -b:a 192k -ar 48000 assets/source.mp4
+ffmpeg -v error -y -i "$VIDEO" -r 30 -c:v libx264 -crf 16 -preset medium -g 24 -pix_fmt yuv420p -c:a aac -b:a 192k -ar 48000 assets/source.mp4
 node "$ROOT/.claude/skills/hyperframes/scripts/plugin-cli.mjs" transcribe assets/source.mp4 --model small --language id 2>&1 | grep -i transcrib || true
 
 echo "== KATA [mulai-selesai]"
