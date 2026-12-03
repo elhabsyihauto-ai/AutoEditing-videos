@@ -293,7 +293,7 @@ cam_js += "\n" + "\n".join(f'      tl.set("#cam", {{x:{x}}}, {t});' for t, x in 
 # ---------------- SFX (pustaka bawaan skill), pelan ----------------
 PEAK = {"impact-bass-1": 0.073, "pop": 0.119, "click-soft": 0.072, "whoosh": 0.162, "whoosh-short": 0.162, "glitch-3": 0.455,
         "glitch-1": 0.82, "ping": 0.323, "chime": 0.416, "sparkle": 0.025}
-VOL = {"pop": 0.6, "click-soft": 0.8, "whoosh": 0.36, "whoosh-short": 0.32, "glitch-3": 1.5,
+VOL = {"pop": 0.6, "click-soft": 0.8, "whoosh": 0.36, "whoosh-short": 0.32, "glitch-3": 1.2,
        "glitch-1": 0.25, "ping": 0.85, "chime": 0.6, "sparkle": 0.35, "impact-bass-1": 0.11}
 VOLK = 0.4  # SFX jauh di bawah dialog
 VOL = {k: round(v * VOLK, 3) for k, v in VOL.items()}
