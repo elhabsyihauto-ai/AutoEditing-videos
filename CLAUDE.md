@@ -29,6 +29,7 @@ Proyek ini mengedit video vertikal 9:16 (TikTok/Reels) dengan skill HyperFrames 
 10. Istilah: tulis **Karaktersheet** (satu kata), **Flow**, **Prompt lengkapnya**; whisper sering salah ("Charactershit", "Proplengkapnya") — koreksi otomatis di `generate.py`.
 11. Nama file hasil yang dipilih pemilik: `penjelasan karakter sheet.mp4`.
 12. **Efek favorit pemilik: teks neon besar di belakang kepala karakter** (karakter tetap utuh di depan, via background removal). Pakai di 2–3 kata kunci tiap video; tulisan harus terbaca sekitar 60–70% (jangan lebih dari ±40% tertutup kepala), posisikan di atas kepala/bahu dan ukur dari snapshot.
+14. **Efek di belakang kepala: badan tidak boleh hilang.** Background removal sering gagal di bagian bawah (lengan, meja, baju putih). Latar neon gelap hanya di kepala–bahu dan memudar ke video asli (mask `.bgrad` di `generate.py`), sehingga badan/tangan/mic/meja selalu dari video asli. Selalu cek snapshot bagian bawah frame.
 13. Alur kerja: transkrip → tabel rencana per 3 detik → **tunggu persetujuan** → edit → render → periksa frame (tiap ~3 s) + ukur audio → kirim file.
 
 ## Catatan teknis (sesi cloud ini)
