@@ -16,6 +16,9 @@ Proyek ini mengedit video vertikal 9:16 (TikTok/Reels) dengan skill HyperFrames 
   - Ada dip-to-black bawaan di 9.8–10.3 / 19.8–20.3 / 29.8–30.3 s: jangan taruh efek di belakang kepala melewati dip.
 - `video-edit3/` = transkrip video "nafkah keluarga" (belum diedit; pemilik memilih video lain).
 
+## Skill gaya edit (TERKUNCI)
+Untuk setiap video baru pakai skill **`edit-neon`** (`.claude/skills/edit-neon/`): alur kerja, aturan gaya, template `generate.py`, dan skrip `prepare.sh` / `cutouts.sh` / `check_render.py`. Pemilik menyetujui gaya ini ("sudah sangat bagus") — jangan ubah gaya tanpa diminta.
+
 ## Preferensi & koreksi dari pemilik (WAJIB diikuti di edit berikutnya)
 1. **Tanpa B-roll**; ganti dengan kartu/teks neon animasi. Musik latar sudah ada di video: **jangan tambah musik**, hanya SFX.
 2. **Hook visual wajib ada di 0–5 detik** (judul neon sejak frame 0 + gerak/efek). Awal yang "hampa" tidak diterima.

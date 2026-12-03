@@ -1,0 +1,60 @@
+---
+name: edit-neon
+description: Gaya edit terkunci milik pemilik repo untuk video talking-head/podcast vertikal 9:16 (TikTok/Reels, konten dakwah/rumah tangga) - caption neon kata-per-kata, kartu neon gelap, teks neon raksasa di belakang kepala, zoom kamera, SFX pelan, tanpa B-roll/musik. Pakai setiap kali pemilik mengirim video lalu minta "edit", "editkan", "edit video ini", "pakai gaya biasa", atau menyebut gaya neon. Dibangun di atas HyperFrames.
+---
+
+# Gaya edit neon (terkunci)
+
+Gaya ini **sudah disetujui pemilik** ("sudah sangat bagus"). Ikuti persis; jangan ganti gaya, warna, atau tata letak
+kecuali pemilik minta. Bahasa kerja: **Bahasa Indonesia**, sederhana, pemilik awam teknis.
+
+Contoh hasil acuan: `video-edit4/` (video "suami muka masam") — `generate.py` di sana = template di `template/generate.py`.
+Muat juga skill `hyperframes` (kontrak render) sebelum mengubah komposisi.
+
+## Alur kerja (WAJIB urut)
+
+1. **Siapkan** (dari akar repo; `SCRATCH` = folder scratchpad sesi):
+   `SCRATCH=<scratchpad> bash .claude/skills/edit-neon/scripts/prepare.sh <video> video-editN`
+   Mencetak: kata + waktu, waktu dip/transisi, posisi peci per 0,5 s, dan lembar frame per detik (lihat gambarnya).
+   Commit transkrip (video tidak ikut: `.gitignore`).
+2. **Tabel rencana per ±3 detik** (Detik | Ucapan | Visual | SFX) + transkrip terkoreksi + nama file hasil.
+   Usulkan 3 kata untuk teks di belakang kepala. **Tunggu persetujuan pemilik** sebelum mengedit.
+3. **Cutout** untuk 3 momen teks-di-belakang-kepala (di background, ~1 menit per 2 detik):
+   `cd video-editN && bash ../.claude/skills/edit-neon/scripts/cutouts.sh a:<mulai>:<durasi> b:... c:...`
+4. **Isi `generate.py`** di bagian bertanda `# >>> PER VIDEO`, lalu `python3 generate.py` dan
+   `node ../.claude/skills/hyperframes/scripts/plugin-cli.mjs check` (env: `NODE_USE_ENV_PROXY=1 NODE_EXTRA_CA_CERTS=/root/.ccr/ca-bundle.crt NODE_NO_WARNINGS=1`).
+5. **Snapshot** (`snapshot --at ...` tiap ~3 s + tiap momen efek) dan lihat semua gambarnya. Cek terutama: kartu tidak
+   menyentuh peci, teks belakang kepala terbaca, **badan/tangan/mic/meja utuh** di momen cutout, subtitle terbaca.
+6. **Render**: `render -o "../hasil/<nama>.mp4" --quality delivery --skill=hyperframes` (background).
+7. **Periksa**: `python3 ../.claude/skills/edit-neon/scripts/check_render.py "../hasil/<nama>.mp4" <scratch>/render.png`
+   — semua SFX ≥ 10 dB di bawah dialog; lihat lembar frame. Gagal → perbaiki, render ulang.
+8. Kirim file ke pemilik, commit + push proyek, catat status di `CLAUDE.md` akar.
+
+## Aturan gaya (sudah dikunci di template)
+
+- **Tanpa B-roll, tanpa musik** (musik sudah di video). Hanya SFX dari `media-use/audio/assets/sfx`, `VOLK = 0.4`.
+- **Hook 0–4 s**: judul neon (kartu `sign hook`) tampil sejak frame 0, kedip neon, kata kunci magenta berdenyut,
+  garis bawah lime; kamera push-in pelan.
+- **Perubahan visual ≤ 3 s**, jenis perubahan tidak sama > 2× berturut-turut (kartu, centang/silang, coret, glitch, zoom, teks belakang kepala).
+- **Caption**: kata-per-kata, 3–5 kata, `bottom: 640px`, kata kunci berwarna + pop (`KEY`), dalam pil gelap
+  semi-transparan `.bx` (wajib: baju/latar putih membuat teks putih tak terbaca).
+- **Neon**: hanya cyan `#29f0ff`, magenta `#ff4fd8`, lime `#c6ff3d`; kartu gelap `rgba(8,10,20,.76)` + tepi menyala; Inter 900.
+- **Kartu di atas kepala, tidak menyentuh peci/rambut.** Ukur peci dari `prepare.sh`: kartu top 96 px bila peci ≥ 210 px;
+  bila kepala lebih rendah (peci ≥ 350) boleh turun sampai ~226 px. Sisakan ≥ 30 px.
+- **Kamera**: hanya zoom (≤ 1.10–1.12) dengan easing; `transformOrigin` setinggi peci (mis. `50% 17%`) supaya kepala
+  tidak naik ke kartu; tanpa geser x (tepi hitam). Getar x kecil hanya untuk momen glitch.
+- **Teks neon di belakang kepala (efek favorit)**: 2–3 kata per video, huruf besar + `?` bila pertanyaan, ukuran
+  ~185–215 px (jangan terpotong tepi), ditutup kepala ≤ 40%. Latar gradien gelap `.bgrad` **hanya kepala–bahu**,
+  memudar ke video asli (mask 920→1250 px) — badan/tangan/meja selalu dari video asli (cutout sering gagal di bawah).
+  Jangan melewati dip/transisi bawaan video.
+- **Teks belakang kepala & kartu tidak tampil bersamaan.** Caption tetap tampil.
+- **Koreksi istilah** di `FIX` (whisper: "diluar"→"di luar", "mesjid"→"masjid", "Saidah"→"Sayyidah", "rumah tanggur"→"rumah tangga", dll.).
+- Logo CapCut di akhir (bila ada) dipotong dengan memperpendek `DUR`. Fade/dip bawaan video dibiarkan.
+- Nama file hasil = judul video yang disetujui pemilik, di `hasil/` (tidak di-commit).
+
+## Pola kartu yang tersedia di template
+
+`card top` (ikon + judul + sub), `card top chips` (3 label dengan centang menyala per kata), `chips two` + `.st`
+(silang + coret: "bukan ini, bukan itu"), `pillc` (label pendek), `sign` (kata besar dicoret + getar), `follow`
+(ajakan follow berdenyut di akhir), kartu jatuh-glitch (`k1`: pujian runtuh saat kalimat berbalik), kata menyala di dalam kartu (`.hl`).
+Ikon SVG di `IC` (chk, x, quote, home, hand, smile, user) — tambah ikon garis sederhana bila perlu; jangan emoji.
