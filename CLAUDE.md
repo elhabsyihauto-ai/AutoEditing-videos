@@ -9,6 +9,12 @@ Proyek ini mengedit video vertikal 9:16 (TikTok/Reels) dengan skill HyperFrames 
   - Fitur sudah jadi: caption kata-per-kata dengan neon, kartu neon, zoom/geser kamera, SFX, hook visual 0–6 s (MANCUNG→PESEK), teks neon di belakang karakter (KARAKTERSHEET, FLOW) + latar gradien neon via background removal.
   - Hasil render disimpan di `hasil/` (tidak di-commit). Video, render, dan potongan `.webm` masuk `.gitignore` (video pribadi pemilik).
 - `video-edit/` = proyek pertama (subtitle + kartu sederhana).
+- `video-edit4/` = video "suami muka masam" (39.7 s, ustad podcast, latar putih). Dihasilkan `video-edit4/generate.py`; hasil `hasil/suami muka masam.mp4`.
+  - Teks di belakang kepala: SENYUM? / RUMAH? / BANTU? (cutout `assets/cut-{a,b,c}.webm` dari potongan 7.7/22.4/33.6 s).
+  - Latar putih + baju putih: subtitle diberi pil gelap semi-transparan (`.bx`) agar terbaca; teks neon di belakang kepala selalu pakai latar gradien gelap.
+  - Kepala tinggi (peci top 210–360 px): kartu top 96 px, kamera `transformOrigin 50% 17%` (titik tumpu dekat peci) supaya zoom tidak menaikkan kepala.
+  - Ada dip-to-black bawaan di 9.8–10.3 / 19.8–20.3 / 29.8–30.3 s: jangan taruh efek di belakang kepala melewati dip.
+- `video-edit3/` = transkrip video "nafkah keluarga" (belum diedit; pemilik memilih video lain).
 
 ## Preferensi & koreksi dari pemilik (WAJIB diikuti di edit berikutnya)
 1. **Tanpa B-roll**; ganti dengan kartu/teks neon animasi. Musik latar sudah ada di video: **jangan tambah musik**, hanya SFX.
