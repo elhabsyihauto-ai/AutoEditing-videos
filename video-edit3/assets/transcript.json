@@ -1,0 +1,440 @@
+[
+  {
+    "text": "Uang",
+    "start": 0.1,
+    "end": 0.41,
+    "id": "w0"
+  },
+  {
+    "text": "belanja,",
+    "start": 0.41,
+    "end": 1.36,
+    "id": "w1"
+  },
+  {
+    "text": "jajan",
+    "start": 1.36,
+    "end": 1.88,
+    "id": "w2"
+  },
+  {
+    "text": "anak,",
+    "start": 1.88,
+    "end": 2.51,
+    "id": "w3"
+  },
+  {
+    "text": "bayar",
+    "start": 2.51,
+    "end": 3.04,
+    "id": "w4"
+  },
+  {
+    "text": "sekolah,",
+    "start": 3.04,
+    "end": 3.98,
+    "id": "w5"
+  },
+  {
+    "text": "jangan",
+    "start": 4.03,
+    "end": 4.4,
+    "id": "w6"
+  },
+  {
+    "text": "dianggap",
+    "start": 4.4,
+    "end": 4.96,
+    "id": "w7"
+  },
+  {
+    "text": "beban,",
+    "start": 4.96,
+    "end": 5.34,
+    "id": "w8"
+  },
+  {
+    "text": "kata",
+    "start": 5.34,
+    "end": 6.16,
+    "id": "w9"
+  },
+  {
+    "text": "nabi,",
+    "start": 6.16,
+    "end": 7.14,
+    "id": "w10"
+  },
+  {
+    "text": "justru",
+    "start": 7.19,
+    "end": 7.57,
+    "id": "w11"
+  },
+  {
+    "text": "ini",
+    "start": 7.57,
+    "end": 7.82,
+    "id": "w12"
+  },
+  {
+    "text": "yang",
+    "start": 7.82,
+    "end": 8,
+    "id": "w13"
+  },
+  {
+    "text": "paling",
+    "start": 8,
+    "end": 8.24,
+    "id": "w14"
+  },
+  {
+    "text": "besar",
+    "start": 8.24,
+    "end": 8.56,
+    "id": "w15"
+  },
+  {
+    "text": "pahalanya.",
+    "start": 8.64,
+    "end": 9.42,
+    "id": "w16"
+  },
+  {
+    "text": "Nabi",
+    "start": 9.42,
+    "end": 10.4,
+    "id": "w17"
+  },
+  {
+    "text": "pernah",
+    "start": 10.4,
+    "end": 10.55,
+    "id": "w18"
+  },
+  {
+    "text": "menyebut",
+    "start": 10.55,
+    "end": 11.45,
+    "id": "w19"
+  },
+  {
+    "text": "empat",
+    "start": 11.45,
+    "end": 12.01,
+    "id": "w20"
+  },
+  {
+    "text": "dinar,",
+    "start": 12.01,
+    "end": 12.82,
+    "id": "w21"
+  },
+  {
+    "text": "satu",
+    "start": 12.82,
+    "end": 13.19,
+    "id": "w22"
+  },
+  {
+    "text": "buat",
+    "start": 13.19,
+    "end": 13.56,
+    "id": "w23"
+  },
+  {
+    "text": "di",
+    "start": 13.56,
+    "end": 13.62,
+    "id": "w24"
+  },
+  {
+    "text": "jalan",
+    "start": 13.73,
+    "end": 14.2,
+    "id": "w25"
+  },
+  {
+    "text": "Allah,",
+    "start": 14.23,
+    "end": 14.84,
+    "id": "w26"
+  },
+  {
+    "text": "satu",
+    "start": 14.84,
+    "end": 15.09,
+    "id": "w27"
+  },
+  {
+    "text": "buat",
+    "start": 15.09,
+    "end": 15.34,
+    "id": "w28"
+  },
+  {
+    "text": "memerdekakan",
+    "start": 15.34,
+    "end": 16.09,
+    "id": "w29"
+  },
+  {
+    "text": "budak,",
+    "start": 16.28,
+    "end": 16.56,
+    "id": "w30"
+  },
+  {
+    "text": "satu",
+    "start": 16.56,
+    "end": 16.85,
+    "id": "w31"
+  },
+  {
+    "text": "buat",
+    "start": 16.85,
+    "end": 17,
+    "id": "w32"
+  },
+  {
+    "text": "orang",
+    "start": 17.39,
+    "end": 17.5,
+    "id": "w33"
+  },
+  {
+    "text": "miskin,",
+    "start": 17.5,
+    "end": 18.1,
+    "id": "w34"
+  },
+  {
+    "text": "satu",
+    "start": 18.1,
+    "end": 18.47,
+    "id": "w35"
+  },
+  {
+    "text": "buat",
+    "start": 18.47,
+    "end": 18.76,
+    "id": "w36"
+  },
+  {
+    "text": "keluarga.",
+    "start": 18.84,
+    "end": 19.6,
+    "id": "w37"
+  },
+  {
+    "text": "Terus",
+    "start": 19.6,
+    "end": 20.6,
+    "id": "w38"
+  },
+  {
+    "text": "beliau",
+    "start": 20.6,
+    "end": 20.84,
+    "id": "w39"
+  },
+  {
+    "text": "bilang,",
+    "start": 20.84,
+    "end": 21.76,
+    "id": "w40"
+  },
+  {
+    "text": "yang",
+    "start": 21.76,
+    "end": 22.08,
+    "id": "w41"
+  },
+  {
+    "text": "paling",
+    "start": 22.08,
+    "end": 22.56,
+    "id": "w42"
+  },
+  {
+    "text": "besar",
+    "start": 22.56,
+    "end": 22.84,
+    "id": "w43"
+  },
+  {
+    "text": "pahalanya,",
+    "start": 23.04,
+    "end": 23.88,
+    "id": "w44"
+  },
+  {
+    "text": "yang",
+    "start": 23.88,
+    "end": 24.01,
+    "id": "w45"
+  },
+  {
+    "text": "kamu",
+    "start": 24.21,
+    "end": 24.53,
+    "id": "w46"
+  },
+  {
+    "text": "keluarkan",
+    "start": 24.63,
+    "end": 25.25,
+    "id": "w47"
+  },
+  {
+    "text": "buat",
+    "start": 25.29,
+    "end": 25.62,
+    "id": "w48"
+  },
+  {
+    "text": "keluargamu,",
+    "start": 25.62,
+    "end": 26.69,
+    "id": "w49"
+  },
+  {
+    "text": "lebih",
+    "start": 26.69,
+    "end": 27.17,
+    "id": "w50"
+  },
+  {
+    "text": "besar",
+    "start": 27.17,
+    "end": 27.4,
+    "id": "w51"
+  },
+  {
+    "text": "dari",
+    "start": 27.79,
+    "end": 28.03,
+    "id": "w52"
+  },
+  {
+    "text": "tiga",
+    "start": 28.03,
+    "end": 28.4,
+    "id": "w53"
+  },
+  {
+    "text": "yang",
+    "start": 28.4,
+    "end": 28.78,
+    "id": "w54"
+  },
+  {
+    "text": "lain.",
+    "start": 28.78,
+    "end": 29.2,
+    "id": "w55"
+  },
+  {
+    "text": "Jadi",
+    "start": 29.2,
+    "end": 29.95,
+    "id": "w56"
+  },
+  {
+    "text": "keluarkan",
+    "start": 29.95,
+    "end": 30.7,
+    "id": "w57"
+  },
+  {
+    "text": "dengan",
+    "start": 30.7,
+    "end": 30.87,
+    "id": "w58"
+  },
+  {
+    "text": "ikhlas,",
+    "start": 30.87,
+    "end": 31.55,
+    "id": "w59"
+  },
+  {
+    "text": "niatkan",
+    "start": 31.55,
+    "end": 32.15,
+    "id": "w60"
+  },
+  {
+    "text": "karena",
+    "start": 32.15,
+    "end": 32.68,
+    "id": "w61"
+  },
+  {
+    "text": "Allah,",
+    "start": 32.68,
+    "end": 33.29,
+    "id": "w62"
+  },
+  {
+    "text": "follow",
+    "start": 33.29,
+    "end": 33.82,
+    "id": "w63"
+  },
+  {
+    "text": "yah,",
+    "start": 33.82,
+    "end": 34.25,
+    "id": "w64"
+  },
+  {
+    "text": "insya",
+    "start": 34.51,
+    "end": 34.68,
+    "id": "w65"
+  },
+  {
+    "text": "Allah",
+    "start": 34.68,
+    "end": 35.12,
+    "id": "w66"
+  },
+  {
+    "text": "kita",
+    "start": 35.12,
+    "end": 35.47,
+    "id": "w67"
+  },
+  {
+    "text": "lanjut",
+    "start": 35.47,
+    "end": 35.79,
+    "id": "w68"
+  },
+  {
+    "text": "bahas",
+    "start": 35.98,
+    "end": 36.42,
+    "id": "w69"
+  },
+  {
+    "text": "rumah",
+    "start": 36.59,
+    "end": 36.86,
+    "id": "w70"
+  },
+  {
+    "text": "tangga",
+    "start": 36.86,
+    "end": 37.29,
+    "id": "w71"
+  },
+  {
+    "text": "berikutnya.",
+    "start": 37.64,
+    "end": 38.7,
+    "id": "w72"
+  }
+]
