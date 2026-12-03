@@ -14,6 +14,8 @@ Proyek ini mengedit video vertikal 9:16 (TikTok/Reels) dengan skill HyperFrames 
   - Latar putih + baju putih: subtitle diberi pil gelap semi-transparan (`.bx`) agar terbaca; teks neon di belakang kepala selalu pakai latar gradien gelap.
   - Kepala tinggi (peci top 210–360 px): kartu top 96 px, kamera `transformOrigin 50% 17%` (titik tumpu dekat peci) supaya zoom tidak menaikkan kepala.
   - Ada dip-to-black bawaan di 9.8–10.3 / 19.8–20.3 / 29.8–30.3 s: jangan taruh efek di belakang kepala melewati dip.
+- `video-edit5/` = video "beban nafkah" (38.85 s). Hasil `hasil/beban nafkah.mp4`. Tambahan disetujui: zoom in/out + pindah posisi + kartu samping. Teks belakang kepala: PAHALA! / KELUARGA / IKHLAS.
+  - Menunggu footage selipan dari pemilik (Google Flow) untuk 12.8–19.8 s: jalan Allah / memerdekakan budak / orang miskin / keluarga.
 - `video-edit3/` = transkrip video "nafkah keluarga" (belum diedit; pemilik memilih video lain).
 
 ## Skill gaya edit (TERKUNCI)

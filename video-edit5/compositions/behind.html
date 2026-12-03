@@ -1,0 +1,56 @@
+<template>
+  <style>
+    #root { position:absolute; inset:0; }
+    .bgrad { position:absolute; left:-320px; top:-320px; width:1720px; height:2560px; opacity:0;
+      background:radial-gradient(circle at 62% 30%, rgba(255,79,216,0.55), rgba(255,79,216,0) 42%),
+                 radial-gradient(circle at 25% 70%, rgba(41,240,255,0.45), rgba(41,240,255,0) 45%),
+                 linear-gradient(165deg, #0a0524 0%, #2a0a52 55%, #06223f 100%);
+      /* hanya kepala-bahu: memudar ke video asli (y 600-930 di kanvas) agar badan/tangan/meja selalu dari video asli */
+      -webkit-mask-image:linear-gradient(to bottom, #000 920px, transparent 1250px); mask-image:linear-gradient(to bottom, #000 920px, transparent 1250px); }
+    .bgrad i { position:absolute; left:0; right:0; height:3px; background:rgba(255,255,255,0.10); }
+    .big { position:absolute; left:0; right:0; text-align:center; font-family:'Inter',sans-serif; font-weight:900; opacity:0;
+      line-height:0.92; letter-spacing:0.02em; }
+    #bp { top:118px; font-size:190px; color:#ffe3f8; text-shadow:0 0 4px rgba(255,79,216,1), 0 0 14px rgba(255,79,216,0.9), 0 0 34px rgba(255,79,216,0.65), 0 0 70px rgba(255,79,216,0.4); }
+    #bk { top:200px; font-size:168px; color:#f3ffd0; text-shadow:0 0 4px rgba(198,255,61,1), 0 0 14px rgba(198,255,61,0.9), 0 0 34px rgba(198,255,61,0.65), 0 0 70px rgba(198,255,61,0.4); }
+    #bi { top:205px; font-size:220px; color:#e9fdff; text-shadow:0 0 4px rgba(41,240,255,1), 0 0 14px rgba(41,240,255,0.9), 0 0 34px rgba(41,240,255,0.65), 0 0 70px rgba(41,240,255,0.4); }
+  </style>
+  <div id="root" data-composition-id="behind" data-width="1080" data-height="1920">
+    <div id="gbp" class="bgrad clip" data-start="7.60" data-duration="2.12" data-track-index="0"><i style="top:760px"></i><i style="top:1010px"></i><i style="top:1260px"></i><i style="top:1510px"></i></div>
+    <div id="bp" class="big clip" data-start="7.62" data-duration="2.10" data-track-index="1">PAHALA!</div>
+    <div id="gbk" class="bgrad clip" data-start="25.40" data-duration="1.85" data-track-index="0"><i style="top:760px"></i><i style="top:1010px"></i><i style="top:1260px"></i><i style="top:1510px"></i></div>
+    <div id="bk" class="big clip" data-start="25.42" data-duration="1.83" data-track-index="2">KELUARGA</div>
+    <div id="gbi" class="bgrad clip" data-start="30.33" data-duration="1.77" data-track-index="0"><i style="top:760px"></i><i style="top:1010px"></i><i style="top:1260px"></i><i style="top:1510px"></i></div>
+    <div id="bi" class="big clip" data-start="30.35" data-duration="1.75" data-track-index="3">IKHLAS</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#gbp", {opacity:0}, {opacity:1, duration:0.18, ease:"power2.out"}, 7.60);
+    tl.set("#bp", {opacity:1}, 7.66);
+    tl.set("#bp", {opacity:0.25}, 7.72);
+    tl.set("#bp", {opacity:1}, 7.77);
+    tl.set("#bp", {opacity:0.4}, 7.83);
+    tl.set("#bp", {opacity:1}, 7.88);
+    tl.fromTo("#bp", {scale:1.25, y:-20}, {scale:1, y:0, duration:0.5, ease:"power3.out"}, 7.66);
+    tl.to("#bp", {textShadow:"0 0 6px rgba(255,79,216,1), 0 0 22px rgba(255,79,216,0.9), 0 0 54px rgba(255,79,216,0.65), 0 0 112px rgba(255,79,216,0.4)", scale:1.04, duration:0.3, ease:"sine.inOut", yoyo:true, repeat:1}, 8.62);
+    tl.to(["#bp", "#gbp"], {opacity:0, duration:0.25, ease:"power2.in"}, 9.46);
+    tl.fromTo("#gbk", {opacity:0}, {opacity:1, duration:0.18, ease:"power2.out"}, 25.40);
+    tl.set("#bk", {opacity:1}, 25.46);
+    tl.set("#bk", {opacity:0.25}, 25.52);
+    tl.set("#bk", {opacity:1}, 25.57);
+    tl.set("#bk", {opacity:0.4}, 25.63);
+    tl.set("#bk", {opacity:1}, 25.68);
+    tl.fromTo("#bk", {scale:1.25, y:-20}, {scale:1, y:0, duration:0.5, ease:"power3.out"}, 25.46);
+    tl.to("#bk", {textShadow:"0 0 6px rgba(198,255,61,1), 0 0 22px rgba(198,255,61,0.9), 0 0 54px rgba(198,255,61,0.65), 0 0 112px rgba(198,255,61,0.4)", scale:1.04, duration:0.3, ease:"sine.inOut", yoyo:true, repeat:1}, 25.98);
+    tl.to(["#bk", "#gbk"], {opacity:0, duration:0.25, ease:"power2.in"}, 26.99);
+    tl.fromTo("#gbi", {opacity:0}, {opacity:1, duration:0.18, ease:"power2.out"}, 30.33);
+    tl.set("#bi", {opacity:1}, 30.39);
+    tl.set("#bi", {opacity:0.25}, 30.45);
+    tl.set("#bi", {opacity:1}, 30.50);
+    tl.set("#bi", {opacity:0.4}, 30.56);
+    tl.set("#bi", {opacity:1}, 30.61);
+    tl.fromTo("#bi", {scale:1.25, y:-20}, {scale:1, y:0, duration:0.5, ease:"power3.out"}, 30.39);
+    tl.to("#bi", {textShadow:"0 0 6px rgba(41,240,255,1), 0 0 22px rgba(41,240,255,0.9), 0 0 54px rgba(41,240,255,0.65), 0 0 112px rgba(41,240,255,0.4)", scale:1.04, duration:0.3, ease:"sine.inOut", yoyo:true, repeat:1}, 31.29);
+    tl.to(["#bi", "#gbi"], {opacity:0, duration:0.25, ease:"power2.in"}, 31.84);
+    window.__timelines["behind"] = tl;
+  </script>
+</template>

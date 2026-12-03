@@ -27,12 +27,12 @@ Muat juga skill `hyperframes` (kontrak render) sebelum mengubah komposisi.
    menyentuh peci, teks belakang kepala terbaca, **badan/tangan/mic/meja utuh** di momen cutout, subtitle terbaca.
 6. **Render**: `render -o "../hasil/<nama>.mp4" --quality delivery --skill=hyperframes` (background).
 7. **Periksa**: `python3 ../.claude/skills/edit-neon/scripts/check_render.py "../hasil/<nama>.mp4" <scratch>/render.png`
-   — semua SFX ≥ 10 dB di bawah dialog; lihat lembar frame. Gagal → perbaiki, render ulang.
+   — semua SFX ≥ 10 dB di bawah dialog (impact-bass mudah terlalu keras: turunkan VOL-nya); lihat lembar frame. Gagal → perbaiki, render ulang.
 8. Kirim file ke pemilik, commit + push proyek, catat status di `CLAUDE.md` akar.
 
 ## Aturan gaya (sudah dikunci di template)
 
-- **Tanpa B-roll, tanpa musik** (musik sudah di video). Hanya SFX dari `media-use/audio/assets/sfx`, `VOLK = 0.4`.
+- **Tanpa musik tambahan** (musik sudah di video); B-roll hanya dari klip kiriman pemilik (lihat Footage selipan). Hanya SFX dari `media-use/audio/assets/sfx`, `VOLK = 0.4`.
 - **Hook 0–4 s**: judul neon (kartu `sign hook`) tampil sejak frame 0, kedip neon, kata kunci magenta berdenyut,
   garis bawah lime; kamera push-in pelan.
 - **Perubahan visual ≤ 3 s**, jenis perubahan tidak sama > 2× berturut-turut (kartu, centang/silang, coret, glitch, zoom, teks belakang kepala).
@@ -41,8 +41,14 @@ Muat juga skill `hyperframes` (kontrak render) sebelum mengubah komposisi.
 - **Neon**: hanya cyan `#29f0ff`, magenta `#ff4fd8`, lime `#c6ff3d`; kartu gelap `rgba(8,10,20,.76)` + tepi menyala; Inter 900.
 - **Kartu di atas kepala, tidak menyentuh peci/rambut.** Ukur peci dari `prepare.sh`: kartu top 96 px bila peci ≥ 210 px;
   bila kepala lebih rendah (peci ≥ 350) boleh turun sampai ~226 px. Sisakan ≥ 30 px.
-- **Kamera**: hanya zoom (≤ 1.10–1.12) dengan easing; `transformOrigin` setinggi peci (mis. `50% 17%`) supaya kepala
-  tidak naik ke kartu; tanpa geser x (tepi hitam). Getar x kecil hanya untuk momen glitch.
+- **Kamera** (disetujui pemilik di "beban nafkah", contoh `video-edit5/generate.py`): selalu dengan easing,
+  `transformOrigin` setinggi peci (mis. `50% 17%`) supaya kepala tidak naik ke kartu. Pakai variasi:
+  zoom-in pelan (1.06–1.15) untuk momen menegangkan, **hentak masuk lalu zoom-out cepat** di kata yang dibantah,
+  dan **pindah posisi**: scale 1.25 + geser x ±130 (syarat |x| ≤ (scale−1)×540 agar tepi tidak hitam), ustad ke
+  kiri/kanan lalu kartu `card side r/l` di sisi kosong. Ukur dari snapshot: kartu samping tidak boleh menyentuh peci.
+  Reset ke 1.0 tepat di dip bawaan. Getar x kecil untuk momen glitch (jangan bertabrakan dengan tween kamera).
+- **Footage selipan (B-roll)**: boleh bila pemilik mengirim klip (mis. dari Google Flow/Veo). Tempatkan 1,5–2 s pada
+  kalimat yang cocok, `muted`, suara ustad & caption tetap jalan. Jangan ambil footage sendiri tanpa izin.
 - **Teks neon di belakang kepala (efek favorit)**: 2–3 kata per video, huruf besar + `?` bila pertanyaan, ukuran
   ~185–215 px (jangan terpotong tepi), ditutup kepala ≤ 40%. Latar gradien gelap `.bgrad` **hanya kepala–bahu**,
   memudar ke video asli (mask 920→1250 px) — badan/tangan/meja selalu dari video asli (cutout sering gagal di bawah).
@@ -56,5 +62,5 @@ Muat juga skill `hyperframes` (kontrak render) sebelum mengubah komposisi.
 
 `card top` (ikon + judul + sub), `card top chips` (3 label dengan centang menyala per kata), `chips two` + `.st`
 (silang + coret: "bukan ini, bukan itu"), `pillc` (label pendek), `sign` (kata besar dicoret + getar), `follow`
-(ajakan follow berdenyut di akhir), kartu jatuh-glitch (`k1`: pujian runtuh saat kalimat berbalik), kata menyala di dalam kartu (`.hl`).
+(ajakan follow berdenyut di akhir), `card side r/l` (kartu samping saat pindah posisi), `grid` (daftar bernomor 2×2 menyala per kata), `coins` (ikon muncul berputar), kartu jatuh-glitch (`k1`: pujian runtuh saat kalimat berbalik), kata menyala di dalam kartu (`.hl`).
 Ikon SVG di `IC` (chk, x, quote, home, hand, smile, user) — tambah ikon garis sederhana bila perlu; jangan emoji.
