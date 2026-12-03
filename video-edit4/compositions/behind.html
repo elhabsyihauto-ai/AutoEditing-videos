@@ -4,7 +4,9 @@
     .bgrad { position:absolute; left:-320px; top:-320px; width:1720px; height:2560px; opacity:0;
       background:radial-gradient(circle at 62% 30%, rgba(255,79,216,0.55), rgba(255,79,216,0) 42%),
                  radial-gradient(circle at 25% 70%, rgba(41,240,255,0.45), rgba(41,240,255,0) 45%),
-                 linear-gradient(165deg, #0a0524 0%, #2a0a52 55%, #06223f 100%); }
+                 linear-gradient(165deg, #0a0524 0%, #2a0a52 55%, #06223f 100%);
+      /* hanya kepala-bahu: memudar ke video asli (y 600-930 di kanvas) agar badan/tangan/meja selalu dari video asli */
+      -webkit-mask-image:linear-gradient(to bottom, #000 920px, transparent 1250px); mask-image:linear-gradient(to bottom, #000 920px, transparent 1250px); }
     .bgrad i { position:absolute; left:0; right:0; height:3px; background:rgba(255,255,255,0.10); }
     .big { position:absolute; left:0; right:0; text-align:center; font-family:'Inter',sans-serif; font-weight:900; opacity:0;
       line-height:0.92; letter-spacing:0.02em; }
