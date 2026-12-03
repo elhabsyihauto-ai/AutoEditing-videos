@@ -3,6 +3,7 @@ import json, html, shutil, os  # noqa
 
 P = os.path.dirname(os.path.abspath(__file__))
 SFX_SRC = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".claude/skills/media-use/audio/assets/sfx")
+BT_TOP, BT_SIZE, BF_TOP, BF_SIZE = 258, 118, 262, 300
 DUR = 39.05  # logo CapCut mulai 39.067
 HI = (11.0, 16.6)
 HOOK = (1.25, 3.95)  # caption diganti animasi MANCUNG -> PESEK  # gambar karaktersheet bawaan video di dada: caption dinaikkan
@@ -119,12 +120,10 @@ def card_vars(c):
 # (id, start, end, kelas, warna, isi, arah masuk)
 items = [
     ("h2", 4.1, 6.15, "card top pillc", LM, f'{IC["pill"]}<div class="tx"><b>Ada obatnya!</b></div>', "y"),
-    ("k1", 6.35, 9.75, "card top", LM, f'{IC["id"]}<div class="tx"><small>Namanya</small><b>Karaktersheet</b></div>', "y"),
     ("k2", 9.95, 11.25, "card side left", MG, '<div class="tx"><small>Karaktersheet =</small><b>KTP-nya karakter</b></div>', "xl"),
     ("k3", 13.3, 16.6, "card top chips", CY, f'<span class="chip" id="k3a">{IC["chk"]}Depan</span><span class="chip" id="k3b">{IC["chk"]}Samping</span><span class="chip" id="k3c">{IC["chk"]}Baju</span>', "y"),
     ("s1", 16.7, 19.9, "sign", LM, '<small>AI tahu persis</small><b>WAJAH KONSISTEN</b>', "s"),
     ("k4", 21.45, 25.3, "card top", CY, '<div class="num">1</div><div class="tx"><b>Foto wajah jelas</b><small>terang, tanpa filter</small></div>', "y"),
-    ("s2", 25.45, 27.2, "sign", CY, '<small>Masukin ke</small><b class="big">FLOW</b>', "s"),
     ("k5", 27.5, 29.95, "card side right list", LM, f'<div class="row" id="k5a">{IC["chk"]}<span>Masukin ke Flow</span></div><div class="row" id="k5b">{IC["chk"]}<span>Minta karaktersheet</span></div>', "xr"),
     ("k6", 33.85, 36.1, "card top", MG, f'{IC["chat"]}<div class="tx"><b>Prompt lengkap</b><small>ada di komentar</small></div>', "y"),
     ("k7", 36.25, DUR, "card top", MG, f'{IC["user"]}<div class="tx"><b>Follow dulu</b><small>biar gak kelewatan tips</small></div>', "y"),
@@ -171,7 +170,7 @@ for sid, t in (("k3a", 13.94), ("k3b", 14.67), ("k3c", 15.85), ("k5a", 27.6), ("
     c_js.append(f'    tl.fromTo("#{sid}", {{opacity:0.38}}, {{opacity:1, duration:0.2, ease:"power2.out"}}, {t:.2f});')
     c_js.append(f'    tl.fromTo("#{sid} svg", {{scale:0.6}}, {{scale:1, duration:0.3, ease:"back.out(2.5)"}}, {t:.2f});')
 # denyut pelan pada tulisan neon besar
-for sid, s in (("s1", 16.7), ("s2", 25.45)):
+for sid, s in (("s1", 16.7),):
     c_js.append(f'    tl.to("#{sid} b", {{opacity:0.82, duration:0.45, ease:"sine.inOut", yoyo:true, repeat:1}}, {s+0.6:.2f});')
 
 open(f"{P}/compositions/cards.html", "w").write(f"""<template>
@@ -225,6 +224,44 @@ open(f"{P}/compositions/cards.html", "w").write(f"""<template>
     const tl = gsap.timeline({{ paused: true }});
 {chr(10).join(c_js)}
     window.__timelines["cards"] = tl;
+  </script>
+</template>
+""")
+
+# ---------------- di belakang karakter (teks raksasa + latar neon) ----------------
+def tglow(c, k=1.0):
+    return f"0 0 {4*k:.0f}px {rgba(c,1)}, 0 0 {14*k:.0f}px {rgba(c,0.9)}, 0 0 {34*k:.0f}px {rgba(c,0.65)}, 0 0 {70*k:.0f}px {rgba(c,0.4)}"
+flick = lambda sel, t: "\n".join(f'    tl.set("{sel}", {{opacity:{o}}}, {t+dt:.2f});' for dt, o in ((0, 1), (0.06, 0.25), (0.11, 1), (0.17, 0.4), (0.22, 1)))
+open(f"{P}/compositions/behind.html", "w").write(f"""<template>
+  <style>
+    #root {{ position:absolute; inset:0; }}
+    #bgrad {{ position:absolute; left:-320px; top:-320px; width:1720px; height:2560px; opacity:0;
+      background:radial-gradient(circle at 62% 38%, rgba(255,79,216,0.55), rgba(255,79,216,0) 42%),
+                 radial-gradient(circle at 25% 70%, rgba(41,240,255,0.45), rgba(41,240,255,0) 45%),
+                 linear-gradient(165deg, #0a0524 0%, #2a0a52 55%, #06223f 100%); }}
+    #bgrad i {{ position:absolute; left:0; right:0; height:3px; background:rgba(255,255,255,0.10); }}
+    .big {{ position:absolute; left:0; right:0; text-align:center; font-family:'Inter',sans-serif; font-weight:900; opacity:0; line-height:0.92; }}
+    #bt {{ top:{BT_TOP}px; font-size:{BT_SIZE}px; letter-spacing:0.01em; color:#f3ffd0; text-shadow:{tglow(LM)}; }}
+    #bf {{ top:{BF_TOP}px; font-size:{BF_SIZE}px; letter-spacing:0.04em; color:#e9fdff; text-shadow:{tglow(CY)}; }}
+  </style>
+  <div id="root" data-composition-id="behind" data-width="1080" data-height="1920">
+    <div id="bgrad" class="clip" data-start="9.5" data-duration="1.95" data-track-index="0"><i style="top:760px"></i><i style="top:1010px"></i><i style="top:1260px"></i><i style="top:1510px"></i></div>
+    <div id="bt" class="big clip" data-start="6.3" data-duration="3.2" data-track-index="1">KARAKTER<br>SHEET</div>
+    <div id="bf" class="big clip" data-start="25.45" data-duration="1.95" data-track-index="2">FLOW</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({{ paused: true }});
+{flick("#bt", 6.3)}
+    tl.fromTo("#bt", {{scale:1.22, y:-26}}, {{scale:1, y:0, duration:0.5, ease:"power3.out"}}, 6.3);
+    tl.to("#bt", {{textShadow:"{tglow(LM, 1.5)}", duration:0.5, ease:"sine.inOut", yoyo:true, repeat:2}}, 6.9);
+    tl.to("#bt", {{opacity:0, duration:0.3, ease:"power2.in"}}, 9.2);
+    tl.to("#bgrad", {{opacity:1, duration:0.22, ease:"power2.out"}}, 9.5);
+    tl.to("#bgrad", {{opacity:0, duration:0.3, ease:"power2.in"}}, 11.15);
+{flick("#bf", 25.45)}
+    tl.fromTo("#bf", {{scale:1.3}}, {{scale:1, duration:0.45, ease:"power3.out"}}, 25.45);
+    tl.to("#bf", {{textShadow:"{tglow(CY, 1.5)}", duration:0.4, ease:"sine.inOut", yoyo:true, repeat:1}}, 26.0);
+    tl.to("#bf", {{opacity:0, duration:0.25, ease:"power2.in"}}, 27.15);
+    window.__timelines["behind"] = tl;
   </script>
 </template>
 """)
@@ -299,7 +336,10 @@ open(f"{P}/index.html", "w").write(f"""<!doctype html>
       html, body {{ margin:0; width:1080px; height:1920px; overflow:hidden; background:#000; }}
       #root {{ position:relative; width:1080px; height:1920px; overflow:hidden; }}
       #cam {{ position:absolute; left:0; top:0; width:1080px; height:1920px; z-index:1; }}
-      #vid {{ position:absolute; left:0; top:0; width:1080px; height:1920px; object-fit:cover; }}
+      #vid {{ position:absolute; left:0; top:0; width:1080px; height:1920px; object-fit:cover; z-index:1; }}
+      #behind {{ position:absolute; inset:0; z-index:2; }}
+      #cutwrap {{ position:absolute; inset:0; z-index:3; opacity:0; }}
+      #cuta, #cutb {{ position:absolute; left:0; top:0; width:1080px; height:1920px; object-fit:cover; }}
       #cardsh {{ position:absolute; inset:0; z-index:2; }}
       #caps {{ position:absolute; inset:0; z-index:3; }}
     </style>
@@ -308,6 +348,11 @@ open(f"{P}/index.html", "w").write(f"""<!doctype html>
     <div id="root" data-composition-id="main" data-start="0" data-duration="{DUR}" data-width="1080" data-height="1920">
       <div id="cam">
         <video id="vid" class="clip" src="assets/video.mp4" data-start="0" data-duration="{DUR}" data-track-index="0" data-has-audio="true" data-fade-out="0.3" playsinline></video>
+        <div id="behind" data-composition-id="behind" data-composition-src="compositions/behind.html" data-start="0" data-duration="{DUR}" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+        <div id="cutwrap">
+          <video id="cuta" class="clip" src="assets/cut-a.webm" data-start="6.0" data-duration="5.5" data-track-index="2" data-layout-allow-occlusion muted playsinline></video>
+          <video id="cutb" class="clip" src="assets/cut-b.webm" data-start="25.3" data-duration="2.2" data-track-index="2" data-layout-allow-occlusion muted playsinline></video>
+        </div>
       </div>
       <div id="cardsh" data-composition-id="cards" data-composition-src="compositions/cards.html" data-start="0" data-duration="{DUR}" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
       <div id="caps" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="{DUR}" data-track-index="2" data-track-kind="captions" data-width="1080" data-height="1920"></div>
@@ -316,6 +361,10 @@ open(f"{P}/index.html", "w").write(f"""<!doctype html>
     <script>
       const tl = gsap.timeline({{ paused: true }});
       tl.set("#cam", {{ transformOrigin: "50% 35%", scale: 1.1, x: 0 }}, 0);
+      tl.set("#cutwrap", {{ opacity: 1 }}, 6.25);
+      tl.set("#cutwrap", {{ opacity: 0 }}, 11.5);
+      tl.set("#cutwrap", {{ opacity: 1 }}, 25.4);
+      tl.set("#cutwrap", {{ opacity: 0 }}, 27.5);
 {cam_js}
       window.__timelines["main"] = tl;
       tl.seek(0);
