@@ -3,7 +3,7 @@ import json, html, shutil, os  # noqa
 
 P = os.path.dirname(os.path.abspath(__file__))
 SFX_SRC = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".claude/skills/media-use/audio/assets/sfx")
-BT_TOP, BT_SIZE, BF_TOP, BF_SIZE = 258, 118, 262, 300
+BT_TOP, BT_SIZE, BF_TOP, BF_SIZE = 222, 118, 232, 300
 DUR = 39.05  # logo CapCut mulai 39.067
 HI = (11.0, 16.6)
 HOOK = (1.25, 3.95)  # caption diganti animasi MANCUNG -> PESEK  # gambar karaktersheet bawaan video di dada: caption dinaikkan
@@ -88,9 +88,9 @@ for gi, g in enumerate(groups):
 open(f"{P}/compositions/captions.html", "w").write(f"""<template>
   <style>
     #root {{ position:absolute; inset:0; }}
-    .cg {{ position:absolute; left:110px; right:192px; bottom:700px; text-align:center; overflow:visible;
+    .cg {{ position:absolute; left:110px; right:192px; bottom:640px; text-align:center; overflow:visible;
       font-family:'Inter',sans-serif; font-weight:900; font-size:62px; line-height:1.16; letter-spacing:-0.015em; }}
-    .cg.hi {{ bottom:872px; }}
+    .cg.hi {{ bottom:850px; }}
     .w {{ display:inline-block; color:rgba(255,255,255,0.62); text-shadow:{GREY}; transform-origin:50% 80%; }}
     .kw {{ margin:0 0.2em; }}
   </style>
@@ -181,7 +181,7 @@ open(f"{P}/compositions/cards.html", "w").write(f"""<template>
       box-shadow:0 0 10px var(--g1), 0 0 30px var(--g2), inset 0 0 14px var(--g3), 0 10px 34px rgba(0,0,0,0.5);
       backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); }}
     .card svg {{ color:var(--c); flex:none; filter:drop-shadow(0 0 6px var(--g1)); }}
-    .top {{ top:292px; left:200px; width:680px; min-height:112px; padding:20px 32px; }}
+    .top {{ top:226px; left:200px; width:680px; min-height:112px; padding:20px 32px; }}
     .side {{ top:520px; width:310px; padding:22px 24px; flex-direction:column; align-items:flex-start; gap:12px; }}
     .right {{ left:574px; }}
     .left {{ left:128px; width:360px; }}
@@ -195,18 +195,18 @@ open(f"{P}/compositions/cards.html", "w").write(f"""<template>
     .chips {{ justify-content:space-between; gap:12px; padding:18px 26px; }}
     .chip {{ display:flex; align-items:center; gap:10px; font-size:38px; font-weight:900; }}
     .list .row {{ display:flex; align-items:center; gap:12px; font-size:30px; font-weight:900; line-height:1.15; }}
-    .sign {{ position:absolute; top:300px; left:120px; width:768px; padding:22px 0 30px; text-align:center; font-family:'Inter',sans-serif;
+    .sign {{ position:absolute; top:250px; left:120px; width:768px; padding:22px 0 30px; text-align:center; font-family:'Inter',sans-serif;
       border-radius:40px; background:rgba(6,8,16,0.78); box-shadow:0 0 40px rgba(6,8,16,0.5); }}
     .sign small {{ display:block; font-size:34px; font-weight:800; color:#fff; letter-spacing:0.02em;
       text-shadow:0 2px 6px rgba(0,0,0,0.85), 0 0 8px rgba(41,240,255,0.6); }}
     .sign b {{ display:block; font-size:72px; font-weight:900; letter-spacing:0.02em; color:#fff; line-height:1.05;
       text-shadow:0 0 4px var(--c), 0 0 12px var(--c), 0 0 28px var(--g1), 0 0 52px var(--g2), 0 3px 10px rgba(0,0,0,0.6); }}
     .sign b.big {{ font-size:132px; letter-spacing:0.08em; }}
-    .sign.hook {{ top:292px; padding:12px 0 14px; }}
+    .sign.hook {{ top:236px; padding:12px 0 14px; }}
     .sign b.mid {{ font-size:60px; }}
     .sign b em {{ font-style:normal; color:#ffb8ee; }}
     .pillc {{ left:300px; width:480px; justify-content:center; }}
-    .morph {{ position:absolute; left:110px; right:192px; bottom:700px; text-align:center; font-family:'Inter',sans-serif; overflow:visible; }}
+    .morph {{ position:absolute; left:110px; right:192px; bottom:640px; text-align:center; font-family:'Inter',sans-serif; overflow:visible; }}
     .morph small {{ display:block; font-size:40px; font-weight:800; color:#fff; text-shadow:0 2px 8px rgba(0,0,0,0.9); margin-bottom:2px; }}
     .mrow {{ position:relative; height:116px; }}
     .mwrap {{ position:absolute; left:0; right:0; top:0; text-align:center; }}
@@ -282,7 +282,7 @@ cam = [  # (waktu, durasi, scale, x, ease)
     (29.95, 0.6, 1.0, 0, "power2.inOut"),
     (30.6, 3.0, 1.12, 0, "sine.inOut"),
     (33.65, 0.6, 1.0, 0, "power2.inOut"),
-    (36.2, 2.6, 1.2, 0, "sine.inOut"),
+    (36.2, 2.6, 1.12, 0, "sine.inOut"),
 ]
 cam_js = "\n".join(f'      tl.to("#cam", {{scale:{s},{"" if x is None else f" x:{x},"} duration:{d}, ease:"{e}"}}, {t});' for t, d, s, x, e in cam)
 cam_js += "\n" + "\n".join(f'      tl.set("#cam", {{x:{x}}}, {t});' for t, x in ((2.20, 10), (2.24, -9), (2.28, 6), (2.32, 0)))
@@ -291,7 +291,9 @@ cam_js += "\n" + "\n".join(f'      tl.set("#cam", {{x:{x}}}, {t});' for t, x in 
 PEAK = {"impact-bass-1": 0.073, "pop": 0.119, "click-soft": 0.072, "whoosh": 0.162, "whoosh-short": 0.162, "glitch-3": 0.455,
         "glitch-1": 0.82, "ping": 0.323, "chime": 0.416, "sparkle": 0.025}
 VOL = {"pop": 0.6, "click-soft": 0.8, "whoosh": 0.36, "whoosh-short": 0.32, "glitch-3": 1.5,
-       "glitch-1": 0.25, "ping": 0.85, "chime": 0.6, "sparkle": 0.35, "riser": 0.3, "impact-bass-1": 0.15}
+       "glitch-1": 0.25, "ping": 0.85, "chime": 0.6, "sparkle": 0.35, "riser": 0.3, "impact-bass-1": 0.11}
+VOLK = 0.4  # SFX harus jauh di bawah dialog (koreksi: dialog sempat kurang jelas)
+VOL = {k: round(v * VOLK, 3) for k, v in VOL.items()}
 LEN = {"impact-bass-1": 1.3, "glitch-3": 0.9, "glitch-1": 1.4, "chime": 1.6, "ping": 1.0, "sparkle": 1.2, "pop": 0.72, "click-soft": 0.37, "whoosh": 0.57, "whoosh-short": 0.57}
 cues = [  # (efek, waktu visual)
     ("pop", 1.30), ("impact-bass-1", 2.20), ("glitch-1", 2.20), ("sparkle", 4.12), ("whoosh-short", 4.0), ("glitch-3", 6.4), ("ping", 6.4),
