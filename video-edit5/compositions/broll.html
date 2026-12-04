@@ -1,29 +1,34 @@
 <template>
   <style>
     #root { position:absolute; inset:0; }
-    .ph { position:absolute; inset:0; overflow:hidden; opacity:0; background:#000; }
-    .ph img { position:absolute; left:0; top:0; width:1080px; height:1920px; object-fit:cover; }
+    /* sama seperti .bgrad: hanya kepala-bahu, memudar ke video asli (mask 920->1250 = kanvas 600->930) */
+    .ph { position:absolute; left:-320px; top:-320px; width:1720px; height:2560px; overflow:hidden; opacity:0; background:#0a0524;
+      -webkit-mask-image:linear-gradient(to bottom, #000 920px, transparent 1250px); mask-image:linear-gradient(to bottom, #000 920px, transparent 1250px); }
+    .ph .bl { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; filter:blur(26px) brightness(0.55) saturate(1.1); transform:scale(1.1); }
+    .ph .sh { position:absolute; }
+    .ph .tn { position:absolute; inset:0; background:linear-gradient(to bottom, rgba(6,4,20,0.45) 0px, rgba(6,4,20,0) 700px); }
+    #ph1 .sh { left:318px; top:-238px; width:1050px; height:1867px; transform-origin:24% 62%; -webkit-mask-image:radial-gradient(ellipse 560px 640px at 24% 62%, #000 58%, transparent 100%); mask-image:radial-gradient(ellipse 560px 640px at 24% 62%, #000 58%, transparent 100%); }
+    #ph2 .sh { left:140px; top:125px; width:860px; height:1529px; transform-origin:50% 52%; -webkit-mask-image:radial-gradient(ellipse 560px 640px at 50% 52%, #000 58%, transparent 100%); mask-image:radial-gradient(ellipse 560px 640px at 50% 52%, #000 58%, transparent 100%); }
+    #ph3 .sh { left:165px; top:120px; width:900px; height:1600px; transform-origin:45% 50%; -webkit-mask-image:radial-gradient(ellipse 560px 640px at 45% 50%, #000 58%, transparent 100%); mask-image:radial-gradient(ellipse 560px 640px at 45% 50%, #000 58%, transparent 100%); }
+    #ph4 .sh { left:-210px; top:173px; width:1000px; height:1778px; transform-origin:78% 42%; -webkit-mask-image:radial-gradient(ellipse 560px 640px at 78% 42%, #000 58%, transparent 100%); mask-image:radial-gradient(ellipse 560px 640px at 78% 42%, #000 58%, transparent 100%); }
   </style>
   <div id="root" data-composition-id="broll" data-width="1080" data-height="1920">
-    <div id="ph1" class="ph clip" data-start="13.55" data-duration="1.25" data-track-index="0"><img src="assets/foto-1-jalan-allah.jpg" alt=""></div>
-    <div id="ph2" class="ph clip" data-start="15.30" data-duration="1.32" data-track-index="0"><img src="assets/foto-2-budak.jpg" alt=""></div>
-    <div id="ph3" class="ph clip" data-start="17.10" data-duration="0.98" data-track-index="0"><img src="assets/foto-3-miskin.jpg" alt=""></div>
-    <div id="ph4" class="ph clip" data-start="18.62" data-duration="1.14" data-track-index="0"><img src="assets/foto-4-keluarga.jpg" alt=""></div>
+    <div id="ph1" class="ph clip" data-start="13.55" data-duration="2.00" data-track-index="0"><img class="bl" src="assets/foto-1-jalan-allah.jpg" alt=""><img class="sh" src="assets/foto-1-jalan-allah.jpg" alt=""><i class="tn"></i></div>
+    <div id="ph2" class="ph clip" data-start="15.30" data-duration="2.05" data-track-index="1"><img class="bl" src="assets/foto-2-budak.jpg" alt=""><img class="sh" src="assets/foto-2-budak.jpg" alt=""><i class="tn"></i></div>
+    <div id="ph3" class="ph clip" data-start="17.10" data-duration="1.77" data-track-index="2"><img class="bl" src="assets/foto-3-miskin.jpg" alt=""><img class="sh" src="assets/foto-3-miskin.jpg" alt=""><i class="tn"></i></div>
+    <div id="ph4" class="ph clip" data-start="18.62" data-duration="1.14" data-track-index="3"><img class="bl" src="assets/foto-4-keluarga.jpg" alt=""><img class="sh" src="assets/foto-4-keluarga.jpg" alt=""><i class="tn"></i></div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#ph1", {opacity:0}, {opacity:1, duration:0.12, ease:"power2.out"}, 13.55);
-    tl.fromTo("#ph1 img", {scale:1.16, x:24}, {scale:1.04, x:0, duration:1.25, ease:"sine.out"}, 13.55);
-    tl.to("#ph1", {opacity:0, duration:0.12, ease:"power2.in"}, 14.68);
-    tl.fromTo("#ph2", {opacity:0}, {opacity:1, duration:0.12, ease:"power2.out"}, 15.30);
-    tl.fromTo("#ph2 img", {scale:1.16, x:-24}, {scale:1.04, x:0, duration:1.32, ease:"sine.out"}, 15.30);
-    tl.to("#ph2", {opacity:0, duration:0.12, ease:"power2.in"}, 16.50);
-    tl.fromTo("#ph3", {opacity:0}, {opacity:1, duration:0.12, ease:"power2.out"}, 17.10);
-    tl.fromTo("#ph3 img", {scale:1.16, x:24}, {scale:1.04, x:0, duration:0.98, ease:"sine.out"}, 17.10);
-    tl.to("#ph3", {opacity:0, duration:0.12, ease:"power2.in"}, 17.96);
-    tl.fromTo("#ph4", {opacity:0}, {opacity:1, duration:0.12, ease:"power2.out"}, 18.62);
-    tl.fromTo("#ph4 img", {scale:1.16, x:-24}, {scale:1.04, x:0, duration:1.14, ease:"sine.out"}, 18.62);
-    tl.to("#ph4", {opacity:0, duration:0.12, ease:"power2.in"}, 19.64);
+    tl.fromTo("#ph1", {opacity:0}, {opacity:1, duration:0.25, ease:"power2.out"}, 13.55);
+    tl.fromTo("#ph1 .sh", {scale:1.10, x:20}, {scale:1.0, x:0, duration:2.00, ease:"sine.out"}, 13.55);
+    tl.fromTo("#ph2", {opacity:0}, {opacity:1, duration:0.25, ease:"power2.out"}, 15.30);
+    tl.fromTo("#ph2 .sh", {scale:1.10, x:-20}, {scale:1.0, x:0, duration:2.05, ease:"sine.out"}, 15.30);
+    tl.fromTo("#ph3", {opacity:0}, {opacity:1, duration:0.25, ease:"power2.out"}, 17.10);
+    tl.fromTo("#ph3 .sh", {scale:1.10, x:20}, {scale:1.0, x:0, duration:1.77, ease:"sine.out"}, 17.10);
+    tl.fromTo("#ph4", {opacity:0}, {opacity:1, duration:0.25, ease:"power2.out"}, 18.62);
+    tl.fromTo("#ph4 .sh", {scale:1.10, x:-20}, {scale:1.0, x:0, duration:1.14, ease:"sine.out"}, 18.62);
+    tl.to("#ph4", {opacity:0, duration:0.2, ease:"power2.in"}, 19.56);
     window.__timelines["broll"] = tl;
   </script>
 </template>

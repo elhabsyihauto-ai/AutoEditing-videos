@@ -238,10 +238,17 @@ open(f"{P}/compositions/cards.html", "w").write(f"""<template>
 BEH = [("bp", "PAHALA!", MG, 7.85, 9.72, 118, 190, 8.27),
        ("bk", "KELUARGA", LM, 25.25, 26.85, 200, 168, 25.34),
        ("bi", "IKHLAS", CY, 30.20, 31.75, 205, 220, 31.05)]
-CUTS = [("cuta", "cut-a.webm", 7.65, 2.2), ("cutb", "cut-b.webm", 25.05, 2.0), ("cutc", "cut-c.webm", 30.0, 1.95)]
-# foto selipan (B-roll kiriman pemilik): (id, file, mulai, selesai)
-PHOTOS = [("ph1", "foto-1-jalan-allah.jpg", 13.55, 14.80), ("ph2", "foto-2-budak.jpg", 15.30, 16.62),
-          ("ph3", "foto-3-miskin.jpg", 17.10, 18.08), ("ph4", "foto-4-keluarga.jpg", 18.62, 19.76)]
+CUTS = [("cuta", "cut-a.webm", 7.65, 2.2), ("cutb", "cut-b.webm", 25.05, 2.0), ("cutc", "cut-c.webm", 30.0, 1.95),
+        ("cutd", "cut-d.webm", 13.45, 6.35)]
+# foto selipan (kiriman pemilik) sebagai LATAR di belakang kepala-bahu (orang = cutout di depan):
+# (id, file, mulai, selesai, fokus-x, fokus-y, lebar-tampil-px). Titik fokus foto (0-1) diletakkan di ruang kosong
+# kiri kepala (PH_AT) supaya bagian penting foto tidak tertutup badan. Foto berganti tepat di kata bendanya.
+PHOTOS = [("ph1", "foto-1-jalan-allah.jpg", 13.55, 15.55, 0.24, 0.62, 1050),
+          ("ph2", "foto-2-budak.jpg", 15.30, 17.35, 0.50, 0.52, 860),
+          ("ph3", "foto-3-miskin.jpg", 17.10, 18.87, 0.45, 0.50, 900),
+          ("ph4", "foto-4-keluarga.jpg", 18.62, 19.76, 0.78, 0.42, 1000)]
+PH_AT = (250, 600)   # titik di kanvas tempat fokus foto ditaruh (kiri kepala, di bawah kartu atas)
+PH_SPAN = (PHOTOS[0][2], PHOTOS[-1][3])
 
 
 def tglow(c, k=1.0):
@@ -299,9 +306,7 @@ cam = [
     (7.85, 1.85, 1.04, 0, "sine.inOut"),      # PAHALA
     (9.95, 2.6, 1.10, 0, "sine.inOut"),       # 4 dinar: zoom-in pelan
     (12.60, 0.4, 1.0, 0, "power2.inOut"),
-    (14.75, 0.05, 1.22, 110, "none"),         # di balik foto: ustad pindah kanan
-    (16.57, 0.05, 1.22, -110, "none"),        # pindah kiri
-    (18.03, 0.05, 1.15, 0, "none"),           # tengah, zoom
+    (13.55, 6.15, 1.06, 0, "sine.inOut"),     # foto di belakang kepala: zoom-in pelan
     (19.85, 0.05, 1.0, 0, "none"),
     (20.10, 3.65, 1.15, 0, "sine.inOut"),     # zoom-in pelan, menegangkan
     (23.82, 0.3, 1.0, 0, "power2.out"),       # zoom-out cepat
@@ -360,30 +365,43 @@ for s, d, fx, aid, extra in sorted(events):
     lane = place(s, s + d)
     aud.append(f'      <audio id="{aid}" class="clip" src="assets/sfx/{fx}.mp3" data-start="{s:.3f}" data-duration="{d:.2f}" data-track-index="{3+lane}" data-volume="{VOL[fx]}"{extra}></audio>')
 
-ph_html = "\n".join(f'    <div id="{pid}" class="ph clip" data-start="{s:.2f}" data-duration="{e-s:.2f}" data-track-index="0"><img src="assets/{f}" alt=""></div>' for pid, f, s, e in PHOTOS)
-ph_js = "\n".join(
-    f'    tl.fromTo("#{pid}", {{opacity:0}}, {{opacity:1, duration:0.12, ease:"power2.out"}}, {s:.2f});\n'
-    f'    tl.fromTo("#{pid} img", {{scale:1.16, x:{-24 if n % 2 else 24}}}, {{scale:1.04, x:0, duration:{e-s:.2f}, ease:"sine.out"}}, {s:.2f});\n'
-    f'    tl.to("#{pid}", {{opacity:0, duration:0.12, ease:"power2.in"}}, {e-0.12:.2f});'
-    for n, (pid, f, s, e) in enumerate(PHOTOS))
+ph_html, ph_js, ph_css = [], [], []
+PW, PHH = 1152, 2048
+for n, (pid, f, s, e, fx, fy, w) in enumerate(PHOTOS):
+    h = round(w * PHH / PW)
+    l, t = 320 + PH_AT[0] - fx * w, 320 + PH_AT[1] - fy * h
+    ph_css.append(f"    #{pid} .sh {{ left:{l:.0f}px; top:{t:.0f}px; width:{w}px; height:{h}px; transform-origin:{fx*100:.0f}% {fy*100:.0f}%;"
+                  f" -webkit-mask-image:radial-gradient(ellipse 560px 640px at {fx*100:.0f}% {fy*100:.0f}%, #000 58%, transparent 100%);"
+                  f" mask-image:radial-gradient(ellipse 560px 640px at {fx*100:.0f}% {fy*100:.0f}%, #000 58%, transparent 100%); }}")
+    ph_html.append(f'    <div id="{pid}" class="ph clip" data-start="{s:.2f}" data-duration="{e-s:.2f}" data-track-index="{n}">'
+                   f'<img class="bl" src="assets/{f}" alt=""><img class="sh" src="assets/{f}" alt=""><i class="tn"></i></div>')
+    ph_js.append(f'    tl.fromTo("#{pid}", {{opacity:0}}, {{opacity:1, duration:0.25, ease:"power2.out"}}, {s:.2f});')
+    ph_js.append(f'    tl.fromTo("#{pid} .sh", {{scale:1.10, x:{-20 if n % 2 else 20}}}, {{scale:1.0, x:0, duration:{e-s:.2f}, ease:"sine.out"}}, {s:.2f});')
+    if n == len(PHOTOS) - 1:
+        ph_js.append(f'    tl.to("#{pid}", {{opacity:0, duration:0.2, ease:"power2.in"}}, {e-0.2:.2f});')
 open(f"{P}/compositions/broll.html", "w").write(f"""<template>
   <style>
     #root {{ position:absolute; inset:0; }}
-    .ph {{ position:absolute; inset:0; overflow:hidden; opacity:0; background:#000; }}
-    .ph img {{ position:absolute; left:0; top:0; width:1080px; height:1920px; object-fit:cover; }}
+    /* sama seperti .bgrad: hanya kepala-bahu, memudar ke video asli (mask 920->1250 = kanvas 600->930) */
+    .ph {{ position:absolute; left:-320px; top:-320px; width:1720px; height:2560px; overflow:hidden; opacity:0; background:#0a0524;
+      -webkit-mask-image:linear-gradient(to bottom, #000 920px, transparent 1250px); mask-image:linear-gradient(to bottom, #000 920px, transparent 1250px); }}
+    .ph .bl {{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; filter:blur(26px) brightness(0.55) saturate(1.1); transform:scale(1.1); }}
+    .ph .sh {{ position:absolute; }}
+    .ph .tn {{ position:absolute; inset:0; background:linear-gradient(to bottom, rgba(6,4,20,0.45) 0px, rgba(6,4,20,0) 700px); }}
+{chr(10).join(ph_css)}
   </style>
   <div id="root" data-composition-id="broll" data-width="1080" data-height="1920">
-{ph_html}
+{chr(10).join(ph_html)}
   </div>
   <script>
     const tl = gsap.timeline({{ paused: true }});
-{ph_js}
+{chr(10).join(ph_js)}
     window.__timelines["broll"] = tl;
   </script>
 </template>
 """)
 cut_html = "\n".join(f'          <video id="{cid}" class="clip" src="assets/{src}" data-start="{s}" data-duration="{d}" data-track-index="2" data-layout-allow-occlusion muted playsinline></video>' for cid, src, s, d in CUTS)
-cut_js = "\n".join(f'      tl.set("#cutwrap", {{ opacity: {o} }}, {t});' for b in BEH for t, o in ((b[3], 1), (b[4], 0)))
+cut_js = "\n".join(f'      tl.set("#cutwrap", {{ opacity: {o} }}, {t});' for t, o in sorted([(b[3], 1) for b in BEH] + [(b[4], 0) for b in BEH] + [(PH_SPAN[0], 1), (PH_SPAN[1], 0)]))
 
 open(f"{P}/index.html", "w").write(f"""<!doctype html>
 <html lang="id">
@@ -399,7 +417,7 @@ open(f"{P}/index.html", "w").write(f"""<!doctype html>
       #vid {{ position:absolute; left:0; top:0; width:1080px; height:1920px; object-fit:cover; z-index:1; }}
       #behind {{ position:absolute; inset:0; z-index:2; }}
       #cutwrap {{ position:absolute; inset:0; z-index:3; opacity:0; }}
-      #cuta, #cutb, #cutc {{ position:absolute; left:0; top:0; width:1080px; height:1920px; object-fit:cover; }}
+      #cuta, #cutb, #cutc, #cutd {{ position:absolute; left:0; top:0; width:1080px; height:1920px; object-fit:cover; }}
       #brollh {{ position:absolute; inset:0; z-index:2; }}
       #cardsh {{ position:absolute; inset:0; z-index:2; }}
       #caps {{ position:absolute; inset:0; z-index:3; }}
@@ -410,11 +428,11 @@ open(f"{P}/index.html", "w").write(f"""<!doctype html>
       <div id="cam">
         <video id="vid" class="clip" src="assets/source.mp4" data-start="0" data-duration="{DUR}" data-track-index="0" data-has-audio="true" data-fade-out="0.3" playsinline></video>
         <div id="behind" data-composition-id="behind" data-composition-src="compositions/behind.html" data-start="0" data-duration="{DUR}" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+        <div id="brollh" data-composition-id="broll" data-composition-src="compositions/broll.html" data-start="0" data-duration="{DUR}" data-track-index="3" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
         <div id="cutwrap">
 {cut_html}
         </div>
       </div>
-      <div id="brollh" data-composition-id="broll" data-composition-src="compositions/broll.html" data-start="0" data-duration="{DUR}" data-track-index="3" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
       <div id="cardsh" data-composition-id="cards" data-composition-src="compositions/cards.html" data-start="0" data-duration="{DUR}" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
       <div id="caps" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="{DUR}" data-track-index="2" data-track-kind="captions" data-width="1080" data-height="1920"></div>
 {chr(10).join(aud)}

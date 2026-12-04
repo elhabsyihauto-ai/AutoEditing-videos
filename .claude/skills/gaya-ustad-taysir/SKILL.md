@@ -48,9 +48,14 @@ Muat juga skill `hyperframes` (kontrak render) sebelum mengubah komposisi.
   kiri/kanan lalu kartu `card side r/l` di sisi kosong. Ukur dari snapshot: kartu samping tidak boleh menyentuh peci.
   Reset ke 1.0 tepat di dip bawaan. Getar x kecil untuk momen glitch (jangan bertabrakan dengan tween kamera).
 - **Foto/footage selipan (B-roll)**: hanya dari kiriman pemilik (pemilik memilih **foto** buatan Google Flow; beri
-  prompt foto 9:16 dalam satu kotak). Pola di `video-edit5` (`PHOTOS` + `compositions/broll.html`): foto layar penuh
-  ±1–1,3 s tepat di kata bendanya, masuk/keluar fade 0,12 s, zoom pelan 1.16→1.04 + geser x kecil; kartu & caption
-  tetap di atas foto; di balik foto kamera boleh pindah posisi (potongan terasa dinamis). SFX whoosh pelan per foto.
+  prompt foto 9:16 dalam satu kotak). **Foto tampil sebagai LATAR di belakang kepala–bahu, bukan layar penuh**
+  (koreksi pemilik: lebih elegan) — persis seperti latar ungu efek belakang kepala: ustad tetap di depan (cutout satu
+  potongan untuk seluruh rentang foto), latar foto memudar ke video asli di bawah bahu (mask 920→1250 px), badan/mic/meja
+  dari video asli. Pola di `video-edit5` (`PHOTOS` + `PH_AT` + `compositions/broll.html` di dalam `#cam`):
+  tiap foto punya **titik fokus** (bagian yang ditonjolkan: tangan, benda, wajah keluarga) yang ditaruh di ruang kosong
+  samping kepala (mis. kiri kepala, di bawah kartu atas) dengan tepi lembut; sisa latar = foto yang sama diburamkan & digelapkan.
+  Foto berganti berurutan (crossfade 0,25 s) tepat di kata bendanya, zoom pelan 1.10→1.0; kamera hanya zoom-in pelan
+  (jangan pindah posisi mendadak karena ustad terlihat). Cek snapshot: subjek foto terbaca, tidak tertutup kepala. SFX whoosh pelan per foto.
 - **Ajakan follow bawaan video**: bila video sudah punya teks follow sendiri, jangan tambah kartu Follow; pakai kartu
   penutup yang merangkum pesan (mis. BEBAN dicoret → IBADAH).
 - **Teks neon di belakang kepala (efek favorit)**: 2–3 kata per video, huruf besar + `?` bila pertanyaan, ukuran
