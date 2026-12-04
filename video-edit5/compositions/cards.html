@@ -1,0 +1,166 @@
+<template>
+  <style>
+    #root { position:absolute; inset:0; }
+    .card { position:absolute; display:flex; align-items:center; gap:20px; color:#fff; font-family:'Inter',sans-serif;
+      background:rgba(8,10,20,0.76); border:2px solid var(--c); border-radius:24px;
+      box-shadow:0 0 10px var(--g1), 0 0 30px var(--g2), inset 0 0 14px var(--g3), 0 10px 34px rgba(0,0,0,0.5);
+      backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); }
+    .card svg { color:var(--c); flex:none; filter:drop-shadow(0 0 6px var(--g1)); }
+    .top { top:96px; left:160px; width:760px; min-height:100px; padding:14px 30px; }
+    .tx { display:flex; flex-direction:column; gap:0px; }
+    .tx b { font-size:46px; font-weight:900; letter-spacing:-0.02em; line-height:1.08;
+      text-shadow:0 2px 6px rgba(0,0,0,0.7), 0 0 8px var(--g1), 0 0 20px var(--g2); }
+    .tx small { font-size:28px; font-weight:700; color:rgba(255,255,255,0.72); line-height:1.2; }
+    .hl { display:inline-block; font-weight:900; color:#fff; transform-origin:50% 70%; }
+    .chips { justify-content:space-between; gap:12px; padding:16px 28px; }
+    .chips.two { justify-content:space-around; }
+    .chip { display:flex; align-items:center; gap:10px; font-size:38px; font-weight:900; }
+    .st { position:relative; display:inline-block; }
+    .st i { position:absolute; left:-4%; right:-4%; top:52%; height:7px; margin-top:-3px; border-radius:4px; background:#ff4fd8;
+      box-shadow:0 0 8px #ff4fd8, 0 0 18px rgba(255,79,216,0.7); transform:scaleX(0); transform-origin:0 50%; }
+    .pillc { left:330px; width:420px; justify-content:center; }
+    .follow { left:220px; width:640px; }
+    .sign { position:absolute; top:86px; left:130px; width:820px; padding:14px 0 20px; text-align:center; font-family:'Inter',sans-serif;
+      border-radius:36px; background:rgba(6,8,16,0.78); box-shadow:0 0 40px rgba(6,8,16,0.5); }
+    .sign small { display:block; font-size:32px; font-weight:800; color:#fff; letter-spacing:0.02em;
+      text-shadow:0 2px 6px rgba(0,0,0,0.85), 0 0 8px rgba(41,240,255,0.6); }
+    .sign b { display:block; font-size:76px; font-weight:900; letter-spacing:0.03em; color:#fff; line-height:1.05;
+      text-shadow:0 0 4px var(--c), 0 0 12px var(--c), 0 0 28px var(--g1), 0 0 52px var(--g2), 0 3px 10px rgba(0,0,0,0.6); }
+    .sign.hook b { font-size:64px; }
+    .sign b em { font-style:normal; color:#ffd6f5; text-shadow:0 2px 6px rgba(0,0,0,0.85), 0 0 6px rgba(255,79,216,0.95), 0 0 16px rgba(255,79,216,0.7), 0 0 32px rgba(255,79,216,0.42); }
+    .sign .st i { height:10px; margin-top:-5px; }
+    .uline { position:absolute; left:120px; right:120px; bottom:12px; height:5px; border-radius:3px; background:#c6ff3d;
+      box-shadow:0 0 8px #c6ff3d, 0 0 18px rgba(198,255,61,0.6); transform-origin:0 50%; transform:scaleX(0); }
+    .sign.hook { top:76px; padding:10px 0 14px; }
+    .hrow { font-size:32px; font-weight:800; color:rgba(255,255,255,0.55); letter-spacing:0.02em; margin-top:2px;
+      text-shadow:0 2px 6px rgba(0,0,0,0.85); }
+    .hrow span { display:inline-block; }
+    .sign:not(.hook) { top:76px; padding:12px 0 18px; }
+    .side { top:250px; width:440px; padding:20px 24px; flex-direction:column; align-items:flex-start; gap:10px; }
+    .side.r { top:340px; left:650px; width:400px; }
+    .side.l { top:96px; left:40px; }
+    .side .tx b { font-size:40px; }
+    .coins { display:flex; gap:8px; margin-left:auto; }
+    .coins svg { color:#ffd84a; filter:drop-shadow(0 0 6px rgba(255,216,74,0.8)); }
+    .grid { display:grid; grid-template-columns:1fr 1fr; gap:8px 18px; padding:16px 26px; }
+    .gi { display:flex; align-items:center; gap:12px; font-size:33px; font-weight:900; white-space:nowrap; transform-origin:0 50%; }
+    .gi i { font-style:normal; flex:none; width:44px; height:44px; border-radius:50%; border:2px solid var(--c); color:var(--c);
+      display:flex; align-items:center; justify-content:center; font-size:28px; box-shadow:0 0 8px var(--g1); }
+  </style>
+  <div id="root" data-composition-id="cards" data-width="1080" data-height="1920">
+    <div id="h0" class="sign hook clip" style="--c:#29f0ff; --g1:rgba(41,240,255,0.75); --g2:rgba(41,240,255,0.38); --g3:rgba(41,240,255,0.22);" data-start="0" data-duration="3.90" data-track-index="0"><b>NAFKAH = <em id="h0e">BEBAN?</em></b><div class="hrow"><span id="h0a">Belanja</span> &middot; <span id="h0b">Jajan</span> &middot; <span id="h0c">Sekolah</span></div></div>
+    <div id="s1" class="sign clip" style="--c:#ff4fd8; --g1:rgba(255,79,216,0.75); --g2:rgba(255,79,216,0.38); --g3:rgba(255,79,216,0.22);" data-start="3.98" data-duration="1.32" data-track-index="0"><b><span class="st">BEBAN<i id="s1x"></i></span></b></div>
+    <div id="k2" class="card side r clip" style="--c:#29f0ff; --g1:rgba(41,240,255,0.75); --g2:rgba(41,240,255,0.38); --g3:rgba(41,240,255,0.22);" data-start="5.34" data-duration="2.41" data-track-index="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" width="46" height="46"><path d="M10 7H6.5A1.5 1.5 0 0 0 5 8.5V12h5V7zM10 12c0 3-1.5 4.5-4 5M19 7h-3.5A1.5 1.5 0 0 0 14 8.5V12h5V7zM19 12c0 3-1.5 4.5-4 5"/></svg><div class="tx"><small>Kata Nabi&hellip;</small><b>Justru ini paling besar pahalanya</b></div></div>
+    <div id="k3" class="card top clip" style="--c:#29f0ff; --g1:rgba(41,240,255,0.75); --g2:rgba(41,240,255,0.38); --g3:rgba(41,240,255,0.22);" data-start="9.95" data-duration="2.67" data-track-index="0"><div class="tx"><small>Nabi pernah menyebut</small><b>EMPAT DINAR</b></div><div class="coins"><span id="k3c0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" width="40" height="40"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="6"/><path d="M12 9v6"/></svg></span><span id="k3c1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" width="40" height="40"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="6"/><path d="M12 9v6"/></svg></span><span id="k3c2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" width="40" height="40"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="6"/><path d="M12 9v6"/></svg></span><span id="k3c3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" width="40" height="40"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="6"/><path d="M12 9v6"/></svg></span></div></div>
+    <div id="k4" class="card top grid clip" style="--c:#c6ff3d; --g1:rgba(198,255,61,0.75); --g2:rgba(198,255,61,0.38); --g3:rgba(198,255,61,0.22);" data-start="12.66" data-duration="7.09" data-track-index="0"><span class="gi" id="k4a"><i>1</i>Jalan Allah</span><span class="gi" id="k4b"><i>2</i>Merdekakan budak</span><span class="gi" id="k4c"><i>3</i>Orang miskin</span><span class="gi" id="k4d"><i>4</i>KELUARGA</span></div>
+    <div id="k5" class="card top clip" style="--c:#ff4fd8; --g1:rgba(255,79,216,0.75); --g2:rgba(255,79,216,0.38); --g3:rgba(255,79,216,0.22);" data-start="21.82" data-duration="1.98" data-track-index="0"><div class="tx"><small>Yang paling&hellip;</small><b>BESAR PAHALANYA</b></div></div>
+    <div id="k6" class="card top clip" style="--c:#c6ff3d; --g1:rgba(198,255,61,0.75); --g2:rgba(198,255,61,0.38); --g3:rgba(198,255,61,0.22);" data-start="26.90" data-duration="2.10" data-track-index="0"><div class="tx"><b><span id="k6k" class="hl" style="margin-right:16px">KELUARGA</span>&nbsp;&gt;&nbsp;<span id="k6o">3 lainnya</span></b><small>pahalanya paling besar</small></div></div>
+    <div id="k7" class="card side l clip" style="--c:#ff4fd8; --g1:rgba(255,79,216,0.75); --g2:rgba(255,79,216,0.38); --g3:rgba(255,79,216,0.22);" data-start="31.80" data-duration="2.20" data-track-index="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" width="46" height="46"><path d="M12 20s-7.5-4.6-7.5-10A4.2 4.2 0 0 1 12 7.4 4.2 4.2 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></svg><div class="tx"><small>Niatkan karena</small><b>ALLAH</b></div></div>
+    <div id="s2" class="sign clip" style="--c:#29f0ff; --g1:rgba(41,240,255,0.75); --g2:rgba(41,240,255,0.38); --g3:rgba(41,240,255,0.22);" data-start="34.05" data-duration="2.53" data-track-index="0"><small>Nafkah untuk keluarga&hellip;</small><b>bukan <span class="st">BEBAN<i id="s2x"></i></span></b></div>
+    <div id="s3" class="sign clip" style="--c:#c6ff3d; --g1:rgba(198,255,61,0.75); --g2:rgba(198,255,61,0.38); --g3:rgba(198,255,61,0.22);" data-start="36.62" data-duration="3.46" data-track-index="0"><small>itu</small><b>IBADAH</b><small>yang paling besar pahalanya</small></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.set("#h0", {opacity:0.3}, 0.3);
+    tl.set("#h0", {opacity:1}, 0.35);
+    tl.set("#h0", {opacity:0.45}, 0.41);
+    tl.set("#h0", {opacity:1}, 0.46);
+    tl.fromTo("#h0", {scale:1.08}, {scale:1, duration:0.6, ease:"power3.out"}, 0);
+    tl.to("#h0e", {textShadow:"0 2px 6px rgba(0,0,0,0.85), 0 0 9px rgba(255,79,216,0.95), 0 0 24px rgba(255,79,216,0.7), 0 0 48px rgba(255,79,216,0.42)", duration:0.35, ease:"sine.inOut", yoyo:true, repeat:3}, 0.9);
+    tl.to("#h0a", {color:"#c6ff3d", textShadow:"0 2px 6px rgba(0,0,0,0.85), 0 0 6px rgba(198,255,61,0.95), 0 0 16px rgba(198,255,61,0.7), 0 0 32px rgba(198,255,61,0.42)", scale:1.12, duration:0.16, ease:"back.out(2.2)"}, 0.46);
+    tl.to("#h0b", {color:"#c6ff3d", textShadow:"0 2px 6px rgba(0,0,0,0.85), 0 0 6px rgba(198,255,61,0.95), 0 0 16px rgba(198,255,61,0.7), 0 0 32px rgba(198,255,61,0.42)", scale:1.12, duration:0.16, ease:"back.out(2.2)"}, 1.5);
+    tl.to("#h0c", {color:"#c6ff3d", textShadow:"0 2px 6px rgba(0,0,0,0.85), 0 0 6px rgba(198,255,61,0.95), 0 0 16px rgba(198,255,61,0.7), 0 0 32px rgba(198,255,61,0.42)", scale:1.12, duration:0.16, ease:"back.out(2.2)"}, 2.6);
+    tl.to("#h0", {opacity:0, y:-10, duration:0.3, ease:"power2.in"}, 3.58);
+    tl.fromTo("#s1", {scale:0.85}, {scale:1, duration:0.45, ease:"power2.out"}, 3.98);
+    tl.set("#s1", {opacity:1}, 3.98);
+    tl.set("#s1", {opacity:0.2}, 4.04);
+    tl.set("#s1", {opacity:1}, 4.09);
+    tl.set("#s1", {opacity:0.35}, 4.16);
+    tl.set("#s1", {opacity:1}, 4.21);
+    tl.to("#s1", {opacity:0, duration:0.3, ease:"power2.in"}, 5.00);
+    tl.fromTo("#k2", {x:40}, {x:0, duration:0.45, ease:"power2.out"}, 5.34);
+    tl.set("#k2", {opacity:1}, 5.34);
+    tl.set("#k2", {opacity:0.2}, 5.40);
+    tl.set("#k2", {opacity:1}, 5.45);
+    tl.set("#k2", {opacity:0.35}, 5.52);
+    tl.set("#k2", {opacity:1}, 5.57);
+    tl.to("#k2", {opacity:0, duration:0.3, ease:"power2.in"}, 7.45);
+    tl.fromTo("#k3", {y:18}, {y:0, duration:0.45, ease:"power2.out"}, 9.95);
+    tl.set("#k3", {opacity:1}, 9.95);
+    tl.set("#k3", {opacity:0.2}, 10.01);
+    tl.set("#k3", {opacity:1}, 10.06);
+    tl.set("#k3", {opacity:0.35}, 10.13);
+    tl.set("#k3", {opacity:1}, 10.18);
+    tl.to("#k3", {opacity:0, duration:0.3, ease:"power2.in"}, 12.32);
+    tl.fromTo("#k4", {y:18}, {y:0, duration:0.45, ease:"power2.out"}, 12.66);
+    tl.set("#k4", {opacity:1}, 12.66);
+    tl.set("#k4", {opacity:0.2}, 12.72);
+    tl.set("#k4", {opacity:1}, 12.77);
+    tl.set("#k4", {opacity:0.35}, 12.84);
+    tl.set("#k4", {opacity:1}, 12.89);
+    tl.to("#k4", {opacity:0, duration:0.3, ease:"power2.in"}, 19.45);
+    tl.fromTo("#k5", {scale:0.85}, {scale:1, duration:0.45, ease:"power2.out"}, 21.82);
+    tl.set("#k5", {opacity:1}, 21.82);
+    tl.set("#k5", {opacity:0.2}, 21.88);
+    tl.set("#k5", {opacity:1}, 21.93);
+    tl.set("#k5", {opacity:0.35}, 22.00);
+    tl.set("#k5", {opacity:1}, 22.05);
+    tl.to("#k5", {opacity:0, duration:0.3, ease:"power2.in"}, 23.50);
+    tl.fromTo("#k6", {y:18}, {y:0, duration:0.45, ease:"power2.out"}, 26.90);
+    tl.set("#k6", {opacity:1}, 26.90);
+    tl.set("#k6", {opacity:0.2}, 26.96);
+    tl.set("#k6", {opacity:1}, 27.01);
+    tl.set("#k6", {opacity:0.35}, 27.08);
+    tl.set("#k6", {opacity:1}, 27.13);
+    tl.to("#k6", {opacity:0, duration:0.3, ease:"power2.in"}, 28.70);
+    tl.fromTo("#k7", {x:-40}, {x:0, duration:0.45, ease:"power2.out"}, 31.80);
+    tl.set("#k7", {opacity:1}, 31.80);
+    tl.set("#k7", {opacity:0.2}, 31.86);
+    tl.set("#k7", {opacity:1}, 31.91);
+    tl.set("#k7", {opacity:0.35}, 31.98);
+    tl.set("#k7", {opacity:1}, 32.03);
+    tl.to("#k7", {opacity:0, duration:0.3, ease:"power2.in"}, 33.70);
+    tl.fromTo("#s2", {scale:0.85}, {scale:1, duration:0.45, ease:"power2.out"}, 34.05);
+    tl.set("#s2", {opacity:1}, 34.05);
+    tl.set("#s2", {opacity:0.2}, 34.11);
+    tl.set("#s2", {opacity:1}, 34.16);
+    tl.set("#s2", {opacity:0.35}, 34.23);
+    tl.set("#s2", {opacity:1}, 34.28);
+    tl.to("#s2", {opacity:0, duration:0.3, ease:"power2.in"}, 36.28);
+    tl.fromTo("#s3", {scale:0.85}, {scale:1, duration:0.45, ease:"power2.out"}, 36.62);
+    tl.set("#s3", {opacity:1}, 36.62);
+    tl.set("#s3", {opacity:0.2}, 36.68);
+    tl.set("#s3", {opacity:1}, 36.73);
+    tl.set("#s3", {opacity:0.35}, 36.80);
+    tl.set("#s3", {opacity:1}, 36.85);
+    tl.fromTo("#s1x", {scaleX:0}, {scaleX:1, duration:0.16, ease:"power2.out"}, 4.96);
+    tl.set("#s1 b", {x:10}, 5.01);
+    tl.set("#s1 b", {x:-12}, 5.05);
+    tl.set("#s1 b", {x:7}, 5.09);
+    tl.set("#s1 b", {x:-4}, 5.13);
+    tl.set("#s1 b", {x:0}, 5.17);
+    tl.fromTo("#k3c0 svg", {scale:0, rotation:-90}, {scale:1, rotation:0, duration:0.35, ease:"back.out(2.4)"}, 11.32);
+    tl.fromTo("#k3c1 svg", {scale:0, rotation:-90}, {scale:1, rotation:0, duration:0.35, ease:"back.out(2.4)"}, 11.42);
+    tl.fromTo("#k3c2 svg", {scale:0, rotation:-90}, {scale:1, rotation:0, duration:0.35, ease:"back.out(2.4)"}, 11.52);
+    tl.fromTo("#k3c3 svg", {scale:0, rotation:-90}, {scale:1, rotation:0, duration:0.35, ease:"back.out(2.4)"}, 11.62);
+    tl.fromTo("#k4a", {opacity:0.35}, {opacity:1, duration:0.2, ease:"power2.out"}, 12.69);
+    tl.fromTo("#k4b", {opacity:0.35}, {opacity:1, duration:0.2, ease:"power2.out"}, 14.85);
+    tl.fromTo("#k4c", {opacity:0.35}, {opacity:1, duration:0.2, ease:"power2.out"}, 16.66);
+    tl.fromTo("#k4d", {opacity:0.35}, {opacity:1, duration:0.2, ease:"power2.out"}, 18.1);
+    tl.fromTo("#k4a i", {scale:0.6}, {scale:1, duration:0.3, ease:"back.out(2.5)"}, 12.69);
+    tl.fromTo("#k4b i", {scale:0.6}, {scale:1, duration:0.3, ease:"back.out(2.5)"}, 14.85);
+    tl.fromTo("#k4c i", {scale:0.6}, {scale:1, duration:0.3, ease:"back.out(2.5)"}, 16.66);
+    tl.fromTo("#k4d i", {scale:0.6}, {scale:1, duration:0.3, ease:"back.out(2.5)"}, 18.1);
+    tl.to("#k4d", {color:"#c6ff3d", textShadow:"0 2px 6px rgba(0,0,0,0.85), 0 0 8px rgba(198,255,61,0.95), 0 0 21px rgba(198,255,61,0.7), 0 0 42px rgba(198,255,61,0.42)", scale:1.1, duration:0.2, ease:"back.out(2.2)"}, 18.76);
+    tl.to(["#k4a", "#k4b", "#k4c"], {opacity:0.45, duration:0.3, ease:"power2.out"}, 18.76);
+    tl.to("#k6k", {color:"#c6ff3d", textShadow:"0 2px 6px rgba(0,0,0,0.85), 0 0 6px rgba(198,255,61,0.95), 0 0 16px rgba(198,255,61,0.7), 0 0 32px rgba(198,255,61,0.42)", scale:1.1, duration:0.18, ease:"back.out(2.2)"}, 27.11);
+    tl.to("#k6o", {opacity:0.45, duration:0.3, ease:"power2.out"}, 27.77);
+    tl.fromTo("#s2x", {scaleX:0}, {scaleX:1, duration:0.16, ease:"power2.out"}, 36.02);
+    tl.set("#s2 b", {x:9}, 36.06);
+    tl.set("#s2 b", {x:-10}, 36.1);
+    tl.set("#s2 b", {x:6}, 36.14);
+    tl.set("#s2 b", {x:0}, 36.18);
+    tl.to("#s3 b", {textShadow:"0 2px 6px rgba(0,0,0,0.85), 0 0 10px rgba(198,255,61,0.95), 0 0 26px rgba(198,255,61,0.7), 0 0 51px rgba(198,255,61,0.42)", scale:1.06, duration:0.5, ease:"sine.inOut", yoyo:true, repeat:3}, 37.4);
+    window.__timelines["cards"] = tl;
+  </script>
+</template>
