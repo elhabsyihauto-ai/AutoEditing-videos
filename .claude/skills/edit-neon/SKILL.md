@@ -1,6 +1,6 @@
 ---
 name: edit-neon
-description: Gaya edit terkunci milik pemilik repo untuk video talking-head/podcast vertikal 9:16 (TikTok/Reels, konten dakwah/rumah tangga) - caption neon kata-per-kata, kartu neon gelap, teks neon raksasa di belakang kepala, zoom kamera, SFX pelan, tanpa B-roll/musik. Pakai setiap kali pemilik mengirim video lalu minta "edit", "editkan", "edit video ini", "pakai gaya biasa", atau menyebut gaya neon. Dibangun di atas HyperFrames.
+description: Gaya edit terkunci milik pemilik repo untuk video talking-head/podcast vertikal 9:16 (TikTok/Reels, konten dakwah/rumah tangga) - caption neon kata-per-kata, kartu neon gelap, teks neon raksasa di belakang kepala, zoom kamera, SFX pelan, foto selipan hanya dari kiriman pemilik, tanpa musik tambahan. Pakai setiap kali pemilik mengirim video lalu minta "edit", "editkan", "edit video ini", "pakai gaya biasa", atau menyebut gaya neon. Dibangun di atas HyperFrames.
 ---
 
 # Gaya edit neon (terkunci)
