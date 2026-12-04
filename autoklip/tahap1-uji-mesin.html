@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AutoKlip — Uji Mesin (Tahap 1)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<!--
+  AutoKlip — Tahap 1: uji mesin penyambung klip.
+  Kode ditulis dari nol untuk AutoKlip.
+
+  Pustaka pihak ketiga (dimuat dari CDN jsDelivr saat halaman dibuka):
+  - Mediabunny 1.66.5 — https://github.com/Vanilagy/mediabunny — lisensi MPL-2.0
+    (baca/tulis MP4 + WebCodecs). Tidak diubah, dipakai apa adanya.
+  - @mediabunny/aac-encoder 1.66.5 — lisensi MPL-2.0; di dalamnya memakai potongan
+    FFmpeg (LGPL-2.1+). Hanya dimuat bila HP tidak punya penyandi AAC bawaan.
+-->
+<style>
+  :root { --utama:#0B7A6E; --utama-muda:#E3F3F1; --teks:#1B2422; --abu:#66736F; --garis:#D5DFDC; --merah:#B3261E; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Plus Jakarta Sans", system-ui, sans-serif; color:var(--teks); background:#F6F9F8; }
+  main { max-width:560px; margin:0 auto; padding:16px 14px 40px; }
+  h1 { font-size:20px; margin:4px 0 2px; color:var(--utama); }
+  .sub { color:var(--abu); font-size:13px; margin:0 0 14px; }
+  .kartu { background:#fff; border:1px solid var(--garis); border-radius:14px; padding:14px; margin-bottom:12px; }
+  .kartu h2 { font-size:15px; margin:0 0 10px; }
+  button, .tombol { font:inherit; font-weight:600; border:0; border-radius:10px; padding:12px 14px; cursor:pointer;
+    background:var(--utama); color:#fff; font-size:15px; text-decoration:none; display:inline-block; text-align:center; }
+  button:disabled { opacity:.45; cursor:not-allowed; }
+  .tombol-kedua { background:var(--utama-muda); color:var(--utama); }
+  .lebar { width:100%; }
+  .kecil { padding:6px 10px; font-size:13px; border-radius:8px; }
+  .klip { border:1px solid var(--garis); border-radius:10px; padding:10px; margin-bottom:8px; }
+  .klip-atas { display:flex; gap:8px; align-items:center; }
+  .nomor { background:var(--utama); color:#fff; border-radius:50%; width:24px; height:24px; flex:none;
+    display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:700; }
+  .nama { flex:1; font-size:14px; font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .info { color:var(--abu); font-size:12px; margin:6px 0; }
+  .potong { display:flex; gap:10px; }
+  .potong label { flex:1; font-size:12px; color:var(--abu); }
+  .potong input { width:100%; font:inherit; font-size:16px; padding:8px; border:1px solid var(--garis); border-radius:8px; margin-top:3px; }
+  .ringkas { font-size:14px; margin:8px 0 0; }
+  .bar { height:12px; background:var(--utama-muda); border-radius:6px; overflow:hidden; margin:10px 0 6px; }
+  .bar > div { height:100%; width:0; background:var(--utama); transition:width .2s; }
+  .status { font-size:14px; }
+  video { width:100%; max-height:60vh; background:#000; border-radius:10px; }
+  .baris { display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; }
+  .baris > * { flex:1; }
+  #log { width:100%; height:180px; font-family:ui-monospace, monospace; font-size:11px; line-height:1.4;
+    border:1px solid var(--garis); border-radius:8px; padding:8px; background:#0F1716; color:#CFE8E3; resize:vertical; }
+  .cek { font-size:13px; color:var(--abu); display:flex; gap:6px; align-items:center; margin-top:10px; }
+  .salah { color:var(--merah); }
+  .tersembunyi { display:none; }
+</style>
+</head>
+<body>
+<main>
+  <h1>AutoKlip · Uji Mesin</h1>
+  <p class="sub">Tahap 1: menyambung 2–4 klip jadi satu MP4, langsung di HP. Video tidak diunggah ke mana pun.</p>
+
+  <section class="kartu">
+    <h2>1. Pilih klip</h2>
+    <input id="pilihFile" type="file" accept="video/mp4,video/*" multiple class="tersembunyi">
+    <button id="tombolPilih" class="lebar">+ Pilih klip dari Galeri</button>
+    <div id="daftarKlip" style="margin-top:10px"></div>
+    <p id="ringkasan" class="ringkas"></p>
+  </section>
+
+  <section class="kartu">
+    <h2>2. Sambung</h2>
+    <button id="tombolRender" class="lebar" disabled>Sambung &amp; render</button>
+    <div class="bar"><div id="isiBar"></div></div>
+    <div id="status" class="status">Pilih minimal 2 klip dulu.</div>
+    <label class="cek"><input type="checkbox" id="paksaB"> Paksa cara B (cadangan) — hanya untuk uji</label>
+  </section>
+
+  <section id="kartuHasil" class="kartu tersembunyi">
+    <h2>3. Hasil</h2>
+    <video id="pratinjau" controls playsinline></video>
+    <div id="infoHasil" class="info"></div>
+    <div class="baris">
+      <a id="tombolUnduh" class="tombol">Unduh</a>
+      <button id="tombolBagikan" class="tombol-kedua">Bagikan / Simpan</button>
+    </div>
+  </section>
+
+  <section class="kartu">
+    <h2>Log teknis</h2>
+    <textarea id="log" readonly></textarea>
+    <div class="baris"><button id="tombolSalinLog" class="tombol-kedua kecil">Salin log</button></div>
+  </section>
+</main>
+
+<script type="module">
+// =====================================================================
+//  PENGATURAN (satu tempat)
+// =====================================================================
+const SETELAN = {
+  lebar: 720, tinggi: 1280,       // hasil 9:16
+  fps: 30,
+  sampleRate: 48000, kanal: 2,    // audio hasil
+  potongBawaan: 0.5,              // detik
+  minKlip: 2, maksKlip: 4,
+  fadeSambungan: 0.008,           // 8 ms fade di tiap sambungan agar tidak "klik"
+  versiMediabunny: '1.66.5',
+};
+const URL_MB  = `https://cdn.jsdelivr.net/npm/mediabunny@${SETELAN.versiMediabunny}/+esm`;
+const URL_AAC = `https://cdn.jsdelivr.net/npm/@mediabunny/aac-encoder@${SETELAN.versiMediabunny}/+esm`;
+
+// =====================================================================
+//  RENCANA EDIT (satu-satunya sumber data). File asli disimpan terpisah.
+// =====================================================================
+const rencana = {
+  versi: 1,
+  keluaran: { lebar: SETELAN.lebar, tinggi: SETELAN.tinggi, fps: SETELAN.fps },
+  klip: [],   // { id, nama, durasi, potongAwal, potongAkhir }
+};
+const fileKlip = new Map(); // id -> File
+
+// ---- Satu sumber angka: semua durasi dihitung lewat fungsi-fungsi ini ----
+const bulatFrame = (detik) => Math.max(0, Math.round(detik * rencana.keluaran.fps)) / rencana.keluaran.fps;
+const durasiDipakai = (k) => bulatFrame(k.durasi - k.potongAwal - k.potongAkhir);
+const jumlahFrame = (k) => Math.round(durasiDipakai(k) * rencana.keluaran.fps);
+const mulaiDiHasil = (i) => rencana.klip.slice(0, i).reduce((s, k) => s + durasiDipakai(k), 0);
+const durasiTotal = () => mulaiDiHasil(rencana.klip.length);
+const fmt = (d) => d.toFixed(2).replace('.', ',') + ' dtk';
+const persen = (x) => Math.min(100, Math.max(0, Math.round(x * 100)));
+
+// =====================================================================
+//  LOG
+// =====================================================================
+const elLog = document.getElementById('log');
+const t0Halaman = performance.now();
+function log(pesan) {
+  const t = ((performance.now() - t0Halaman) / 1000).toFixed(1).padStart(6);
+  elLog.value += `[${t}s] ${pesan}\n`;
+  elLog.scrollTop = elLog.scrollHeight;
+}
+const pesanGalat = (e) => (e && (e.name ? e.name + ': ' : '') + (e.message || e)) || String(e);
+window.addEventListener('error', (e) => log('GALAT tak terduga: ' + e.message));
+window.addEventListener('unhandledrejection', (e) => log('GALAT tak terduga: ' + pesanGalat(e.reason)));
+
+// =====================================================================
+//  ELEMEN
+// =====================================================================
+const $ = (id) => document.getElementById(id);
+const el = {
+  pilihFile: $('pilihFile'), tombolPilih: $('tombolPilih'), daftar: $('daftarKlip'), ringkasan: $('ringkasan'),
+  render: $('tombolRender'), bar: $('isiBar'), status: $('status'), paksaB: $('paksaB'),
+  kartuHasil: $('kartuHasil'), pratinjau: $('pratinjau'), infoHasil: $('infoHasil'),
+  unduh: $('tombolUnduh'), bagikan: $('tombolBagikan'), salinLog: $('tombolSalinLog'),
+};
+let sedangRender = false;
+let hasilTerakhir = null; // { blob, nama, url }
+
+function setKemajuan(rasio, teks) {
+  el.bar.style.width = persen(rasio) + '%';
+  el.status.textContent = `${persen(rasio)}% — ${teks}`;
+}
+
+// =====================================================================
+//  CEK LINGKUNGAN + MUAT PUSTAKA
+// =====================================================================
+let MB = null;          // modul Mediabunny bila berhasil dimuat
+const muatMB = (async () => {
+  log('AutoKlip Uji Mesin v1 · ' + navigator.userAgent);
+  log(`WebCodecs: VideoEncoder=${'VideoEncoder' in window}, VideoDecoder=${'VideoDecoder' in window}, AudioEncoder=${'AudioEncoder' in window}, AudioDecoder=${'AudioDecoder' in window}`);
+  log(`MediaRecorder=${'MediaRecorder' in window}, captureStream=${'captureStream' in HTMLCanvasElement.prototype}, isSecureContext=${window.isSecureContext}`);
+  try {
+    MB = await import(URL_MB);
+    log('Mediabunny dimuat dari CDN ✓ (Canvas mengizinkan CDN)');
+  } catch (e) {
+    log('Mediabunny GAGAL dimuat dari CDN: ' + pesanGalat(e) + ' → hanya cara B yang bisa dipakai');
+  }
+})();
+
+// =====================================================================
+//  DAFTAR KLIP
+// =====================================================================
+el.tombolPilih.onclick = () => el.pilihFile.click();
+el.pilihFile.onchange = async () => {
+  const files = [...el.pilihFile.files];
+  el.pilihFile.value = '';
+  for (const f of files) {
+    if (rencana.klip.length >= SETELAN.maksKlip) { log(`Maksimal ${SETELAN.maksKlip} klip; "${f.name}" dilewati`); continue; }
+    try {
+      const durasi = await bacaDurasi(f);
+      const id = 'k' + Math.random().toString(36).slice(2, 8);
+      fileKlip.set(id, f);
+      rencana.klip.push({ id, nama: f.name, durasi, potongAwal: SETELAN.potongBawaan, potongAkhir: SETELAN.potongBawaan });
+      log(`Klip ditambah: "${f.name}" ${(f.size / 1e6).toFixed(1)} MB, ${f.type || 'tipe?'}, durasi ${durasi.toFixed(3)} dtk`);
+    } catch (e) {
+      log(`Klip "${f.name}" tidak bisa dibaca: ${pesanGalat(e)}`);
+    }
+  }
+  tampilkanDaftar();
+};
+
+async function bacaDurasi(file) {
+  await muatMB;
+  if (MB) {
+    const input = new MB.Input({ source: new MB.BlobSource(file), formats: MB.ALL_FORMATS });
+    try {
+      const vt = await input.getPrimaryVideoTrack();
+      if (!vt) throw new Error('file ini tidak punya gambar video');
+      const awal = await vt.getFirstTimestamp();
+      const akhir = await vt.computeDuration();
+      const at = await input.getPrimaryAudioTrack();
+      log(`  info: ${vt.codec} ${vt.displayWidth}x${vt.displayHeight}, rotasi ${vt.rotation}°, audio=${at ? at.codec + ' ' + at.sampleRate + 'Hz ' + at.numberOfChannels + 'ch' : 'tidak ada'}`);
+      return akhir - awal;
+    } finally { input.dispose?.(); }
+  }
+  // cadangan: baca lewat elemen <video>
+  return await new Promise((ok, gagal) => {
+    const v = document.createElement('video');
+    v.preload = 'metadata';
+    v.src = URL.createObjectURL(file);
+    v.onloadedmetadata = () => { ok(v.duration); URL.revokeObjectURL(v.src); };
+    v.onerror = () => gagal(new Error('browser tidak bisa membuka video ini'));
+  });
+}
+
+function tampilkanDaftar() {
+  el.daftar.innerHTML = '';
+  rencana.klip.forEach((k, i) => {
+    const kotak = document.createElement('div');
+    kotak.className = 'klip';
+    kotak.innerHTML = `
+      <div class="klip-atas">
+        <span class="nomor">${i + 1}</span>
+        <span class="nama"></span>
+        <button class="tombol-kedua kecil" data-aksi="naik" ${i === 0 ? 'disabled' : ''}>↑</button>
+        <button class="tombol-kedua kecil" data-aksi="turun" ${i === rencana.klip.length - 1 ? 'disabled' : ''}>↓</button>
+        <button class="tombol-kedua kecil" data-aksi="hapus">✕</button>
+      </div>
+      <div class="info"></div>
+      <div class="potong">
+        <label>Potong awal (dtk)<input type="number" inputmode="decimal" min="0" step="0.1" data-kolom="potongAwal"></label>
+        <label>Potong akhir (dtk)<input type="number" inputmode="decimal" min="0" step="0.1" data-kolom="potongAkhir"></label>
+      </div>`;
+    kotak.querySelector('.nama').textContent = k.nama;
+    const info = kotak.querySelector('.info');
+    const perbaruiInfo = () => {
+      const d = durasiDipakai(k);
+      info.innerHTML = `Durasi asli ${fmt(k.durasi)} → dipakai <b>${fmt(d)}</b>` + (d <= 0 ? ' <span class="salah">(potongan terlalu besar)</span>' : '');
+    };
+    perbaruiInfo();
+    kotak.querySelectorAll('input').forEach((inp) => {
+      inp.value = k[inp.dataset.kolom];
+      inp.oninput = () => {
+        const n = parseFloat(String(inp.value).replace(',', '.'));
+        k[inp.dataset.kolom] = isFinite(n) && n >= 0 ? n : 0;
+        perbaruiInfo(); perbaruiRingkasan();
+      };
+    });
+    kotak.querySelectorAll('button').forEach((b) => b.onclick = () => {
+      if (sedangRender) return;
+      const a = b.dataset.aksi;
+      if (a === 'hapus') { fileKlip.delete(k.id); rencana.klip.splice(i, 1); }
+      if (a === 'naik') [rencana.klip[i - 1], rencana.klip[i]] = [rencana.klip[i], rencana.klip[i - 1]];
+      if (a === 'turun') [rencana.klip[i + 1], rencana.klip[i]] = [rencana.klip[i], rencana.klip[i + 1]];
+      tampilkanDaftar();
+    });
+    el.daftar.appendChild(kotak);
+  });
+  el.tombolPilih.disabled = rencana.klip.length >= SETELAN.maksKlip;
+  perbaruiRingkasan();
+}
+
+function perbaruiRingkasan() {
+  const n = rencana.klip.length;
+  const sahPotong = rencana.klip.every((k) => durasiDipakai(k) > 0);
+  el.ringkasan.innerHTML = n ? `${n} klip · durasi hasil <b>${fmt(durasiTotal())}</b>` : '';
+  el.render.disabled = sedangRender || n < SETELAN.minKlip || !sahPotong;
+  if (!sedangRender) el.status.textContent = n < SETELAN.minKlip ? 'Pilih minimal 2 klip dulu.' : (sahPotong ? 'Siap disambung.' : 'Periksa angka potongan.');
+}
+
+// =====================================================================
+//  TOMBOL RENDER
+// =====================================================================
+el.render.onclick = async () => {
+  if (sedangRender) return;
+  sedangRender = true; perbaruiRingkasan(); el.tombolPilih.disabled = true;
+  el.kartuHasil.classList.add('tersembunyi');
+  if (hasilTerakhir) { URL.revokeObjectURL(hasilTerakhir.url); hasilTerakhir = null; }
+  // Siapkan AudioContext SEKARANG (masih dalam sentuhan pengguna) — dipakai cara B.
+  const ctxAudio = new (window.AudioContext || window.webkitAudioContext)();
+  ctxAudio.resume();
+  let kunciLayar = null;
+  try { kunciLayar = await navigator.wakeLock?.request('screen'); } catch {}
+
+  const salinanRencana = JSON.parse(JSON.stringify(rencana));
+  log('— Mulai render. Rencana edit: ' + JSON.stringify(salinanRencana));
+  log(`Target durasi hasil: ${durasiTotal().toFixed(3)} dtk (${rencana.klip.reduce((s, k) => s + jumlahFrame(k), 0)} frame @${SETELAN.fps}fps)`);
+  const mulai = performance.now();
+  let hasil = null;
+  try {
+    await muatMB;
+    if (el.paksaB.checked) {
+      log('Cara A dilewati (dipaksa cara B)');
+    } else {
+      try {
+        log('CARA A: WebCodecs + Mediabunny → MP4');
+        hasil = await renderCaraA((r, t) => setKemajuan(r, t));
+      } catch (e) {
+        log(`CARA A GAGAL di langkah "${langkahA}": ${pesanGalat(e)}`);
+        log('→ mencoba CARA B (cadangan)…');
+      }
+    }
+    if (!hasil) {
+      log('CARA B: putar ke <canvas> + MediaRecorder');
+      hasil = await renderCaraB(ctxAudio, (r, t) => setKemajuan(r, t));
+    }
+    const detik = (performance.now() - mulai) / 1000;
+    log(`Render selesai dalam ${detik.toFixed(1)} dtk dengan ${hasil.cara}. Ukuran ${(hasil.blob.size / 1e6).toFixed(2)} MB, tipe ${hasil.blob.type}`);
+    setKemajuan(1, `Selesai (${hasil.cara}) dalam ${detik.toFixed(0)} dtk`);
+    await tampilkanHasil(hasil);
+  } catch (e) {
+    log('RENDER GAGAL: ' + pesanGalat(e));
+    if (e && e.stack) log(e.stack.split('\n').slice(0, 4).join(' | '));
+    el.status.innerHTML = '<span class="salah">Gagal. Salin log di bawah dan kirimkan.</span>';
+  } finally {
+    sedangRender = false;
+    try { kunciLayar?.release(); } catch {}
+    ctxAudio.close().catch(() => {});
+    el.tombolPilih.disabled = rencana.klip.length >= SETELAN.maksKlip;
+    el.render.disabled = rencana.klip.length < SETELAN.minKlip;
+  }
+};
+
+// =====================================================================
+//  CARA A — WebCodecs (decode + encode) + Mediabunny (MP4)
+// =====================================================================
+let langkahA = '-';
+async function renderCaraA(lapor) {
+  langkahA = 'memuat pustaka';
+  if (!MB) throw new Error('Mediabunny tidak termuat');
+  if (!('VideoEncoder' in window)) throw new Error('Browser ini tidak punya WebCodecs');
+  const { lebar, tinggi, fps } = rencana.keluaran;
+
+  langkahA = 'cek penyandi video H.264';
+  const bisaAvc = await MB.canEncodeVideo('avc', { width: lebar, height: tinggi, bitrate: MB.QUALITY_HIGH });
+  log(`  bisa encode H.264 ${lebar}x${tinggi}: ${bisaAvc}`);
+  if (!bisaAvc) throw new Error('HP ini tidak bisa membuat video H.264 lewat WebCodecs');
+
+  // Buka semua klip
+  langkahA = 'membuka klip';
+  const sumber = [];
+  for (const k of rencana.klip) {
+    const input = new MB.Input({ source: new MB.BlobSource(fileKlip.get(k.id)), formats: MB.ALL_FORMATS });
+    const vt = await input.getPrimaryVideoTrack();
+    const at = await input.getPrimaryAudioTrack();
+    if (!(await vt.canDecode())) throw new Error(`klip "${k.nama}": gambar ${vt.codec} tidak bisa dibaca HP ini`);
+    let bisaAudio = false;
+    if (at) { bisaAudio = await at.canDecode(); if (!bisaAudio) log(`  ! audio ${at.codec} di "${k.nama}" tidak bisa dibaca → diganti hening`); }
+    const t0 = await vt.getFirstTimestamp();
+    sumber.push({ k, input, vt, at: bisaAudio ? at : null, t0 });
+  }
+  const adaAudio = sumber.some((s) => s.at);
+
+  // Siapkan penyandi audio
+  let kodekAudio = null;
+  if (adaAudio) {
+    langkahA = 'cek penyandi audio AAC';
+    if (await MB.canEncodeAudio('aac', { numberOfChannels: SETELAN.kanal, sampleRate: SETELAN.sampleRate })) {
+      kodekAudio = 'aac'; log('  AAC bawaan HP tersedia ✓');
+    } else {
+      log('  AAC bawaan tidak ada → memuat penyandi AAC cadangan…');
+      try {
+        const { registerAacEncoder } = await import(URL_AAC);
+        registerAacEncoder();
+        kodekAudio = 'aac'; log('  penyandi AAC cadangan dimuat ✓');
+      } catch (e) {
+        log('  penyandi AAC cadangan gagal: ' + pesanGalat(e));
+        if (await MB.canEncodeAudio('opus')) { kodekAudio = 'opus'; log('  ! memakai Opus di dalam MP4 (mungkin tidak didukung semua aplikasi)'); }
+        else throw new Error('tidak ada penyandi audio yang bisa dipakai');
+      }
+    }
+  } else log('  semua klip tanpa audio → hasil tanpa suara');
+
+  // ---- Langkah 1: rakit audio jadi satu jalur panjang (Float32, 48 kHz stereo)
+  langkahA = 'membaca & merakit audio';
+  const SR = SETELAN.sampleRate;
+  const totalSampel = Math.round(durasiTotal() * SR);
+  const jalur = [new Float32Array(totalSampel), new Float32Array(totalSampel)];
+  if (adaAudio) {
+    for (let i = 0; i < sumber.length; i++) {
+      const { k, at, t0 } = sumber[i];
+      const awalHasil = Math.round(mulaiDiHasil(i) * SR);
+      const panjang = Math.round(durasiDipakai(k) * SR);
+      if (at) {
+        const mulaiSrc = t0 + k.potongAwal, akhirSrc = mulaiSrc + durasiDipakai(k);
+        const sink = new MB.AudioBufferSink(at);
+        for await (const { buffer, timestamp } of sink.buffers(mulaiSrc, akhirSrc)) {
+          salinAudio(buffer, timestamp - mulaiSrc, jalur, awalHasil, panjang, SR);
+        }
+      }
+      // fade sangat pendek di ujung tiap klip agar sambungan tidak berbunyi "klik"
+      const nFade = Math.min(Math.round(SETELAN.fadeSambungan * SR), panjang >> 1);
+      for (const ch of jalur) for (let j = 0; j < nFade; j++) {
+        const g = j / nFade;
+        ch[awalHasil + j] *= g;
+        ch[awalHasil + panjang - 1 - j] *= g;
+      }
+      lapor(0.1 * (i + 1) / sumber.length, `merakit audio klip ${i + 1}`);
+    }
+    let puncak = 0, rusak = 0;
+    for (const ch of jalur) for (let j = 0; j < ch.length; j++) {
+      const v = ch[j];
+      if (!Number.isFinite(v)) { ch[j] = 0; rusak++; } else if (Math.abs(v) > puncak) puncak = Math.abs(v);
+    }
+    log(`  audio dirakit: ${totalSampel} sampel (${(totalSampel / SR).toFixed(3)} dtk), puncak ${puncak.toFixed(2)}` + (rusak ? `, ${rusak} sampel rusak dinolkan` : ''));
+  }
+
+  // ---- Langkah 2: siapkan file MP4 keluaran
+  langkahA = 'menyiapkan MP4';
+  const target = new MB.BufferTarget();
+  const output = new MB.Output({ format: new MB.Mp4OutputFormat({ fastStart: 'in-memory' }), target });
+  const srcVideo = new MB.VideoSampleSource({ codec: 'avc', bitrate: MB.QUALITY_HIGH, keyFrameInterval: 1 });
+  output.addVideoTrack(srcVideo, { frameRate: fps });
+  let srcAudio = null;
+  if (kodekAudio) { srcAudio = new MB.AudioSampleSource({ codec: kodekAudio, bitrate: MB.QUALITY_HIGH }); output.addAudioTrack(srcAudio); }
+  await output.start();
+
+  // audio dikirim sedikit demi sedikit, mengikuti posisi video
+  let audioTerkirim = 0;
+  const POTONG_AUDIO = SR / 2; // 0,5 dtk per kiriman
+  async function kirimAudioSampai(detik) {
+    if (!srcAudio) return;
+    const batas = Math.min(totalSampel, Math.round(detik * SR));
+    while (audioTerkirim < batas) {
+      const n = Math.min(POTONG_AUDIO, totalSampel - audioTerkirim);
+      const data = new Float32Array(n * 2);
+      data.set(jalur[0].subarray(audioTerkirim, audioTerkirim + n), 0);
+      data.set(jalur[1].subarray(audioTerkirim, audioTerkirim + n), n);
+      const s = new MB.AudioSample({ data, format: 'f32-planar', numberOfChannels: 2, sampleRate: SR, timestamp: audioTerkirim / SR });
+      await srcAudio.add(s); s.close();
+      audioTerkirim += n;
+    }
+  }
+
+  // ---- Langkah 3: baca frame tiap klip (30 fps tetap), sandikan ulang
+  const totalFrame = sumber.reduce((s, x) => s + jumlahFrame(x.k), 0);
+  let frameKe = 0, frameHitam = 0;
+  const tMulai = performance.now();
+  for (let i = 0; i < sumber.length; i++) {
+    const { k, vt, t0 } = sumber[i];
+    langkahA = `membaca & menyandikan gambar klip ${i + 1}`;
+    const n = jumlahFrame(k);
+    const awalHasil = mulaiDiHasil(i);
+    const sink = new MB.CanvasSink(vt, { width: lebar, height: tinggi, fit: 'cover', poolSize: 2 });
+    const waktu = Array.from({ length: n }, (_, f) => t0 + k.potongAwal + f / fps + 1e-4);
+    let kanvasTerakhir = null, f = 0;
+    for await (const wc of sink.canvasesAtTimestamps(waktu)) {
+      let kanvas = wc?.canvas ?? kanvasTerakhir;
+      if (!kanvas) {                       // tidak ada frame sama sekali → isi dengan frame pertama klip
+        const pertama = await sink.getCanvas(t0);
+        kanvas = pertama?.canvas;
+        if (!kanvas) throw new Error(`klip ${i + 1}: frame pertama tidak terbaca`);
+        frameHitam++;
+      }
+      const ts = awalHasil + f / fps;
+      const frame = new VideoFrame(kanvas, { timestamp: Math.round(ts * 1e6), duration: Math.round(1e6 / fps) });
+      const sampel = new MB.VideoSample(frame, { timestamp: ts, duration: 1 / fps });
+      await srcVideo.add(sampel);
+      sampel.close(); frame.close();
+      kanvasTerakhir = wc?.canvas ?? kanvasTerakhir;
+      f++; frameKe++;
+      if (frameKe % 15 === 0) {
+        await kirimAudioSampai(ts + 0.5);
+        const kecepatan = frameKe / ((performance.now() - tMulai) / 1000);
+        lapor(0.1 + 0.87 * frameKe / totalFrame, `klip ${i + 1}/${sumber.length} · ${kecepatan.toFixed(1)} frame/dtk`);
+      }
+    }
+    if (f !== n) throw new Error(`klip ${i + 1}: hanya ${f} dari ${n} frame terbaca`);
+    log(`  klip ${i + 1}: ${n} frame, mulai di ${awalHasil.toFixed(3)} dtk ✓`);
+  }
+  if (frameHitam) log(`  ! ${frameHitam} frame diisi frame pertama (sumber tidak punya gambar di titik itu)`);
+  log(`  kecepatan rata-rata: ${(totalFrame / ((performance.now() - tMulai) / 1000)).toFixed(1)} frame/dtk`);
+
+  langkahA = 'menutup file MP4';
+  lapor(0.97, 'menutup file');
+  await kirimAudioSampai(durasiTotal() + 1);
+  srcVideo.close(); srcAudio?.close();
+  await output.finalize();
+  for (const s of sumber) s.input.dispose?.();
+  return { cara: 'Cara A (WebCodecs → MP4)', blob: new Blob([target.buffer], { type: 'video/mp4' }), ext: 'mp4' };
+}
+
+// Salin satu potong AudioBuffer ke jalur hasil, dengan resample linier bila sample rate beda.
+function salinAudio(buf, offsetDetik, jalur, awalHasil, panjang, SR) {
+  const srcSR = buf.sampleRate, nSrc = buf.length;
+  const ch0 = buf.getChannelData(0);
+  const ch1 = buf.numberOfChannels > 1 ? buf.getChannelData(1) : ch0;
+  const d0 = Math.max(0, Math.ceil(offsetDetik * SR));
+  const d1 = Math.min(panjang, Math.ceil((offsetDetik + nSrc / srcSR) * SR));
+  for (let d = d0; d < d1; d++) {
+    const pos = Math.max(0, (d / SR - offsetDetik) * srcSR);
+    const a = Math.min(nSrc - 1, Math.floor(pos)), b = Math.min(nSrc - 1, a + 1), w = Math.min(1, pos - a);
+    jalur[0][awalHasil + d] = ch0[a] + (ch0[b] - ch0[a]) * w;
+    jalur[1][awalHasil + d] = ch1[a] + (ch1[b] - ch1[a]) * w;
+  }
+}
+
+// =====================================================================
+//  CARA B — putar klip ke <canvas> + MediaRecorder (waktu nyata)
+// =====================================================================
+async function renderCaraB(ctxAudio, lapor) {
+  if (!('MediaRecorder' in window)) throw new Error('MediaRecorder tidak ada di browser ini');
+  const { lebar, tinggi, fps } = rencana.keluaran;
+  const kanvas = document.createElement('canvas');
+  kanvas.width = lebar; kanvas.height = tinggi;
+  const g = kanvas.getContext('2d');
+  g.fillStyle = '#000'; g.fillRect(0, 0, lebar, tinggi);
+
+  const tujuanAudio = ctxAudio.createMediaStreamDestination();
+  const stream = new MediaStream([...kanvas.captureStream(fps).getVideoTracks(), ...tujuanAudio.stream.getAudioTracks()]);
+  const calon = ['video/mp4;codecs=avc1.42E01F,mp4a.40.2', 'video/mp4;codecs=avc1,mp4a', 'video/mp4',
+    'video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm'];
+  const mime = calon.find((m) => MediaRecorder.isTypeSupported(m));
+  log(`  format perekam: ${mime || '(bawaan browser)'}` + (mime && mime.startsWith('video/webm') ? ' — hasil WebM, bukan MP4' : ''));
+
+  // Siapkan semua klip dan lompat ke titik awal masing-masing lebih dulu
+  const pemutar = [];
+  for (const k of rencana.klip) {
+    const v = document.createElement('video');
+    v.playsInline = true; v.preload = 'auto';
+    v.src = URL.createObjectURL(fileKlip.get(k.id));
+    await new Promise((ok, gagal) => { v.onloadeddata = ok; v.onerror = () => gagal(new Error(`klip "${k.nama}" tidak bisa diputar`)); });
+    v.currentTime = k.potongAwal;
+    await new Promise((ok) => { v.onseeked = ok; });
+    ctxAudio.createMediaElementSource(v).connect(tujuanAudio);
+    pemutar.push(v);
+  }
+
+  const potongan = [];
+  const perekam = new MediaRecorder(stream, { ...(mime ? { mimeType: mime } : {}), videoBitsPerSecond: 6_000_000 });
+  perekam.ondataavailable = (e) => e.data.size && potongan.push(e.data);
+  const selesai = new Promise((ok) => (perekam.onstop = ok));
+
+  const gambar = (v) => {
+    const s = Math.max(lebar / v.videoWidth, tinggi / v.videoHeight);
+    const w = v.videoWidth * s, h = v.videoHeight * s;
+    g.drawImage(v, (lebar - w) / 2, (tinggi - h) / 2, w, h);
+  };
+
+  gambar(pemutar[0]);
+  perekam.start(1000);
+  const total = durasiTotal();
+  for (let i = 0; i < pemutar.length; i++) {
+    const v = pemutar[i], k = rencana.klip[i];
+    const akhir = k.potongAwal + durasiDipakai(k);
+    await v.play();
+    await new Promise((ok) => {
+      const langkah = () => {
+        if (v.currentTime >= akhir || v.ended) { v.pause(); return ok(); }
+        gambar(v);
+        lapor((mulaiDiHasil(i) + v.currentTime - k.potongAwal) / total, `merekam klip ${i + 1}/${pemutar.length} (waktu nyata)`);
+        v.requestVideoFrameCallback ? v.requestVideoFrameCallback(langkah) : requestAnimationFrame(langkah);
+      };
+      langkah();
+    });
+    log(`  klip ${i + 1} direkam sampai ${v.currentTime.toFixed(3)} dtk (target ${akhir.toFixed(3)})`);
+  }
+  perekam.stop();
+  await selesai;
+  pemutar.forEach((v) => URL.revokeObjectURL(v.src));
+  const tipe = perekam.mimeType || mime || 'video/webm';
+  return { cara: 'Cara B (MediaRecorder)', blob: new Blob(potongan, { type: tipe.split(';')[0] }), ext: tipe.includes('mp4') ? 'mp4' : 'webm' };
+}
+
+// =====================================================================
+//  HASIL: pratinjau, unduh, bagikan, dan cek durasi
+// =====================================================================
+async function tampilkanHasil(hasil) {
+  const nama = `autoklip-${new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-')}.${hasil.ext}`;
+  const url = URL.createObjectURL(hasil.blob);
+  hasilTerakhir = { ...hasil, nama, url };
+  el.pratinjau.src = url;
+  el.unduh.href = url; el.unduh.download = nama;
+  el.kartuHasil.classList.remove('tersembunyi');
+
+  // Ukur durasi hasil (pakai Mediabunny bila ada; cadangan lewat <video>)
+  let durasiHasil = null;
+  try {
+    if (MB) {
+      const inp = new MB.Input({ source: new MB.BlobSource(hasil.blob), formats: MB.ALL_FORMATS });
+      durasiHasil = await inp.computeDuration();
+      const trk = await inp.getTracks();
+      log('  isi hasil: ' + trk.map((t) => `${t.type}:${t.codec}`).join(', '));
+      inp.dispose?.();
+    } else {
+      durasiHasil = await new Promise((ok) => { el.pratinjau.onloadedmetadata = () => ok(el.pratinjau.duration); });
+    }
+  } catch (e) { log('  tidak bisa mengukur durasi hasil: ' + pesanGalat(e)); }
+  const target = durasiTotal();
+  if (durasiHasil != null && isFinite(durasiHasil)) {
+    const selisih = Math.abs(durasiHasil - target);
+    const ok = selisih < 0.1;
+    log(`CEK DURASI: hasil ${durasiHasil.toFixed(3)} dtk, target ${target.toFixed(3)} dtk, selisih ${selisih.toFixed(3)} dtk ${ok ? '✓ LOLOS' : '✗ LEBIH DARI 0,1 dtk'}`);
+    el.infoHasil.innerHTML = `${hasil.cara} · ${(hasil.blob.size / 1e6).toFixed(1)} MB · durasi ${fmt(durasiHasil)} (target ${fmt(target)}) ${ok ? '✓' : '<span class="salah">✗</span>'}`;
+  } else {
+    el.infoHasil.textContent = `${hasil.cara} · ${(hasil.blob.size / 1e6).toFixed(1)} MB`;
+  }
+}
+
+el.unduh.onclick = () => log('Tombol Unduh ditekan (bila tidak ada yang terjadi, pakai "Bagikan / Simpan")');
+el.bagikan.onclick = async () => {
+  if (!hasilTerakhir) return;
+  const file = new File([hasilTerakhir.blob], hasilTerakhir.nama, { type: hasilTerakhir.blob.type });
+  try {
+    if (navigator.canShare?.({ files: [file] })) {
+      await navigator.share({ files: [file], title: 'AutoKlip' });
+      log('Bagikan: berhasil dibuka');
+    } else {
+      log('Bagikan: tidak didukung di sini → membuka video di tab baru');
+      window.open(hasilTerakhir.url, '_blank');
+    }
+  } catch (e) { log('Bagikan gagal: ' + pesanGalat(e)); }
+};
+el.salinLog.onclick = async () => {
+  try { await navigator.clipboard.writeText(elLog.value); el.salinLog.textContent = 'Tersalin ✓'; }
+  catch { elLog.select(); document.execCommand('copy'); el.salinLog.textContent = 'Tersalin ✓'; }
+  setTimeout(() => (el.salinLog.textContent = 'Salin log'), 1500);
+};
+
+tampilkanDaftar();
+</script>
+</body>
+</html>

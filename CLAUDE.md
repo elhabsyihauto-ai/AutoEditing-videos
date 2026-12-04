@@ -47,3 +47,8 @@ Untuk setiap video baru pakai skill **`gaya-ustad-taysir`** (gaya edit "Ustad Ta
 - SFX dari pustaka bawaan `media-use/audio/assets/sfx` (Pixabay, bebas pakai). Panduan skill melarang nada sintetis.
 - Kontras "WAJAH KONSISTEN" 2.98:1 dan peringatan `outside_safe_zone` untuk elemen atas/bawah itu disengaja.
 - Lingkungan Claude Code ini tidak menyimpan instalasi antar-sesi: ulangi pemasangan `onnxruntime-node` bila perlu.
+
+## AutoKlip (proyek terpisah: editor penyambung klip untuk Gemini Canvas)
+- `autoklip/tahap1-uji-mesin.html` = Tahap 1 (uji mesin sambung 2–4 klip → MP4). Satu file HTML, tempel ke Gemini Canvas.
+- Cara A: WebCodecs + Mediabunny 1.66.5 (MPL-2.0, dari CDN jsDelivr `+esm`); AAC cadangan `@mediabunny/aac-encoder` bila HP tidak punya AAC bawaan. Cara B (cadangan otomatis): canvas + MediaRecorder.
+- Diuji di Chromium headless: 3 klip (720p + 1080p/44,1 kHz mono) → MP4 H.264/AAC 25,003 dtk (target 25,000), sambungan tanpa frame hitam, audio sinkron. Belum diuji di HP/Gemini Canvas.
