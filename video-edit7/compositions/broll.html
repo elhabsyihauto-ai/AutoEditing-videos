@@ -1,0 +1,48 @@
+<template>
+  <style>
+    #root { position:absolute; inset:0; }
+    /* sama seperti .bgrad: hanya kepala-bahu, memudar ke video asli (mask 920->1250 = kanvas 600->930) */
+    .ph { position:absolute; left:-320px; top:-320px; width:1720px; height:2560px; overflow:hidden; opacity:0; background:#0a0524;
+      -webkit-mask-image:linear-gradient(to bottom, #000 920px, transparent 1250px); mask-image:linear-gradient(to bottom, #000 920px, transparent 1250px); }
+    .ph .bl { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; filter:blur(26px) brightness(0.55) saturate(1.1); transform:scale(1.1); }
+    /* foto tajam dengan tepi lembut di keempat sisi -> menyatu dengan latar foto yang sama yang diburamkan */
+    .ph .sh { position:absolute;
+      -webkit-mask-image:linear-gradient(to right, transparent, #000 16%, #000 84%, transparent), linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
+      -webkit-mask-composite:source-in; mask-image:linear-gradient(to right, transparent, #000 16%, #000 84%, transparent), linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
+      mask-composite:intersect; }
+    .ph .tn { position:absolute; inset:0; background:linear-gradient(to bottom, rgba(6,4,20,0.45) 0px, rgba(6,4,20,0) 700px); }
+    #ph1 .sh { left:284px; top:242px; width:700px; height:1244px; transform-origin:38% 40%; }
+    #ph2 .sh { left:286px; top:342px; width:800px; height:1422px; transform-origin:33% 28%; }
+    #ph3 .sh { left:604px; top:238px; width:800px; height:1422px; transform-origin:72% 36%; }
+    #ph4 .sh { left:261px; top:264px; width:760px; height:1351px; transform-origin:38% 36%; }
+    #ph5 .sh { left:674px; top:323px; width:800px; height:1422px; transform-origin:62% 30%; }
+    #ph6 .sh { left:302px; top:382px; width:760px; height:1351px; transform-origin:30% 25%; }
+  </style>
+  <div id="root" data-composition-id="broll" data-width="1080" data-height="1920">
+    <div id="ph1" class="ph clip" data-start="6.90" data-duration="2.80" data-track-index="0"><img class="bl" src="assets/foto-1-keluarga-indah.jpg" alt=""><img class="sh" src="assets/foto-1-keluarga-indah.jpg" alt=""><i class="tn"></i></div>
+    <div id="ph2" class="ph clip" data-start="23.25" data-duration="1.06" data-track-index="1"><img class="bl" src="assets/foto-2-suami.jpg" alt=""><img class="sh" src="assets/foto-2-suami.jpg" alt=""><i class="tn"></i></div>
+    <div id="ph3" class="ph clip" data-start="24.06" data-duration="0.95" data-track-index="2"><img class="bl" src="assets/foto-3-istri.jpg" alt=""><img class="sh" src="assets/foto-3-istri.jpg" alt=""><i class="tn"></i></div>
+    <div id="ph4" class="ph clip" data-start="24.76" data-duration="2.15" data-track-index="3"><img class="bl" src="assets/foto-4-orang-tua.jpg" alt=""><img class="sh" src="assets/foto-4-orang-tua.jpg" alt=""><i class="tn"></i></div>
+    <div id="ph5" class="ph clip" data-start="26.66" data-duration="1.49" data-track-index="4"><img class="bl" src="assets/foto-5-tetangga.jpg" alt=""><img class="sh" src="assets/foto-5-tetangga.jpg" alt=""><i class="tn"></i></div>
+    <div id="ph6" class="ph clip" data-start="36.91" data-duration="2.44" data-track-index="5"><img class="bl" src="assets/foto-6-bekal.jpg" alt=""><img class="sh" src="assets/foto-6-bekal.jpg" alt=""><i class="tn"></i></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#ph1", {opacity:0}, {opacity:1, duration:0.25, ease:"power2.out"}, 6.90);
+    tl.fromTo("#ph1 .sh", {scale:1.10, x:20}, {scale:1.0, x:0, duration:2.80, ease:"sine.out"}, 6.90);
+    tl.to("#ph1", {opacity:0, duration:0.2, ease:"power2.in"}, 9.50);
+    tl.fromTo("#ph2", {opacity:0}, {opacity:1, duration:0.25, ease:"power2.out"}, 23.25);
+    tl.fromTo("#ph2 .sh", {scale:1.10, x:-20}, {scale:1.0, x:0, duration:1.06, ease:"sine.out"}, 23.25);
+    tl.fromTo("#ph3", {opacity:0}, {opacity:1, duration:0.25, ease:"power2.out"}, 24.06);
+    tl.fromTo("#ph3 .sh", {scale:1.10, x:20}, {scale:1.0, x:0, duration:0.95, ease:"sine.out"}, 24.06);
+    tl.fromTo("#ph4", {opacity:0}, {opacity:1, duration:0.25, ease:"power2.out"}, 24.76);
+    tl.fromTo("#ph4 .sh", {scale:1.10, x:-20}, {scale:1.0, x:0, duration:2.15, ease:"sine.out"}, 24.76);
+    tl.fromTo("#ph5", {opacity:0}, {opacity:1, duration:0.25, ease:"power2.out"}, 26.66);
+    tl.fromTo("#ph5 .sh", {scale:1.10, x:20}, {scale:1.0, x:0, duration:1.49, ease:"sine.out"}, 26.66);
+    tl.to("#ph5", {opacity:0, duration:0.2, ease:"power2.in"}, 27.95);
+    tl.fromTo("#ph6", {opacity:0}, {opacity:1, duration:0.25, ease:"power2.out"}, 36.91);
+    tl.fromTo("#ph6 .sh", {scale:1.10, x:-20}, {scale:1.0, x:0, duration:2.44, ease:"sine.out"}, 36.91);
+    tl.to("#ph6", {opacity:0, duration:0.2, ease:"power2.in"}, 39.15);
+    window.__timelines["broll"] = tl;
+  </script>
+</template>
