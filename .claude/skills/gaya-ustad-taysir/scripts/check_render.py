@@ -1,5 +1,5 @@
-"""Cek hasil render edit-neon: durasi, selisih SFX vs dialog (target >= 10 dB), dan lembar frame tiap 3 s.
-Pakai (di folder proyek): python3 ../.claude/skills/edit-neon/scripts/check_render.py "../hasil/<nama>.mp4" [lembar.png]
+"""Cek hasil render gaya-ustad-taysir: durasi, selisih SFX vs dialog (target >= 10 dB), dan lembar frame tiap 3 s.
+Pakai (di folder proyek): python3 ../.claude/skills/gaya-ustad-taysir/scripts/check_render.py "../hasil/<nama>.mp4" [lembar.png]
 """
 import re, subprocess, sys, tempfile, os
 import numpy as np

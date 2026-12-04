@@ -1,9 +1,9 @@
 ---
-name: edit-neon
-description: Gaya edit terkunci milik pemilik repo untuk video talking-head/podcast vertikal 9:16 (TikTok/Reels, konten dakwah/rumah tangga) - caption neon kata-per-kata, kartu neon gelap, teks neon raksasa di belakang kepala, zoom kamera, SFX pelan, foto selipan hanya dari kiriman pemilik, tanpa musik tambahan. Pakai setiap kali pemilik mengirim video lalu minta "edit", "editkan", "edit video ini", "pakai gaya biasa", atau menyebut gaya neon. Dibangun di atas HyperFrames.
+name: gaya-ustad-taysir
+description: Gaya edit "Ustad Taysir" - gaya edit terkunci milik pemilik repo untuk video talking-head/podcast vertikal 9:16 (TikTok/Reels, konten dakwah/rumah tangga) - caption neon kata-per-kata, kartu neon gelap, teks neon raksasa di belakang kepala, zoom kamera, SFX pelan, foto selipan hanya dari kiriman pemilik, tanpa musik tambahan. Pakai setiap kali pemilik mengirim video lalu minta "edit", "editkan", "edit video ini", "pakai gaya biasa", atau menyebut "gaya ustad taysir" / gaya neon. Dibangun di atas HyperFrames.
 ---
 
-# Gaya edit neon (terkunci)
+# Gaya edit "Ustad Taysir" (terkunci)
 
 Gaya ini **sudah disetujui pemilik** ("sudah sangat bagus"). Ikuti persis; jangan ganti gaya, warna, atau tata letak
 kecuali pemilik minta. Bahasa kerja: **Bahasa Indonesia**, sederhana, pemilik awam teknis.
@@ -14,19 +14,19 @@ Muat juga skill `hyperframes` (kontrak render) sebelum mengubah komposisi.
 ## Alur kerja (WAJIB urut)
 
 1. **Siapkan** (dari akar repo; `SCRATCH` = folder scratchpad sesi):
-   `SCRATCH=<scratchpad> bash .claude/skills/edit-neon/scripts/prepare.sh <video> video-editN`
+   `SCRATCH=<scratchpad> bash .claude/skills/gaya-ustad-taysir/scripts/prepare.sh <video> video-editN`
    Mencetak: kata + waktu, waktu dip/transisi, posisi peci per 0,5 s, dan lembar frame per detik (lihat gambarnya).
    Commit transkrip (video tidak ikut: `.gitignore`).
 2. **Tabel rencana per ±3 detik** (Detik | Ucapan | Visual | SFX) + transkrip terkoreksi + nama file hasil.
    Usulkan 3 kata untuk teks di belakang kepala. **Tunggu persetujuan pemilik** sebelum mengedit.
 3. **Cutout** untuk 3 momen teks-di-belakang-kepala (di background, ~1 menit per 2 detik):
-   `cd video-editN && bash ../.claude/skills/edit-neon/scripts/cutouts.sh a:<mulai>:<durasi> b:... c:...`
+   `cd video-editN && bash ../.claude/skills/gaya-ustad-taysir/scripts/cutouts.sh a:<mulai>:<durasi> b:... c:...`
 4. **Isi `generate.py`** di bagian bertanda `# >>> PER VIDEO`, lalu `python3 generate.py` dan
    `node ../.claude/skills/hyperframes/scripts/plugin-cli.mjs check` (env: `NODE_USE_ENV_PROXY=1 NODE_EXTRA_CA_CERTS=/root/.ccr/ca-bundle.crt NODE_NO_WARNINGS=1`).
 5. **Snapshot** (`snapshot --at ...` tiap ~3 s + tiap momen efek) dan lihat semua gambarnya. Cek terutama: kartu tidak
    menyentuh peci, teks belakang kepala terbaca, **badan/tangan/mic/meja utuh** di momen cutout, subtitle terbaca.
 6. **Render**: `render -o "../hasil/<nama>.mp4" --quality delivery --skill=hyperframes` (background).
-7. **Periksa**: `python3 ../.claude/skills/edit-neon/scripts/check_render.py "../hasil/<nama>.mp4" <scratch>/render.png`
+7. **Periksa**: `python3 ../.claude/skills/gaya-ustad-taysir/scripts/check_render.py "../hasil/<nama>.mp4" <scratch>/render.png`
    — semua SFX ≥ 10 dB di bawah dialog (impact-bass mudah terlalu keras: turunkan VOL-nya); lihat lembar frame. Gagal → perbaiki, render ulang.
 8. Kirim file ke pemilik, commit + push proyek, catat status di `CLAUDE.md` akar.
 

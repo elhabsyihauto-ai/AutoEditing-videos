@@ -1,4 +1,4 @@
-"""Proyek video-edit5 "beban nafkah" v2 (40.08 s, + 4 foto selipan) -- dari template skill edit-neon, + zoom in/out & pindah posisi.
+"""Proyek video-edit5 "beban nafkah" v2 (40.08 s, + 4 foto selipan) -- dari template skill gaya-ustad-taysir, + zoom in/out & pindah posisi.
 Caption neon kata-per-kata, kartu neon, teks neon di belakang kepala (cutout), gerak kamera, SFX pelan.
 Jalankan: python3 generate.py  -> menulis index.html + compositions/*.html
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Buat potongan orang-tanpa-latar untuk efek teks di belakang kepala.
-# Pakai (di folder proyek): bash ../.claude/skills/edit-neon/scripts/cutouts.sh a:7.7:2.2 b:22.4:2.2 c:33.6:2.8
+# Pakai (di folder proyek): bash ../.claude/skills/gaya-ustad-taysir/scripts/cutouts.sh a:7.7:2.2 b:22.4:2.2 c:33.6:2.8
 # Tiap argumen = huruf:mulai:durasi -> assets/cut-<huruf>.webm. Mulai ~0.2 s sebelum efek, selesai ~0.1 s sesudahnya.
 # Lambat (~2 fps di CPU): jalankan di background. Jangan lewati dip/transisi bawaan video.
 set -euo pipefail

@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# Siapkan proyek edit-neon baru dari satu video.
-# Pakai: bash .claude/skills/edit-neon/scripts/prepare.sh <video.mp4> <nama-folder-proyek>
+# Siapkan proyek gaya-ustad-taysir baru dari satu video.
+# Pakai: bash .claude/skills/gaya-ustad-taysir/scripts/prepare.sh <video.mp4> <nama-folder-proyek>
 # Hasil: <proyek>/assets/source.mp4 (keyframe rapat), transkrip, scaffold, lalu cetak
 #        kata+waktu, waktu dip/transisi, posisi peci per 0.5 s, dan lembar frame per detik.
 set -euo pipefail
 VIDEO="$(realpath "$1")"; PROJ="$2"
 ROOT="$(cd "$(dirname "$0")/../../../.." && pwd)"
-SK="$ROOT/.claude/skills/edit-neon"
+SK="$ROOT/.claude/skills/gaya-ustad-taysir"
 OUT="${SCRATCH:-/tmp}"
 export NODE_USE_ENV_PROXY=1 NODE_EXTRA_CA_CERTS=/root/.ccr/ca-bundle.crt NODE_NO_WARNINGS=1
 mkdir -p "$ROOT/$PROJ/assets" "$ROOT/$PROJ/compositions"
