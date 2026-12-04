@@ -20,6 +20,10 @@ Proyek ini mengedit video vertikal 9:16 (TikTok/Reels) dengan skill HyperFrames 
 - `video-edit6/` = "suami muka masam" v2 (video sama dengan `video-edit4`, diedit ulang dengan gaya Ustad Taysir terbaru). Hasil `hasil/suami muka masam v2.mp4`.
   - Pindah posisi 10.35 s (ustad kiri, kartu kanan atas `top:120px` karena kepala tinggi) dan 20.35 s (ustad kanan, kartu kiri); hentak zoom 6.5 s & 16.5 s.
   - 6 foto pemilik di belakang kepala (`PHOTOS` dengan titik fokus + tujuan per foto, cutout `cut-p1..p6.webm`): dipuji / pulang / makan bersama / jahit sandal / cuci piring / teh.
+- `video-edit7/` = "perkenalan rumah teduh" (perkenalan channel Ustad Taysir, 41.4 s → dipotong 39.35 s karena logo CapCut). Hasil `hasil/perkenalan rumah teduh.mp4`.
+  - Hook = teks neon JENGKEL? di belakang kepala sejak frame 0 (tanpa kartu hook); lalu RUMAH! dan TEDUH. Video punya zoom-in bawaan (0–9.8 / 30–39.4 s): kamera kita tidak menambah zoom di situ.
+  - Potongan bawaan 9.83 / 20.07 / 30.10 s + layar redup 35.1 s. Koreksi kata per waktu di `AT` (kata sama, beda tempat).
+  - 6 foto pemilik: keluarga indah / suami / istri / orang tua / tetangga (berganti per kata bersama kartu daftar 4 nomor) / bekal (keluarga + HP).
 - `video-edit3/` = transkrip video "nafkah keluarga" (belum diedit; pemilik memilih video lain).
 
 ## Gaya edit "Ustad Taysir" (TERKUNCI)
