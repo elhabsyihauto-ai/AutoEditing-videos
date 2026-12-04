@@ -5,12 +5,16 @@
     .ph { position:absolute; left:-320px; top:-320px; width:1720px; height:2560px; overflow:hidden; opacity:0; background:#0a0524;
       -webkit-mask-image:linear-gradient(to bottom, #000 920px, transparent 1250px); mask-image:linear-gradient(to bottom, #000 920px, transparent 1250px); }
     .ph .bl { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; filter:blur(26px) brightness(0.55) saturate(1.1); transform:scale(1.1); }
-    .ph .sh { position:absolute; }
+    /* foto tajam dengan tepi lembut di keempat sisi -> menyatu dengan latar foto yang sama yang diburamkan */
+    .ph .sh { position:absolute;
+      -webkit-mask-image:linear-gradient(to right, transparent, #000 16%, #000 84%, transparent), linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
+      -webkit-mask-composite:source-in; mask-image:linear-gradient(to right, transparent, #000 16%, #000 84%, transparent), linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
+      mask-composite:intersect; }
     .ph .tn { position:absolute; inset:0; background:linear-gradient(to bottom, rgba(6,4,20,0.45) 0px, rgba(6,4,20,0) 700px); }
-    #ph1 .sh { left:318px; top:-238px; width:1050px; height:1867px; transform-origin:24% 62%; -webkit-mask-image:radial-gradient(ellipse 560px 640px at 24% 62%, #000 58%, transparent 100%); mask-image:radial-gradient(ellipse 560px 640px at 24% 62%, #000 58%, transparent 100%); }
-    #ph2 .sh { left:140px; top:125px; width:860px; height:1529px; transform-origin:50% 52%; -webkit-mask-image:radial-gradient(ellipse 560px 640px at 50% 52%, #000 58%, transparent 100%); mask-image:radial-gradient(ellipse 560px 640px at 50% 52%, #000 58%, transparent 100%); }
-    #ph3 .sh { left:165px; top:120px; width:900px; height:1600px; transform-origin:45% 50%; -webkit-mask-image:radial-gradient(ellipse 560px 640px at 45% 50%, #000 58%, transparent 100%); mask-image:radial-gradient(ellipse 560px 640px at 45% 50%, #000 58%, transparent 100%); }
-    #ph4 .sh { left:-210px; top:173px; width:1000px; height:1778px; transform-origin:78% 42%; -webkit-mask-image:radial-gradient(ellipse 560px 640px at 78% 42%, #000 58%, transparent 100%); mask-image:radial-gradient(ellipse 560px 640px at 78% 42%, #000 58%, transparent 100%); }
+    #ph1 .sh { left:312px; top:-169px; width:860px; height:1529px; transform-origin:30% 66%; }
+    #ph2 .sh { left:210px; top:98px; width:720px; height:1280px; transform-origin:50% 58%; }
+    #ph3 .sh { left:183px; top:76px; width:860px; height:1529px; transform-origin:45% 50%; }
+    #ph4 .sh { left:-186px; top:-152px; width:900px; height:1600px; transform-origin:84% 62%; }
   </style>
   <div id="root" data-composition-id="broll" data-width="1080" data-height="1920">
     <div id="ph1" class="ph clip" data-start="13.55" data-duration="2.00" data-track-index="0"><img class="bl" src="assets/foto-1-jalan-allah.jpg" alt=""><img class="sh" src="assets/foto-1-jalan-allah.jpg" alt=""><i class="tn"></i></div>

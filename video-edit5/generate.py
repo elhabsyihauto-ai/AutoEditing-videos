@@ -243,11 +243,11 @@ CUTS = [("cuta", "cut-a.webm", 7.65, 2.2), ("cutb", "cut-b.webm", 25.05, 2.0), (
 # foto selipan (kiriman pemilik) sebagai LATAR di belakang kepala-bahu (orang = cutout di depan):
 # (id, file, mulai, selesai, fokus-x, fokus-y, lebar-tampil-px). Titik fokus foto (0-1) diletakkan di ruang kosong
 # kiri kepala (PH_AT) supaya bagian penting foto tidak tertutup badan. Foto berganti tepat di kata bendanya.
-PHOTOS = [("ph1", "foto-1-jalan-allah.jpg", 13.55, 15.55, 0.24, 0.62, 1050),
-          ("ph2", "foto-2-budak.jpg", 15.30, 17.35, 0.50, 0.52, 860),
-          ("ph3", "foto-3-miskin.jpg", 17.10, 18.87, 0.45, 0.50, 900),
-          ("ph4", "foto-4-keluarga.jpg", 18.62, 19.76, 0.78, 0.42, 1000)]
-PH_AT = (250, 600)   # titik di kanvas tempat fokus foto ditaruh (kiri kepala, di bawah kartu atas)
+PHOTOS = [("ph1", "foto-1-jalan-allah.jpg", 13.55, 15.55, 0.30, 0.66, 860),
+          ("ph2", "foto-2-budak.jpg", 15.30, 17.35, 0.50, 0.58, 720),
+          ("ph3", "foto-3-miskin.jpg", 17.10, 18.87, 0.45, 0.50, 860),
+          ("ph4", "foto-4-keluarga.jpg", 18.62, 19.76, 0.84, 0.62, 900)]
+PH_AT = (250, 520)   # titik di kanvas tempat fokus foto ditaruh (kiri kepala, di bawah kartu atas)
 PH_SPAN = (PHOTOS[0][2], PHOTOS[-1][3])
 
 
@@ -370,9 +370,7 @@ PW, PHH = 1152, 2048
 for n, (pid, f, s, e, fx, fy, w) in enumerate(PHOTOS):
     h = round(w * PHH / PW)
     l, t = 320 + PH_AT[0] - fx * w, 320 + PH_AT[1] - fy * h
-    ph_css.append(f"    #{pid} .sh {{ left:{l:.0f}px; top:{t:.0f}px; width:{w}px; height:{h}px; transform-origin:{fx*100:.0f}% {fy*100:.0f}%;"
-                  f" -webkit-mask-image:radial-gradient(ellipse 560px 640px at {fx*100:.0f}% {fy*100:.0f}%, #000 58%, transparent 100%);"
-                  f" mask-image:radial-gradient(ellipse 560px 640px at {fx*100:.0f}% {fy*100:.0f}%, #000 58%, transparent 100%); }}")
+    ph_css.append(f"    #{pid} .sh {{ left:{l:.0f}px; top:{t:.0f}px; width:{w}px; height:{h}px; transform-origin:{fx*100:.0f}% {fy*100:.0f}%; }}")
     ph_html.append(f'    <div id="{pid}" class="ph clip" data-start="{s:.2f}" data-duration="{e-s:.2f}" data-track-index="{n}">'
                    f'<img class="bl" src="assets/{f}" alt=""><img class="sh" src="assets/{f}" alt=""><i class="tn"></i></div>')
     ph_js.append(f'    tl.fromTo("#{pid}", {{opacity:0}}, {{opacity:1, duration:0.25, ease:"power2.out"}}, {s:.2f});')
@@ -386,7 +384,11 @@ open(f"{P}/compositions/broll.html", "w").write(f"""<template>
     .ph {{ position:absolute; left:-320px; top:-320px; width:1720px; height:2560px; overflow:hidden; opacity:0; background:#0a0524;
       -webkit-mask-image:linear-gradient(to bottom, #000 920px, transparent 1250px); mask-image:linear-gradient(to bottom, #000 920px, transparent 1250px); }}
     .ph .bl {{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; filter:blur(26px) brightness(0.55) saturate(1.1); transform:scale(1.1); }}
-    .ph .sh {{ position:absolute; }}
+    /* foto tajam dengan tepi lembut di keempat sisi -> menyatu dengan latar foto yang sama yang diburamkan */
+    .ph .sh {{ position:absolute;
+      -webkit-mask-image:linear-gradient(to right, transparent, #000 16%, #000 84%, transparent), linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
+      -webkit-mask-composite:source-in; mask-image:linear-gradient(to right, transparent, #000 16%, #000 84%, transparent), linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
+      mask-composite:intersect; }}
     .ph .tn {{ position:absolute; inset:0; background:linear-gradient(to bottom, rgba(6,4,20,0.45) 0px, rgba(6,4,20,0) 700px); }}
 {chr(10).join(ph_css)}
   </style>
