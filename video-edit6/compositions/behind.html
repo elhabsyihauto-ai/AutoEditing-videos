@@ -1,0 +1,56 @@
+<template>
+  <style>
+    #root { position:absolute; inset:0; }
+    .bgrad { position:absolute; left:-320px; top:-320px; width:1720px; height:2560px; opacity:0;
+      background:radial-gradient(circle at 62% 30%, rgba(255,79,216,0.55), rgba(255,79,216,0) 42%),
+                 radial-gradient(circle at 25% 70%, rgba(41,240,255,0.45), rgba(41,240,255,0) 45%),
+                 linear-gradient(165deg, #0a0524 0%, #2a0a52 55%, #06223f 100%);
+      /* hanya kepala-bahu: memudar ke video asli (y 600-930 di kanvas) agar badan/tangan/meja selalu dari video asli */
+      -webkit-mask-image:linear-gradient(to bottom, #000 920px, transparent 1250px); mask-image:linear-gradient(to bottom, #000 920px, transparent 1250px); }
+    .bgrad i { position:absolute; left:0; right:0; height:3px; background:rgba(255,255,255,0.10); }
+    .big { position:absolute; left:0; right:0; text-align:center; font-family:'Inter',sans-serif; font-weight:900; opacity:0;
+      line-height:0.92; letter-spacing:0.02em; }
+    #bs { top:150px; font-size:186px; color:#ffe3f8; text-shadow:0 0 4px rgba(255,79,216,1), 0 0 14px rgba(255,79,216,0.9), 0 0 34px rgba(255,79,216,0.65), 0 0 70px rgba(255,79,216,0.4); }
+    #br { top:190px; font-size:205px; color:#e9fdff; text-shadow:0 0 4px rgba(41,240,255,1), 0 0 14px rgba(41,240,255,0.9), 0 0 34px rgba(41,240,255,0.65), 0 0 70px rgba(41,240,255,0.4); }
+    #bb { top:160px; font-size:212px; color:#f3ffd0; text-shadow:0 0 4px rgba(198,255,61,1), 0 0 14px rgba(198,255,61,0.9), 0 0 34px rgba(198,255,61,0.65), 0 0 70px rgba(198,255,61,0.4); }
+  </style>
+  <div id="root" data-composition-id="behind" data-width="1080" data-height="1920">
+    <div id="gbs" class="bgrad clip" data-start="7.90" data-duration="1.92" data-track-index="0"><i style="top:760px"></i><i style="top:1010px"></i><i style="top:1260px"></i><i style="top:1510px"></i></div>
+    <div id="bs" class="big clip" data-start="7.92" data-duration="1.90" data-track-index="1">SENYUM?</div>
+    <div id="gbr" class="bgrad clip" data-start="22.58" data-duration="1.87" data-track-index="0"><i style="top:760px"></i><i style="top:1010px"></i><i style="top:1260px"></i><i style="top:1510px"></i></div>
+    <div id="br" class="big clip" data-start="22.60" data-duration="1.85" data-track-index="2">RUMAH?</div>
+    <div id="gbb" class="bgrad clip" data-start="33.84" data-duration="2.48" data-track-index="0"><i style="top:760px"></i><i style="top:1010px"></i><i style="top:1260px"></i><i style="top:1510px"></i></div>
+    <div id="bb" class="big clip" data-start="33.86" data-duration="2.46" data-track-index="3">BANTU?</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#gbs", {opacity:0}, {opacity:1, duration:0.18, ease:"power2.out"}, 7.90);
+    tl.set("#bs", {opacity:1}, 7.96);
+    tl.set("#bs", {opacity:0.25}, 8.02);
+    tl.set("#bs", {opacity:1}, 8.07);
+    tl.set("#bs", {opacity:0.4}, 8.13);
+    tl.set("#bs", {opacity:1}, 8.18);
+    tl.fromTo("#bs", {scale:1.25, y:-20}, {scale:1, y:0, duration:0.5, ease:"power3.out"}, 7.96);
+    tl.to("#bs", {textShadow:"0 0 6px rgba(255,79,216,1), 0 0 22px rgba(255,79,216,0.9), 0 0 54px rgba(255,79,216,0.65), 0 0 112px rgba(255,79,216,0.4)", scale:1.04, duration:0.3, ease:"sine.inOut", yoyo:true, repeat:1}, 9.53);
+    tl.to(["#bs", "#gbs"], {opacity:0, duration:0.25, ease:"power2.in"}, 9.56);
+    tl.fromTo("#gbr", {opacity:0}, {opacity:1, duration:0.18, ease:"power2.out"}, 22.58);
+    tl.set("#br", {opacity:1}, 22.64);
+    tl.set("#br", {opacity:0.25}, 22.70);
+    tl.set("#br", {opacity:1}, 22.75);
+    tl.set("#br", {opacity:0.4}, 22.81);
+    tl.set("#br", {opacity:1}, 22.86);
+    tl.fromTo("#br", {scale:1.25, y:-20}, {scale:1, y:0, duration:0.5, ease:"power3.out"}, 22.64);
+    tl.to("#br", {textShadow:"0 0 6px rgba(41,240,255,1), 0 0 22px rgba(41,240,255,0.9), 0 0 54px rgba(41,240,255,0.65), 0 0 112px rgba(41,240,255,0.4)", scale:1.04, duration:0.3, ease:"sine.inOut", yoyo:true, repeat:1}, 23.19);
+    tl.to(["#br", "#gbr"], {opacity:0, duration:0.25, ease:"power2.in"}, 24.19);
+    tl.fromTo("#gbb", {opacity:0}, {opacity:1, duration:0.18, ease:"power2.out"}, 33.84);
+    tl.set("#bb", {opacity:1}, 33.90);
+    tl.set("#bb", {opacity:0.25}, 33.96);
+    tl.set("#bb", {opacity:1}, 34.01);
+    tl.set("#bb", {opacity:0.4}, 34.07);
+    tl.set("#bb", {opacity:1}, 34.12);
+    tl.fromTo("#bb", {scale:1.25, y:-20}, {scale:1, y:0, duration:0.5, ease:"power3.out"}, 33.90);
+    tl.to("#bb", {textShadow:"0 0 6px rgba(198,255,61,1), 0 0 22px rgba(198,255,61,0.9), 0 0 54px rgba(198,255,61,0.65), 0 0 112px rgba(198,255,61,0.4)", scale:1.04, duration:0.3, ease:"sine.inOut", yoyo:true, repeat:1}, 35.64);
+    tl.to(["#bb", "#gbb"], {opacity:0, duration:0.25, ease:"power2.in"}, 36.06);
+    window.__timelines["behind"] = tl;
+  </script>
+</template>
