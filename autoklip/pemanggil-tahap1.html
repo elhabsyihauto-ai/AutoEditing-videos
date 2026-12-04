@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AutoKlip</title>
+</head>
+<body>
+<div id="pemanggil-status" style="font-family:system-ui,sans-serif;padding:24px;color:#0B7A6E;font-size:16px">Memuat AutoKlip…</div>
+<script>
+(function () {
+  var ALAMAT = "https://raw.githubusercontent.com/elhabsyihauto-ai/AutoEditing-videos/ccr-6e478e83-vie11q/autoklip/tahap1-uji-mesin.html";
+  var status = document.getElementById("pemanggil-status");
+
+  function gagal(pesan) {
+    status.innerHTML = "Gagal memuat AutoKlip: " + pesan +
+      '<br><br><button id="pemanggil-ulang" style="font:inherit;padding:10px 16px;border:0;border-radius:10px;background:#0B7A6E;color:#fff">Coba lagi</button>';
+    document.getElementById("pemanggil-ulang").onclick = function () { status.textContent = "Memuat AutoKlip…"; muat(); };
+  }
+
+  function muat() {
+    fetch(ALAMAT, { cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.text(); })
+      .then(function (html) {
+        var doc = new DOMParser().parseFromString(html, "text/html");
+        document.title = doc.title || "AutoKlip";
+        // pindahkan gaya dan font dari <head> file aplikasi
+        var kepala = doc.head.querySelectorAll("style, link");
+        for (var i = 0; i < kepala.length; i++) document.head.appendChild(document.importNode(kepala[i], true));
+        // pasang isi halaman (script yang masuk lewat innerHTML tidak berjalan, jadi dibuat ulang di bawah)
+        document.body.innerHTML = doc.body.innerHTML;
+        var skrip = document.body.querySelectorAll("script");
+        for (var j = 0; j < skrip.length; j++) {
+          var lama = skrip[j], baru = document.createElement("script");
+          if (lama.type) baru.type = lama.type;
+          baru.textContent = lama.textContent;
+          lama.parentNode.replaceChild(baru, lama);
+        }
+      })
+      .catch(function (e) { gagal(e && e.message ? e.message : String(e)); });
+  }
+  muat();
+})();
+</script>
+</body>
+</html>
