@@ -254,12 +254,12 @@ CUTS = [("cuta", "cut-a.webm", 7.7, 2.2), ("cutb", "cut-b.webm", 22.4, 2.2), ("c
         ("cutp4", "cut-p4.webm", 25.50, 2.35), ("cutp5", "cut-p5.webm", 28.85, 0.95), ("cutp6", "cut-p6.webm", 31.50, 2.35)]
 # foto kiriman pemilik sebagai LATAR di belakang kepala-bahu (orang = cutout di depan):
 # (id, file, mulai, selesai, fokus-x, fokus-y, lebar-tampil-px[, (x, y) tujuan fokus di kanvas]). Foto yang belum dikirim dilewati.
-PHOTOS = [("ph1", "foto-1-dipuji.jpg", 1.95, 3.90, 0.35, 0.40, 1000),
-          ("ph2", "foto-2-pulang.jpg", 6.80, 7.75, 0.50, 0.35, 1000),
-          ("ph3", "foto-3-makan.jpg", 14.55, 16.45, 0.45, 0.38, 1000),
-          ("ph4", "foto-4-sandal.jpg", 25.60, 27.75, 0.35, 0.40, 1000),
-          ("ph5", "foto-5-cuci-piring.jpg", 28.95, 29.75, 0.45, 0.38, 1000),
-          ("ph6", "foto-6-teh.jpg", 31.60, 33.75, 0.35, 0.40, 1000)]
+PHOTOS = [("ph1", "foto-1-dipuji.jpg", 1.95, 3.90, 0.75, 0.56, 1000, (880, 520)),      # wajah jamaah tersenyum: kanan kepala
+          ("ph2", "foto-2-pulang.jpg", 6.80, 7.75, 0.62, 0.40, 1000, (860, 520)),     # pintu + lampu: kanan
+          ("ph3", "foto-3-makan.jpg", 14.55, 16.45, 0.54, 0.29, 700, (230, 420)),     # 4 wajah keluarga: kiri kepala, di bawah kartu
+          ("ph4", "foto-4-sandal.jpg", 25.60, 27.75, 0.45, 0.38, 900, (880, 450)),    # tangan menjahit sandal: kanan
+          ("ph5", "foto-5-cuci-piring.jpg", 28.95, 29.75, 0.55, 0.36, 800, (880, 470)),  # tangan cuci + piring: kanan
+          ("ph6", "foto-6-teh.jpg", 31.60, 33.75, 0.80, 0.52, 700, (920, 620))]       # wajah istri kanan, cangkir di atas peci
 PHOTOS = [p for p in PHOTOS if os.path.exists(f"{P}/assets/{p[1]}")]
 PH_AT = (250, 520)   # titik di kanvas tempat fokus foto ditaruh (kiri kepala, di bawah kartu atas)
 # rentang foto berurutan (foto berikutnya mulai sebelum foto ini selesai = satu rangkaian)
