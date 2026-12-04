@@ -1,4 +1,4 @@
-"""Proyek video-edit5 "beban nafkah" (38.85 s) -- dari template skill edit-neon, + zoom in/out & pindah posisi.
+"""Proyek video-edit5 "beban nafkah" v2 (40.08 s, + 4 foto selipan) -- dari template skill edit-neon, + zoom in/out & pindah posisi.
 Caption neon kata-per-kata, kartu neon, teks neon di belakang kepala (cutout), gerak kamera, SFX pelan.
 Jalankan: python3 generate.py  -> menulis index.html + compositions/*.html
 
@@ -11,7 +11,7 @@ import json, html, shutil, os
 P = os.path.dirname(os.path.abspath(__file__))
 SFX_SRC = os.path.join(P, "..", ".claude/skills/media-use/audio/assets/sfx")
 # >>> PER VIDEO
-DUR = 38.85
+DUR = 40.08
 CY, MG, LM = (41, 240, 255), (255, 79, 216), (198, 255, 61)
 HEX = {CY: "#29f0ff", MG: "#ff4fd8", LM: "#c6ff3d"}
 
@@ -22,15 +22,15 @@ def rgba(c, a):
 
 # ---------------- transkrip + koreksi ----------------
 # >>> PER VIDEO
-FIX = {"memberdekakan": "memerdekakan"}
+FIX = {"memberdekakan": "memerdekakan", "pahalannya.": "pahalanya."}
 w = json.load(open(f"{P}/assets/transcript.json"))
 w = w if isinstance(w, list) else w["words"]
 words = [(FIX.get(x["text"], x["text"]), x["start"], min(x["end"], DUR)) for x in w if x["start"] < DUR]
 
 # >>> PER VIDEO
 KEY = {"belanja,": LM, "jajan": LM, "sekolah,": LM, "beban.": MG, "nabi,": CY, "pahalanya.": MG, "empat": CY,
-       "dinar,": CY, "allah,": CY, "budak,": CY, "miskin,": CY, "keluarga.": LM, "besar": MG, "pahalanya,": MG,
-       "keluargamu,": LM, "tiga": MG, "ikhlas,": CY, "allah.": CY}
+       "dinar.": CY, "allah,": CY, "budak,": CY, "miskin,": CY, "keluarga.": LM, "besar": MG, "pahalanya,": MG,
+       "keluargamu.": LM, "tiga": MG, "ikhlas,": CY, "allah.": CY, "nafkah": CY, "beban,": MG, "ibadah": LM}
 
 
 def keyof(t):
@@ -121,16 +121,17 @@ def card_vars(c):
 # (id, start, end, kelas, warna, isi, arah masuk)
 # >>> PER VIDEO
 items = [
-    ("s1", 3.98, 5.60, "sign", MG, '<b><span class="st">BEBAN<i id="s1x"></i></span></b>', "s"),
-    ("k2", 5.65, 7.55, "card side r", CY, f'{IC["quote"]}<div class="tx"><small>Kata Nabi&hellip;</small><b>Justru ini paling besar pahalanya</b></div>', "xr"),
-    ("k3", 10.15, 12.75, "card top", CY, '<div class="tx"><small>Nabi pernah menyebut</small><b>EMPAT DINAR</b></div><div class="coins">' + "".join(f'<span id="k3c{n}">{IC["coin"]}</span>' for n in range(4)) + '</div>', "y"),
-    ("k4", 12.80, 19.75, "card top grid", LM,
+    ("s1", 3.98, 5.30, "sign", MG, '<b><span class="st">BEBAN<i id="s1x"></i></span></b>', "s"),
+    ("k2", 5.34, 7.75, "card side r", CY, f'{IC["quote"]}<div class="tx"><small>Kata Nabi&hellip;</small><b>Justru ini paling besar pahalanya</b></div>', "xr"),
+    ("k3", 9.95, 12.62, "card top", CY, '<div class="tx"><small>Nabi pernah menyebut</small><b>EMPAT DINAR</b></div><div class="coins">' + "".join(f'<span id="k3c{n}">{IC["coin"]}</span>' for n in range(4)) + '</div>', "y"),
+    ("k4", 12.66, 19.75, "card top grid", LM,
      '<span class="gi" id="k4a"><i>1</i>Jalan Allah</span><span class="gi" id="k4b"><i>2</i>Merdekakan budak</span>'
      '<span class="gi" id="k4c"><i>3</i>Orang miskin</span><span class="gi" id="k4d"><i>4</i>KELUARGA</span>', "y"),
-    ("k5", 21.80, 23.65, "card top", MG, '<div class="tx"><small>Yang paling&hellip;</small><b>BESAR PAHALANYA</b></div>', "s"),
-    ("k6", 27.30, 29.60, "card top", LM, '<div class="tx"><b><span id="k6k" class="hl" style="margin-right:16px">KELUARGA</span>&nbsp;&gt;&nbsp;<span id="k6o">3 lainnya</span></b><small>pahalanya paling besar</small></div>', "y"),
-    ("k7", 32.15, 34.25, "card side l", MG, f'{IC["heart"]}<div class="tx"><small>Niatkan karena</small><b>ALLAH</b></div>', "xl"),
-    ("k8", 34.70, DUR, "card top follow", MG, f'{IC["user"]}<div class="tx"><b>Follow ya!</b><small>lanjut bahas rumah tangga</small></div>', "y"),
+    ("k5", 21.82, 23.80, "card top", MG, '<div class="tx"><small>Yang paling&hellip;</small><b>BESAR PAHALANYA</b></div>', "s"),
+    ("k6", 26.90, 29.00, "card top", LM, '<div class="tx"><b><span id="k6k" class="hl" style="margin-right:16px">KELUARGA</span>&nbsp;&gt;&nbsp;<span id="k6o">3 lainnya</span></b><small>pahalanya paling besar</small></div>', "y"),
+    ("k7", 31.80, 34.00, "card side l", MG, f'{IC["heart"]}<div class="tx"><small>Niatkan karena</small><b>ALLAH</b></div>', "xl"),
+    ("s2", 34.05, 36.58, "sign", CY, '<small>Nafkah untuk keluarga&hellip;</small><b>bukan <span class="st">BEBAN<i id="s2x"></i></span></b>', "s"),
+    ("s3", 36.62, DUR, "sign", LM, '<small>itu</small><b>IBADAH</b><small>yang paling besar pahalanya</small>', "s"),
 ]
 c_html, c_js = [], []
 # >>> PER VIDEO
@@ -140,7 +141,7 @@ c_js += [
     *[f'    tl.set("#h0", {{opacity:{o}}}, {t});' for t, o in ((0.30, 0.3), (0.35, 1), (0.41, 0.45), (0.46, 1))],
     '    tl.fromTo("#h0", {scale:1.08}, {scale:1, duration:0.6, ease:"power3.out"}, 0);',
     f'    tl.to("#h0e", {{textShadow:"{kglow(MG, 1.5)}", duration:0.35, ease:"sine.inOut", yoyo:true, repeat:3}}, 0.9);',
-    *[f'    tl.to("#{sid}", {{color:"{HEX[LM]}", textShadow:"{kglow(LM)}", scale:1.12, duration:0.16, ease:"back.out(2.2)"}}, {t});' for sid, t in (("h0a", 0.36), ("h0b", 1.22), ("h0c", 2.44))],
+    *[f'    tl.to("#{sid}", {{color:"{HEX[LM]}", textShadow:"{kglow(LM)}", scale:1.12, duration:0.16, ease:"back.out(2.2)"}}, {t});' for sid, t in (("h0a", 0.46), ("h0b", 1.50), ("h0c", 2.60))],
     '    tl.to("#h0", {opacity:0, y:-10, duration:0.3, ease:"power2.in"}, 3.58);',
 ]
 for cid, s, e, cls, col, inner, way in items:
@@ -156,19 +157,20 @@ c_js += [
     # BEBAN dicoret + getar
     '    tl.fromTo("#s1x", {scaleX:0}, {scaleX:1, duration:0.16, ease:"power2.out"}, 4.96);',
     *[f'    tl.set("#s1 b", {{x:{x}}}, {t});' for t, x in ((5.01, 10), (5.05, -12), (5.09, 7), (5.13, -4), (5.17, 0))],
-    '    tl.to("#s1 b", {opacity:0.55, duration:0.3, ease:"power2.out"}, 5.20);',
     # 4 koin muncul saat "empat"
-    *[f'    tl.fromTo("#k3c{n} svg", {{scale:0, rotation:-90}}, {{scale:1, rotation:0, duration:0.35, ease:"back.out(2.4)"}}, {11.53 + n*0.1:.2f});' for n in range(4)],
+    *[f'    tl.fromTo("#k3c{n} svg", {{scale:0, rotation:-90}}, {{scale:1, rotation:0, duration:0.35, ease:"back.out(2.4)"}}, {11.32 + n*0.1:.2f});' for n in range(4)],
     # daftar 4 dinar menyala satu per satu
-    *[f'    tl.fromTo("#{sid}", {{opacity:0.35}}, {{opacity:1, duration:0.2, ease:"power2.out"}}, {t});' for sid, t in (("k4a", 12.82), ("k4b", 14.85), ("k4c", 16.62), ("k4d", 18.35))],
-    *[f'    tl.fromTo("#{sid} i", {{scale:0.6}}, {{scale:1, duration:0.3, ease:"back.out(2.5)"}}, {t});' for sid, t in (("k4a", 12.82), ("k4b", 14.85), ("k4c", 16.62), ("k4d", 18.35))],
-    f'    tl.to("#k4d", {{color:"{HEX[LM]}", textShadow:"{kglow(LM, 1.3)}", scale:1.1, duration:0.2, ease:"back.out(2.2)"}}, 19.01);',
-    '    tl.to(["#k4a", "#k4b", "#k4c"], {opacity:0.45, duration:0.3, ease:"power2.out"}, 19.01);',
+    *[f'    tl.fromTo("#{sid}", {{opacity:0.35}}, {{opacity:1, duration:0.2, ease:"power2.out"}}, {t});' for sid, t in (("k4a", 12.69), ("k4b", 14.85), ("k4c", 16.66), ("k4d", 18.10))],
+    *[f'    tl.fromTo("#{sid} i", {{scale:0.6}}, {{scale:1, duration:0.3, ease:"back.out(2.5)"}}, {t});' for sid, t in (("k4a", 12.69), ("k4b", 14.85), ("k4c", 16.66), ("k4d", 18.10))],
+    f'    tl.to("#k4d", {{color:"{HEX[LM]}", textShadow:"{kglow(LM, 1.3)}", scale:1.1, duration:0.2, ease:"back.out(2.2)"}}, 18.76);',
+    '    tl.to(["#k4a", "#k4b", "#k4c"], {opacity:0.45, duration:0.3, ease:"power2.out"}, 18.76);',
     # KELUARGA > 3 lainnya
-    f'    tl.to("#k6k", {{color:"{HEX[LM]}", textShadow:"{kglow(LM)}", scale:1.1, duration:0.18, ease:"back.out(2.2)"}}, 27.55);',
-    '    tl.to("#k6o", {opacity:0.45, duration:0.3, ease:"power2.out"}, 27.95);',
-    # FOLLOW berdenyut
-    '    tl.to("#k8", {scale:1.05, duration:0.45, ease:"sine.inOut", yoyo:true, repeat:5}, 35.5);',
+    f'    tl.to("#k6k", {{color:"{HEX[LM]}", textShadow:"{kglow(LM)}", scale:1.1, duration:0.18, ease:"back.out(2.2)"}}, 27.11);',
+    '    tl.to("#k6o", {opacity:0.45, duration:0.3, ease:"power2.out"}, 27.77);',
+    # penutup: BEBAN dicoret -> IBADAH berdenyut
+    '    tl.fromTo("#s2x", {scaleX:0}, {scaleX:1, duration:0.16, ease:"power2.out"}, 36.02);',
+    *[f'    tl.set("#s2 b", {{x:{x}}}, {t});' for t, x in ((36.06, 9), (36.10, -10), (36.14, 6), (36.18, 0))],
+    f'    tl.to("#s3 b", {{textShadow:"{kglow(LM, 1.6)}", scale:1.06, duration:0.5, ease:"sine.inOut", yoyo:true, repeat:3}}, 37.4);',
 ]
 open(f"{P}/compositions/cards.html", "w").write(f"""<template>
   <style>
@@ -233,10 +235,13 @@ open(f"{P}/compositions/cards.html", "w").write(f"""<template>
 # ---------------- di belakang kepala (latar neon gelap + teks raksasa, orang = cutout di atasnya) ----------------
 # (id, teks, warna, mulai, selesai, top, ukuran, waktu-kata-kunci)
 # >>> PER VIDEO
-BEH = [("bp", "PAHALA!", MG, 7.62, 9.72, 118, 190, 8.62),
-       ("bk", "KELUARGA", LM, 25.42, 27.25, 200, 168, 25.63),
-       ("bi", "IKHLAS", CY, 30.35, 32.10, 205, 220, 31.29)]
-CUTS = [("cuta", "cut-a.webm", 7.45, 2.35), ("cutb", "cut-b.webm", 25.2, 2.2), ("cutc", "cut-c.webm", 30.15, 2.1)]
+BEH = [("bp", "PAHALA!", MG, 7.85, 9.72, 118, 190, 8.27),
+       ("bk", "KELUARGA", LM, 25.25, 26.85, 200, 168, 25.34),
+       ("bi", "IKHLAS", CY, 30.20, 31.75, 205, 220, 31.05)]
+CUTS = [("cuta", "cut-a.webm", 7.65, 2.2), ("cutb", "cut-b.webm", 25.05, 2.0), ("cutc", "cut-c.webm", 30.0, 1.95)]
+# foto selipan (B-roll kiriman pemilik): (id, file, mulai, selesai)
+PHOTOS = [("ph1", "foto-1-jalan-allah.jpg", 13.55, 14.80), ("ph2", "foto-2-budak.jpg", 15.30, 16.62),
+          ("ph3", "foto-3-miskin.jpg", 17.10, 18.08), ("ph4", "foto-4-keluarga.jpg", 18.62, 19.76)]
 
 
 def tglow(c, k=1.0):
@@ -289,34 +294,35 @@ cam = [
     (0.0, 3.9, 1.06, 0, "sine.inOut"),        # hook: zoom-in pelan
     (3.98, 0.3, 1.12, 0, "power2.out"),       # hentak masuk
     (4.96, 0.25, 1.0, 0, "power2.out"),       # BEBAN: zoom-out cepat
-    (5.60, 0.5, 1.25, -130, "power2.inOut"),  # pindah posisi: ustad ke kiri, kartu kanan
-    (7.20, 0.4, 1.0, 0, "power2.inOut"),
-    (7.62, 2.1, 1.04, 0, "sine.inOut"),       # PAHALA
-    (10.15, 2.55, 1.10, 0, "sine.inOut"),     # 4 dinar: zoom-in pelan
-    (12.75, 0.4, 1.0, 0, "power2.inOut"),
-    (14.85, 0.5, 1.25, 130, "power2.inOut"),  # pindah ke kanan
-    (16.62, 0.5, 1.25, -130, "power2.inOut"), # pindah ke kiri
-    (18.35, 0.5, 1.15, 0, "power2.inOut"),    # KELUARGA: zoom ke tengah
-    (20.10, 0.05, 1.0, 0, "none"),
-    (20.15, 3.45, 1.15, 0, "sine.inOut"),     # zoom-in pelan, menegangkan
-    (23.68, 0.3, 1.0, 0, "power2.out"),       # zoom-out cepat
-    (25.42, 1.8, 1.04, 0, "sine.inOut"),      # KELUARGA (belakang kepala)
-    (27.30, 0.4, 1.0, 0, "power2.inOut"),
-    (27.70, 1.9, 1.08, 0, "sine.inOut"),
-    (30.0, 0.05, 1.0, 0, "none"),
-    (30.35, 1.75, 1.04, 0, "sine.inOut"),     # IKHLAS
-    (32.15, 0.5, 1.25, 130, "power2.inOut"),  # pindah ke kanan, kartu kiri
-    (34.25, 0.05, 1.0, 0, "none"),
-    (34.65, 0.05, 1.10, 0, "none"),
-    (34.75, 4.0, 1.0, 0, "sine.inOut"),       # penutup: zoom-out pelan
+    (5.34, 0.5, 1.25, -130, "power2.inOut"),  # pindah posisi: ustad ke kiri, kartu kanan
+    (7.40, 0.4, 1.0, 0, "power2.inOut"),
+    (7.85, 1.85, 1.04, 0, "sine.inOut"),      # PAHALA
+    (9.95, 2.6, 1.10, 0, "sine.inOut"),       # 4 dinar: zoom-in pelan
+    (12.60, 0.4, 1.0, 0, "power2.inOut"),
+    (14.75, 0.05, 1.22, 110, "none"),         # di balik foto: ustad pindah kanan
+    (16.57, 0.05, 1.22, -110, "none"),        # pindah kiri
+    (18.03, 0.05, 1.15, 0, "none"),           # tengah, zoom
+    (19.85, 0.05, 1.0, 0, "none"),
+    (20.10, 3.65, 1.15, 0, "sine.inOut"),     # zoom-in pelan, menegangkan
+    (23.82, 0.3, 1.0, 0, "power2.out"),       # zoom-out cepat
+    (25.25, 1.6, 1.04, 0, "sine.inOut"),      # KELUARGA (belakang kepala)
+    (26.90, 0.4, 1.0, 0, "power2.inOut"),
+    (27.30, 1.9, 1.08, 0, "sine.inOut"),
+    (29.90, 0.05, 1.0, 0, "none"),
+    (30.20, 1.55, 1.04, 0, "sine.inOut"),     # IKHLAS
+    (31.80, 0.5, 1.25, 130, "power2.inOut"),  # pindah ke kanan, kartu kiri
+    (34.00, 0.45, 1.0, 0, "power2.inOut"),
+    (34.45, 2.1, 1.10, 0, "sine.inOut"),      # "bukan beban": zoom-in pelan
+    (36.62, 0.3, 1.0, 0, "power2.out"),       # IBADAH: zoom-out cepat
+    (36.95, 3.1, 1.08, 0, "sine.inOut"),      # penutup
 ]
 cam_js = "\n".join(f'      tl.to("#cam", {{scale:{s}, x:{x}, duration:{d}, ease:"{e}"}}, {t});' for t, d, s, x, e in cam)
-cam_js += "\n" + "\n".join(f'      tl.set("#cam", {{x:{x}}}, {t});' for t, x in ((5.22, 9), (5.26, -8), (5.30, 5), (5.34, 0)))
+cam_js += "\n" + "\n".join(f'      tl.set("#cam", {{x:{x}}}, {t});' for t, x in ((5.22, 0), (5.25, 0)))
 
 # ---------------- SFX (pustaka bawaan skill), pelan ----------------
 PEAK = {"impact-bass-1": 0.073, "pop": 0.119, "click-soft": 0.072, "whoosh": 0.162, "whoosh-short": 0.162, "glitch-3": 0.455,
         "glitch-1": 0.82, "ping": 0.323, "chime": 0.416, "sparkle": 0.025}
-VOL = {"pop": 0.6, "click-soft": 0.8, "whoosh": 0.3, "whoosh-short": 0.32, "glitch-3": 1.2,
+VOL = {"pop": 0.6, "click-soft": 0.8, "whoosh": 0.24, "whoosh-short": 0.32, "glitch-3": 1.2,
        "glitch-1": 0.25, "ping": 0.85, "chime": 0.6, "sparkle": 0.35, "impact-bass-1": 0.05}
 VOLK = 0.4  # SFX jauh di bawah dialog
 VOL = {k: round(v * VOLK, 3) for k, v in VOL.items()}
@@ -324,12 +330,13 @@ LEN = {"impact-bass-1": 1.3, "glitch-3": 0.9, "glitch-1": 1.4, "chime": 1.6, "pi
        "click-soft": 0.37, "whoosh": 0.57, "whoosh-short": 0.57}
 # >>> PER VIDEO
 cues = [
-    ("pop", 0.36), ("click-soft", 1.22), ("pop", 2.44), ("whoosh-short", 3.98), ("glitch-1", 4.96),
-    ("whoosh", 5.60), ("glitch-3", 7.64), ("impact-bass-1", 8.62),
-    ("whoosh-short", 10.15), ("pop", 11.53), ("click-soft", 12.82), ("whoosh-short", 14.85), ("whoosh-short", 16.62),
-    ("chime", 18.35), ("ping", 21.80), ("whoosh", 23.68), ("glitch-3", 25.44), ("impact-bass-1", 25.63),
-    ("pop", 27.30), ("click-soft", 27.95), ("glitch-3", 30.37), ("sparkle", 31.29), ("whoosh-short", 32.15),
-    ("click-soft", 34.70), ("ping", 35.50),
+    ("pop", 0.46), ("click-soft", 1.50), ("pop", 2.60), ("whoosh-short", 3.98), ("glitch-1", 4.96),
+    ("whoosh", 5.34), ("glitch-3", 7.87), ("impact-bass-1", 8.27),
+    ("pop", 11.32), ("click-soft", 12.69),
+    ("whoosh", 13.55), ("whoosh-short", 15.30), ("whoosh", 17.10), ("chime", 18.62),
+    ("ping", 21.82), ("whoosh", 23.82), ("glitch-3", 25.27), ("impact-bass-1", 25.40),
+    ("pop", 26.90), ("click-soft", 27.77), ("glitch-3", 30.22), ("sparkle", 31.05), ("whoosh-short", 31.80),
+    ("click-soft", 34.05), ("glitch-1", 36.02), ("chime", 36.62),
 ]
 os.makedirs(f"{P}/assets/sfx", exist_ok=True)
 for f in set(c[0] for c in cues) | {"glitch-3"}:
@@ -353,6 +360,28 @@ for s, d, fx, aid, extra in sorted(events):
     lane = place(s, s + d)
     aud.append(f'      <audio id="{aid}" class="clip" src="assets/sfx/{fx}.mp3" data-start="{s:.3f}" data-duration="{d:.2f}" data-track-index="{3+lane}" data-volume="{VOL[fx]}"{extra}></audio>')
 
+ph_html = "\n".join(f'    <div id="{pid}" class="ph clip" data-start="{s:.2f}" data-duration="{e-s:.2f}" data-track-index="0"><img src="assets/{f}" alt=""></div>' for pid, f, s, e in PHOTOS)
+ph_js = "\n".join(
+    f'    tl.fromTo("#{pid}", {{opacity:0}}, {{opacity:1, duration:0.12, ease:"power2.out"}}, {s:.2f});\n'
+    f'    tl.fromTo("#{pid} img", {{scale:1.16, x:{-24 if n % 2 else 24}}}, {{scale:1.04, x:0, duration:{e-s:.2f}, ease:"sine.out"}}, {s:.2f});\n'
+    f'    tl.to("#{pid}", {{opacity:0, duration:0.12, ease:"power2.in"}}, {e-0.12:.2f});'
+    for n, (pid, f, s, e) in enumerate(PHOTOS))
+open(f"{P}/compositions/broll.html", "w").write(f"""<template>
+  <style>
+    #root {{ position:absolute; inset:0; }}
+    .ph {{ position:absolute; inset:0; overflow:hidden; opacity:0; background:#000; }}
+    .ph img {{ position:absolute; left:0; top:0; width:1080px; height:1920px; object-fit:cover; }}
+  </style>
+  <div id="root" data-composition-id="broll" data-width="1080" data-height="1920">
+{ph_html}
+  </div>
+  <script>
+    const tl = gsap.timeline({{ paused: true }});
+{ph_js}
+    window.__timelines["broll"] = tl;
+  </script>
+</template>
+""")
 cut_html = "\n".join(f'          <video id="{cid}" class="clip" src="assets/{src}" data-start="{s}" data-duration="{d}" data-track-index="2" data-layout-allow-occlusion muted playsinline></video>' for cid, src, s, d in CUTS)
 cut_js = "\n".join(f'      tl.set("#cutwrap", {{ opacity: {o} }}, {t});' for b in BEH for t, o in ((b[3], 1), (b[4], 0)))
 
@@ -371,6 +400,7 @@ open(f"{P}/index.html", "w").write(f"""<!doctype html>
       #behind {{ position:absolute; inset:0; z-index:2; }}
       #cutwrap {{ position:absolute; inset:0; z-index:3; opacity:0; }}
       #cuta, #cutb, #cutc {{ position:absolute; left:0; top:0; width:1080px; height:1920px; object-fit:cover; }}
+      #brollh {{ position:absolute; inset:0; z-index:2; }}
       #cardsh {{ position:absolute; inset:0; z-index:2; }}
       #caps {{ position:absolute; inset:0; z-index:3; }}
     </style>
@@ -384,6 +414,7 @@ open(f"{P}/index.html", "w").write(f"""<!doctype html>
 {cut_html}
         </div>
       </div>
+      <div id="brollh" data-composition-id="broll" data-composition-src="compositions/broll.html" data-start="0" data-duration="{DUR}" data-track-index="3" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
       <div id="cardsh" data-composition-id="cards" data-composition-src="compositions/cards.html" data-start="0" data-duration="{DUR}" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
       <div id="caps" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="{DUR}" data-track-index="2" data-track-kind="captions" data-width="1080" data-height="1920"></div>
 {chr(10).join(aud)}

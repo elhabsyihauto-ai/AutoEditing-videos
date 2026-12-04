@@ -47,8 +47,12 @@ Muat juga skill `hyperframes` (kontrak render) sebelum mengubah komposisi.
   dan **pindah posisi**: scale 1.25 + geser x ±130 (syarat |x| ≤ (scale−1)×540 agar tepi tidak hitam), ustad ke
   kiri/kanan lalu kartu `card side r/l` di sisi kosong. Ukur dari snapshot: kartu samping tidak boleh menyentuh peci.
   Reset ke 1.0 tepat di dip bawaan. Getar x kecil untuk momen glitch (jangan bertabrakan dengan tween kamera).
-- **Footage selipan (B-roll)**: boleh bila pemilik mengirim klip (mis. dari Google Flow/Veo). Tempatkan 1,5–2 s pada
-  kalimat yang cocok, `muted`, suara ustad & caption tetap jalan. Jangan ambil footage sendiri tanpa izin.
+- **Foto/footage selipan (B-roll)**: hanya dari kiriman pemilik (pemilik memilih **foto** buatan Google Flow; beri
+  prompt foto 9:16 dalam satu kotak). Pola di `video-edit5` (`PHOTOS` + `compositions/broll.html`): foto layar penuh
+  ±1–1,3 s tepat di kata bendanya, masuk/keluar fade 0,12 s, zoom pelan 1.16→1.04 + geser x kecil; kartu & caption
+  tetap di atas foto; di balik foto kamera boleh pindah posisi (potongan terasa dinamis). SFX whoosh pelan per foto.
+- **Ajakan follow bawaan video**: bila video sudah punya teks follow sendiri, jangan tambah kartu Follow; pakai kartu
+  penutup yang merangkum pesan (mis. BEBAN dicoret → IBADAH).
 - **Teks neon di belakang kepala (efek favorit)**: 2–3 kata per video, huruf besar + `?` bila pertanyaan, ukuran
   ~185–215 px (jangan terpotong tepi), ditutup kepala ≤ 40%. Latar gradien gelap `.bgrad` **hanya kepala–bahu**,
   memudar ke video asli (mask 920→1250 px) — badan/tangan/meja selalu dari video asli (cutout sering gagal di bawah).
