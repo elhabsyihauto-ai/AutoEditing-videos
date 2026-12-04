@@ -23,7 +23,7 @@ Proyek ini mengedit video vertikal 9:16 (TikTok/Reels) dengan skill HyperFrames 
 Untuk setiap video baru pakai skill **`edit-neon`** (`.claude/skills/edit-neon/`): alur kerja, aturan gaya, template `generate.py`, dan skrip `prepare.sh` / `cutouts.sh` / `check_render.py`. Pemilik menyetujui gaya ini ("sudah sangat bagus") — jangan ubah gaya tanpa diminta.
 
 ## Preferensi & koreksi dari pemilik (WAJIB diikuti di edit berikutnya)
-1. **Tanpa B-roll**; ganti dengan kartu/teks neon animasi. Musik latar sudah ada di video: **jangan tambah musik**, hanya SFX.
+1. **B-roll hanya dari kiriman pemilik** (foto/klip buatan Google Flow; pola di `video-edit5`); selebihnya kartu/teks neon animasi. Musik latar sudah ada di video: **jangan tambah musik**, hanya SFX.
 2. **Hook visual wajib ada di 0–5 detik** (judul neon sejak frame 0 + gerak/efek). Awal yang "hampa" tidak diterima.
 3. **Perubahan visual minimal tiap 3 detik**; jangan pakai jenis perubahan yang sama >2× berturut-turut.
 4. **Subtitle**: kata-per-kata, maks 3–5 kata, kata kunci berwarna + membesar (pop); posisi **rendah** (bottom ≈ 640 px dari bawah di kanvas 1920; sengaja sedikit melewati batas aman TikTok, atas permintaan pemilik). Naikkan hanya saat gambar bawaan video muncul di dada (≈11–16.6 s).
