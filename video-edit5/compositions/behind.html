@@ -11,16 +11,13 @@
     .big { position:absolute; left:0; right:0; text-align:center; font-family:'Inter',sans-serif; font-weight:900; opacity:0;
       line-height:0.92; letter-spacing:0.02em; }
     #bp { top:118px; font-size:190px; color:#ffe3f8; text-shadow:0 0 4px rgba(255,79,216,1), 0 0 14px rgba(255,79,216,0.9), 0 0 34px rgba(255,79,216,0.65), 0 0 70px rgba(255,79,216,0.4); }
-    #bk { top:200px; font-size:168px; color:#f3ffd0; text-shadow:0 0 4px rgba(198,255,61,1), 0 0 14px rgba(198,255,61,0.9), 0 0 34px rgba(198,255,61,0.65), 0 0 70px rgba(198,255,61,0.4); }
     #bi { top:205px; font-size:220px; color:#e9fdff; text-shadow:0 0 4px rgba(41,240,255,1), 0 0 14px rgba(41,240,255,0.9), 0 0 34px rgba(41,240,255,0.65), 0 0 70px rgba(41,240,255,0.4); }
   </style>
   <div id="root" data-composition-id="behind" data-width="1080" data-height="1920">
     <div id="gbp" class="bgrad clip" data-start="7.83" data-duration="1.89" data-track-index="0"><i style="top:760px"></i><i style="top:1010px"></i><i style="top:1260px"></i><i style="top:1510px"></i></div>
     <div id="bp" class="big clip" data-start="7.85" data-duration="1.87" data-track-index="1">PAHALA!</div>
-    <div id="gbk" class="bgrad clip" data-start="25.23" data-duration="1.62" data-track-index="0"><i style="top:760px"></i><i style="top:1010px"></i><i style="top:1260px"></i><i style="top:1510px"></i></div>
-    <div id="bk" class="big clip" data-start="25.25" data-duration="1.60" data-track-index="2">KELUARGA</div>
     <div id="gbi" class="bgrad clip" data-start="30.18" data-duration="1.57" data-track-index="0"><i style="top:760px"></i><i style="top:1010px"></i><i style="top:1260px"></i><i style="top:1510px"></i></div>
-    <div id="bi" class="big clip" data-start="30.20" data-duration="1.55" data-track-index="3">IKHLAS</div>
+    <div id="bi" class="big clip" data-start="30.20" data-duration="1.55" data-track-index="2">IKHLAS</div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
@@ -33,15 +30,6 @@
     tl.fromTo("#bp", {scale:1.25, y:-20}, {scale:1, y:0, duration:0.5, ease:"power3.out"}, 7.89);
     tl.to("#bp", {textShadow:"0 0 6px rgba(255,79,216,1), 0 0 22px rgba(255,79,216,0.9), 0 0 54px rgba(255,79,216,0.65), 0 0 112px rgba(255,79,216,0.4)", scale:1.04, duration:0.3, ease:"sine.inOut", yoyo:true, repeat:1}, 8.41);
     tl.to(["#bp", "#gbp"], {opacity:0, duration:0.25, ease:"power2.in"}, 9.46);
-    tl.fromTo("#gbk", {opacity:0}, {opacity:1, duration:0.18, ease:"power2.out"}, 25.23);
-    tl.set("#bk", {opacity:1}, 25.29);
-    tl.set("#bk", {opacity:0.25}, 25.35);
-    tl.set("#bk", {opacity:1}, 25.40);
-    tl.set("#bk", {opacity:0.4}, 25.46);
-    tl.set("#bk", {opacity:1}, 25.51);
-    tl.fromTo("#bk", {scale:1.25, y:-20}, {scale:1, y:0, duration:0.5, ease:"power3.out"}, 25.29);
-    tl.to("#bk", {textShadow:"0 0 6px rgba(198,255,61,1), 0 0 22px rgba(198,255,61,0.9), 0 0 54px rgba(198,255,61,0.65), 0 0 112px rgba(198,255,61,0.4)", scale:1.04, duration:0.3, ease:"sine.inOut", yoyo:true, repeat:1}, 25.81);
-    tl.to(["#bk", "#gbk"], {opacity:0, duration:0.25, ease:"power2.in"}, 26.59);
     tl.fromTo("#gbi", {opacity:0}, {opacity:1, duration:0.18, ease:"power2.out"}, 30.18);
     tl.set("#bi", {opacity:1}, 30.24);
     tl.set("#bi", {opacity:0.25}, 30.30);

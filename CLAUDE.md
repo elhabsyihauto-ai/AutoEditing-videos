@@ -15,7 +15,7 @@ Proyek ini mengedit video vertikal 9:16 (TikTok/Reels) dengan skill HyperFrames 
   - Kepala tinggi (peci top 210–360 px): kartu top 96 px, kamera `transformOrigin 50% 17%` (titik tumpu dekat peci) supaya zoom tidak menaikkan kepala.
   - Ada dip-to-black bawaan di 9.8–10.3 / 19.8–20.3 / 29.8–30.3 s: jangan taruh efek di belakang kepala melewati dip.
 - `video-edit5/` = video "beban nafkah" v2 (40.08 s; pemilik mengirim versi baru dengan penutup "nafkah bukan beban, itu ibadah" + tulisan biru "Follow akun ini" bawaan). Hasil `hasil/beban nafkah.mp4`. Zoom in/out + pindah posisi + kartu samping; teks belakang kepala PAHALA! / KELUARGA / IKHLAS.
-  - 4 foto kiriman pemilik (`assets/foto-*.jpg`, komposisi `broll.html`) tampil sebagai **latar di belakang kepala–bahu** (koreksi pemilik: lebih elegan dari layar penuh), berganti tepat di kata benda (jalan Allah / budak / orang miskin / keluarga); ustad tetap di depan lewat cutout `cut-d.webm` (13.45–19.8 s), titik fokus tiap foto di kiri kepala.
+  - 4 foto kiriman pemilik (`assets/foto-*.jpg`, komposisi `broll.html`) tampil sebagai **latar di belakang kepala–bahu** (koreksi pemilik: lebih elegan dari layar penuh), berganti tepat di kata benda (jalan Allah / budak / orang miskin / keluarga); ustad tetap di depan lewat cutout `cut-d.webm` (13.45–19.8 s), titik fokus tiap foto di kiri kepala. Foto ke-5 (ibu & anak, `foto-5-ibu-anak.jpg`) di "yang kamu keluarkan buat keluargamu" 23.82–26.6 s, cutout `cut-e.webm`, menggantikan teks KELUARGA.
   - Bila video sudah punya ajakan follow bawaan, ganti kartu Follow dengan kartu penutup isi pesan (BEBAN dicoret → IBADAH).
 - `video-edit3/` = transkrip video "nafkah keluarga" (belum diedit; pemilik memilih video lain).
 

@@ -15,12 +15,14 @@
     #ph2 .sh { left:210px; top:98px; width:720px; height:1280px; transform-origin:50% 58%; }
     #ph3 .sh { left:183px; top:76px; width:860px; height:1529px; transform-origin:45% 50%; }
     #ph4 .sh { left:-186px; top:-152px; width:900px; height:1600px; transform-origin:84% 62%; }
+    #ph5 .sh { left:328px; top:164px; width:1150px; height:920px; transform-origin:48% 42%; }
   </style>
   <div id="root" data-composition-id="broll" data-width="1080" data-height="1920">
     <div id="ph1" class="ph clip" data-start="13.55" data-duration="2.00" data-track-index="0"><img class="bl" src="assets/foto-1-jalan-allah.jpg" alt=""><img class="sh" src="assets/foto-1-jalan-allah.jpg" alt=""><i class="tn"></i></div>
     <div id="ph2" class="ph clip" data-start="15.30" data-duration="2.05" data-track-index="1"><img class="bl" src="assets/foto-2-budak.jpg" alt=""><img class="sh" src="assets/foto-2-budak.jpg" alt=""><i class="tn"></i></div>
     <div id="ph3" class="ph clip" data-start="17.10" data-duration="1.77" data-track-index="2"><img class="bl" src="assets/foto-3-miskin.jpg" alt=""><img class="sh" src="assets/foto-3-miskin.jpg" alt=""><i class="tn"></i></div>
     <div id="ph4" class="ph clip" data-start="18.62" data-duration="1.14" data-track-index="3"><img class="bl" src="assets/foto-4-keluarga.jpg" alt=""><img class="sh" src="assets/foto-4-keluarga.jpg" alt=""><i class="tn"></i></div>
+    <div id="ph5" class="ph clip" data-start="23.82" data-duration="2.78" data-track-index="4"><img class="bl" src="assets/foto-5-ibu-anak.jpg" alt=""><img class="sh" src="assets/foto-5-ibu-anak.jpg" alt=""><i class="tn"></i></div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
@@ -33,6 +35,9 @@
     tl.fromTo("#ph4", {opacity:0}, {opacity:1, duration:0.25, ease:"power2.out"}, 18.62);
     tl.fromTo("#ph4 .sh", {scale:1.10, x:-20}, {scale:1.0, x:0, duration:1.14, ease:"sine.out"}, 18.62);
     tl.to("#ph4", {opacity:0, duration:0.2, ease:"power2.in"}, 19.56);
+    tl.fromTo("#ph5", {opacity:0}, {opacity:1, duration:0.25, ease:"power2.out"}, 23.82);
+    tl.fromTo("#ph5 .sh", {scale:1.10, x:20}, {scale:1.0, x:0, duration:2.78, ease:"sine.out"}, 23.82);
+    tl.to("#ph5", {opacity:0, duration:0.2, ease:"power2.in"}, 26.40);
     window.__timelines["broll"] = tl;
   </script>
 </template>

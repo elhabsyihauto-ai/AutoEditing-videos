@@ -12,7 +12,7 @@
       #vid { position:absolute; left:0; top:0; width:1080px; height:1920px; object-fit:cover; z-index:1; }
       #behind { position:absolute; inset:0; z-index:2; }
       #cutwrap { position:absolute; inset:0; z-index:3; opacity:0; }
-      #cuta, #cutb, #cutc, #cutd { position:absolute; left:0; top:0; width:1080px; height:1920px; object-fit:cover; }
+      #cuta, #cutc, #cutd, #cute { position:absolute; left:0; top:0; width:1080px; height:1920px; object-fit:cover; }
       #brollh { position:absolute; inset:0; z-index:2; }
       #cardsh { position:absolute; inset:0; z-index:2; }
       #caps { position:absolute; inset:0; z-index:3; }
@@ -22,13 +22,13 @@
     <div id="root" data-composition-id="main" data-start="0" data-duration="40.08" data-width="1080" data-height="1920">
       <div id="cam">
         <video id="vid" class="clip" src="assets/source.mp4" data-start="0" data-duration="40.08" data-track-index="0" data-has-audio="true" data-fade-out="0.3" playsinline></video>
-        <div id="behind" data-composition-id="behind" data-composition-src="compositions/behind.html" data-start="0" data-duration="40.08" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
         <div id="brollh" data-composition-id="broll" data-composition-src="compositions/broll.html" data-start="0" data-duration="40.08" data-track-index="3" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+        <div id="behind" data-composition-id="behind" data-composition-src="compositions/behind.html" data-start="0" data-duration="40.08" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
         <div id="cutwrap">
           <video id="cuta" class="clip" src="assets/cut-a.webm" data-start="7.65" data-duration="2.2" data-track-index="2" data-layout-allow-occlusion muted playsinline></video>
-          <video id="cutb" class="clip" src="assets/cut-b.webm" data-start="25.05" data-duration="2.0" data-track-index="2" data-layout-allow-occlusion muted playsinline></video>
           <video id="cutc" class="clip" src="assets/cut-c.webm" data-start="30.0" data-duration="1.95" data-track-index="2" data-layout-allow-occlusion muted playsinline></video>
           <video id="cutd" class="clip" src="assets/cut-d.webm" data-start="13.45" data-duration="6.35" data-track-index="2" data-layout-allow-occlusion muted playsinline></video>
+          <video id="cute" class="clip" src="assets/cut-e.webm" data-start="23.7" data-duration="3.0" data-track-index="2" data-layout-allow-occlusion muted playsinline></video>
         </div>
       </div>
       <div id="cardsh" data-composition-id="cards" data-composition-src="compositions/cards.html" data-start="0" data-duration="40.08" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
@@ -50,16 +50,15 @@
       <audio id="sfx13" class="clip" src="assets/sfx/chime.mp3" data-start="18.204" data-duration="1.60" data-track-index="3" data-volume="0.24"></audio>
       <audio id="sfx14" class="clip" src="assets/sfx/ping.mp3" data-start="21.497" data-duration="1.00" data-track-index="3" data-volume="0.34"></audio>
       <audio id="sfx15" class="clip" src="assets/sfx/whoosh.mp3" data-start="23.658" data-duration="0.57" data-track-index="3" data-volume="0.096"></audio>
-      <audio id="sfx16" class="clip" src="assets/sfx/glitch-3.mp3" data-start="24.815" data-duration="0.90" data-track-index="3" data-volume="0.48"></audio>
-      <audio id="sfx17" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="25.327" data-duration="1.30" data-track-index="4" data-volume="0.02"></audio>
-      <audio id="sfx18" class="clip" src="assets/sfx/pop.mp3" data-start="26.781" data-duration="0.72" data-track-index="3" data-volume="0.24"></audio>
-      <audio id="sfx19" class="clip" src="assets/sfx/click-soft.mp3" data-start="27.698" data-duration="0.37" data-track-index="3" data-volume="0.32"></audio>
-      <audio id="sfx20" class="clip" src="assets/sfx/glitch-3.mp3" data-start="29.765" data-duration="0.90" data-track-index="3" data-volume="0.48"></audio>
-      <audio id="sfx21" class="clip" src="assets/sfx/sparkle.mp3" data-start="31.025" data-duration="1.20" data-track-index="3" data-volume="0.14"></audio>
-      <audio id="sfx22" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="31.638" data-duration="0.57" data-track-index="4" data-volume="0.128"></audio>
-      <audio id="sfx23" class="clip" src="assets/sfx/click-soft.mp3" data-start="33.978" data-duration="0.37" data-track-index="3" data-volume="0.32"></audio>
-      <audio id="sfx24" class="clip" src="assets/sfx/glitch-1.mp3" data-start="35.200" data-duration="1.40" data-track-index="3" data-volume="0.1"></audio>
-      <audio id="sfx25" class="clip" src="assets/sfx/chime.mp3" data-start="36.204" data-duration="1.60" data-track-index="4" data-volume="0.24"></audio>
+      <audio id="sfx16" class="clip" src="assets/sfx/sparkle.mp3" data-start="25.315" data-duration="1.20" data-track-index="3" data-volume="0.14"></audio>
+      <audio id="sfx17" class="clip" src="assets/sfx/pop.mp3" data-start="26.781" data-duration="0.72" data-track-index="3" data-volume="0.24"></audio>
+      <audio id="sfx18" class="clip" src="assets/sfx/click-soft.mp3" data-start="27.698" data-duration="0.37" data-track-index="3" data-volume="0.32"></audio>
+      <audio id="sfx19" class="clip" src="assets/sfx/glitch-3.mp3" data-start="29.765" data-duration="0.90" data-track-index="3" data-volume="0.48"></audio>
+      <audio id="sfx20" class="clip" src="assets/sfx/sparkle.mp3" data-start="31.025" data-duration="1.20" data-track-index="3" data-volume="0.14"></audio>
+      <audio id="sfx21" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="31.638" data-duration="0.57" data-track-index="4" data-volume="0.128"></audio>
+      <audio id="sfx22" class="clip" src="assets/sfx/click-soft.mp3" data-start="33.978" data-duration="0.37" data-track-index="3" data-volume="0.32"></audio>
+      <audio id="sfx23" class="clip" src="assets/sfx/glitch-1.mp3" data-start="35.200" data-duration="1.40" data-track-index="3" data-volume="0.1"></audio>
+      <audio id="sfx24" class="clip" src="assets/sfx/chime.mp3" data-start="36.204" data-duration="1.60" data-track-index="4" data-volume="0.24"></audio>
     </div>
     <script>
       const tl = gsap.timeline({ paused: true });
@@ -68,8 +67,8 @@
       tl.set("#cutwrap", { opacity: 0 }, 9.72);
       tl.set("#cutwrap", { opacity: 1 }, 13.55);
       tl.set("#cutwrap", { opacity: 0 }, 19.76);
-      tl.set("#cutwrap", { opacity: 1 }, 25.25);
-      tl.set("#cutwrap", { opacity: 0 }, 26.85);
+      tl.set("#cutwrap", { opacity: 1 }, 23.82);
+      tl.set("#cutwrap", { opacity: 0 }, 26.6);
       tl.set("#cutwrap", { opacity: 1 }, 30.2);
       tl.set("#cutwrap", { opacity: 0 }, 31.75);
       tl.to("#cam", {scale:1.06, x:0, duration:3.9, ease:"sine.inOut"}, 0.0);
