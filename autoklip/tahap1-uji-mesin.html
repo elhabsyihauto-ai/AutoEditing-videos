@@ -7,7 +7,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <!--
-  AutoKlip — Tahap 1: uji mesin penyambung klip.
+  AutoKlip — Tahap 1: uji mesin penyambung klip. Versi v2.
+  v2: AK1 pratinjau mengikuti bentuk 9:16 (tanpa pita hitam);
+      AK3 tombol utama "Simpan / Kirim" (menu bagikan Android), Unduh disembunyikan di
+      aplikasi Gemini (unduhan diblokir Canvas), petunjuk bila menyimpan tidak didukung.
   Kode ditulis dari nol untuk AutoKlip.
 
   Pustaka pihak ketiga (dimuat dari CDN jsDelivr saat halaman dibuka):
@@ -44,7 +47,7 @@
   .bar { height:12px; background:var(--utama-muda); border-radius:6px; overflow:hidden; margin:10px 0 6px; }
   .bar > div { height:100%; width:0; background:var(--utama); transition:width .2s; }
   .status { font-size:14px; }
-  video { width:100%; max-height:60vh; background:#000; border-radius:10px; }
+  video { display:block; height:60vh; aspect-ratio:9/16; max-width:100%; margin:0 auto; background:#000; border-radius:10px; }
   .baris { display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; }
   .baris > * { flex:1; }
   #log { width:100%; height:180px; font-family:ui-monospace, monospace; font-size:11px; line-height:1.4;
@@ -79,9 +82,11 @@
     <h2>3. Hasil</h2>
     <video id="pratinjau" controls playsinline></video>
     <div id="infoHasil" class="info"></div>
+    <button id="tombolBagikan" class="lebar" style="margin-top:10px">📤 Simpan / Kirim ke TikTok</button>
+    <div id="petunjukSimpan" class="info tersembunyi"></div>
     <div class="baris">
-      <a id="tombolUnduh" class="tombol">Unduh</a>
-      <button id="tombolBagikan" class="tombol-kedua">Bagikan / Simpan</button>
+      <a id="tombolUnduh" class="tombol tombol-kedua">⬇️ Unduh</a>
+      <button id="tombolTab" class="tombol-kedua">↗️ Buka di tab baru</button>
     </div>
   </section>
 
@@ -149,7 +154,7 @@ const el = {
   pilihFile: $('pilihFile'), tombolPilih: $('tombolPilih'), daftar: $('daftarKlip'), ringkasan: $('ringkasan'),
   render: $('tombolRender'), bar: $('isiBar'), status: $('status'), paksaB: $('paksaB'),
   kartuHasil: $('kartuHasil'), pratinjau: $('pratinjau'), infoHasil: $('infoHasil'),
-  unduh: $('tombolUnduh'), bagikan: $('tombolBagikan'), salinLog: $('tombolSalinLog'),
+  unduh: $('tombolUnduh'), bagikan: $('tombolBagikan'), tab: $('tombolTab'), petunjuk: $('petunjukSimpan'), salinLog: $('tombolSalinLog'),
 };
 let sedangRender = false;
 let hasilTerakhir = null; // { blob, nama, url }
@@ -164,7 +169,7 @@ function setKemajuan(rasio, teks) {
 // =====================================================================
 let MB = null;          // modul Mediabunny bila berhasil dimuat
 const muatMB = (async () => {
-  log('AutoKlip Uji Mesin v1 · ' + navigator.userAgent);
+  log('AutoKlip Uji Mesin v2 · ' + navigator.userAgent);
   log(`WebCodecs: VideoEncoder=${'VideoEncoder' in window}, VideoDecoder=${'VideoDecoder' in window}, AudioEncoder=${'AudioEncoder' in window}, AudioDecoder=${'AudioDecoder' in window}`);
   log(`MediaRecorder=${'MediaRecorder' in window}, captureStream=${'captureStream' in HTMLCanvasElement.prototype}, isSecureContext=${window.isSecureContext}`);
   try {
@@ -580,6 +585,7 @@ async function tampilkanHasil(hasil) {
   el.pratinjau.src = url;
   el.unduh.href = url; el.unduh.download = nama;
   el.kartuHasil.classList.remove('tersembunyi');
+  aturTombolSimpan(hasil);
 
   // Ukur durasi hasil (pakai Mediabunny bila ada; cadangan lewat <video>)
   let durasiHasil = null;
@@ -605,19 +611,41 @@ async function tampilkanHasil(hasil) {
   }
 }
 
-el.unduh.onclick = () => log('Tombol Unduh ditekan (bila tidak ada yang terjadi, pakai "Bagikan / Simpan")');
+// ---- Menyimpan hasil (AK3) ----
+// Di aplikasi Gemini, Canvas berjalan di "jendela dalam aplikasi" (WebView, tanda "; wv)"),
+// yang terbukti memblokir unduhan biasa. Jalur utama: menu bagikan Android.
+const diDalamAplikasi = /; wv\)/.test(navigator.userAgent);
+const fileHasil = () => new File([hasilTerakhir.blob], hasilTerakhir.nama, { type: hasilTerakhir.blob.type });
+
+function aturTombolSimpan(hasil) {
+  const adaShare = typeof navigator.share === 'function';
+  let bisaFile = false;
+  try { bisaFile = !!navigator.canShare?.({ files: [fileHasil()] }); } catch {}
+  log(`Simpan: navigator.share=${adaShare}, bisa bagikan file=${bisaFile}, di dalam aplikasi (WebView)=${diDalamAplikasi}`);
+  el.unduh.classList.toggle('tersembunyi', diDalamAplikasi);
+  const petunjuk = [];
+  if (!bisaFile) petunjuk.push('Di tempat ini menu bagikan mungkin tidak tersedia. Bila tombol hijau tidak memunculkan apa pun, buka Canvas ini di browser Chrome, lalu render ulang dan pakai tombol Unduh di sana.');
+  if (hasil.ext !== 'mp4') petunjuk.push('Catatan: hasil berformat ' + hasil.ext.toUpperCase() + ', bukan MP4; mungkin tidak diterima semua aplikasi.');
+  el.petunjuk.textContent = petunjuk.join(' ');
+  el.petunjuk.classList.toggle('tersembunyi', !petunjuk.length);
+}
+
 el.bagikan.onclick = async () => {
   if (!hasilTerakhir) return;
-  const file = new File([hasilTerakhir.blob], hasilTerakhir.nama, { type: hasilTerakhir.blob.type });
+  if (typeof navigator.share !== 'function') { log('Simpan/Kirim: menu bagikan tidak ada di sini'); el.petunjuk.classList.remove('tersembunyi'); return; }
   try {
-    if (navigator.canShare?.({ files: [file] })) {
-      await navigator.share({ files: [file], title: 'AutoKlip' });
-      log('Bagikan: berhasil dibuka');
-    } else {
-      log('Bagikan: tidak didukung di sini → membuka video di tab baru');
-      window.open(hasilTerakhir.url, '_blank');
-    }
-  } catch (e) { log('Bagikan gagal: ' + pesanGalat(e)); }
+    await navigator.share({ files: [fileHasil()], title: 'AutoKlip' });
+    log('Simpan/Kirim: menu bagikan terbuka dan selesai ✓');
+  } catch (e) {
+    if (e && e.name === 'AbortError') log('Simpan/Kirim: menu bagikan ditutup tanpa memilih');
+    else log('Simpan/Kirim GAGAL: ' + pesanGalat(e));
+  }
+};
+el.unduh.onclick = () => log('Tombol Unduh ditekan');
+el.tab.onclick = () => {
+  if (!hasilTerakhir) return;
+  const w = window.open(hasilTerakhir.url, '_blank');
+  log('Buka di tab baru: ' + (w ? 'jendela dibuka' : 'diblokir (tidak ada jendela)'));
 };
 el.salinLog.onclick = async () => {
   try { await navigator.clipboard.writeText(elLog.value); el.salinLog.textContent = 'Tersalin ✓'; }
