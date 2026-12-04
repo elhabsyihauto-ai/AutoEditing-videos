@@ -1,4 +1,4 @@
-"""TEMPLATE skill edit-neon (contoh terisi: video "suami muka masam", 39.7 s).
+"""TEMPLATE skill gaya-ustad-taysir (contoh terisi: video "suami muka masam", 39.7 s).
 Caption neon kata-per-kata, kartu neon, teks neon di belakang kepala (cutout), gerak kamera, SFX pelan.
 Jalankan: python3 generate.py  -> menulis index.html + compositions/*.html
 

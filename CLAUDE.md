@@ -19,8 +19,8 @@ Proyek ini mengedit video vertikal 9:16 (TikTok/Reels) dengan skill HyperFrames 
   - Bila video sudah punya ajakan follow bawaan, ganti kartu Follow dengan kartu penutup isi pesan (BEBAN dicoret → IBADAH).
 - `video-edit3/` = transkrip video "nafkah keluarga" (belum diedit; pemilik memilih video lain).
 
-## Skill gaya edit (TERKUNCI)
-Untuk setiap video baru pakai skill **`edit-neon`** (`.claude/skills/edit-neon/`): alur kerja, aturan gaya, template `generate.py`, dan skrip `prepare.sh` / `cutouts.sh` / `check_render.py`. Pemilik menyetujui gaya ini ("sudah sangat bagus") — jangan ubah gaya tanpa diminta.
+## Gaya edit "Ustad Taysir" (TERKUNCI)
+Untuk setiap video baru pakai skill **`gaya-ustad-taysir`** (gaya edit "Ustad Taysir"; pemilik akan menambah gaya lain dengan nama sendiri, bagian-bagiannya boleh saling diadopsi) (`.claude/skills/gaya-ustad-taysir/`): alur kerja, aturan gaya, template `generate.py`, dan skrip `prepare.sh` / `cutouts.sh` / `check_render.py`. Pemilik menyetujui gaya ini ("sudah sangat bagus") — jangan ubah gaya tanpa diminta.
 
 ## Preferensi & koreksi dari pemilik (WAJIB diikuti di edit berikutnya)
 1. **B-roll hanya dari kiriman pemilik** (foto/klip buatan Google Flow; pola di `video-edit5`); selebihnya kartu/teks neon animasi. Musik latar sudah ada di video: **jangan tambah musik**, hanya SFX.
