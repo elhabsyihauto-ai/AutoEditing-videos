@@ -7,7 +7,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <!--
-  AutoKlip — Tahap 1: uji mesin penyambung klip. Versi v2.
+  AutoKlip — Tahap 1: uji mesin. Versi v3.
+  v3: AK4 Cara B membuka kunci semua klip saat tombol render disentuh (aplikasi Gemini menolak
+      putar video bersuara tanpa sentuhan); klip yang tetap ditolak direkam tanpa suara, tidak gagal.
+      AK5 bagian "Coba cara simpan lain" (unduh cara data, unduh di jendela baru, buka tab baru),
+      peringatan sejak awal bila dibuka di aplikasi Gemini.
+      AK6 boleh 1 video saja (1-4).
   v2: AK1 pratinjau mengikuti bentuk 9:16 (tanpa pita hitam);
       AK3 tombol utama "Simpan / Kirim" (menu bagikan Android), Unduh disembunyikan di
       aplikasi Gemini (unduhan diblokir Canvas), petunjuk bila menyimpan tidak didukung.
@@ -60,12 +65,13 @@
 <body>
 <main>
   <h1>AutoKlip · Uji Mesin</h1>
-  <p class="sub">Tahap 1: menyambung 2–4 klip jadi satu MP4, langsung di HP. Video tidak diunggah ke mana pun.</p>
+  <p class="sub">Tahap 1: memproses 1 video atau menyambung sampai 4 klip jadi satu MP4, langsung di HP. Video tidak diunggah ke mana pun.</p>
+  <p id="peringatanAplikasi" class="sub salah tersembunyi">⚠️ AutoKlip dibuka di aplikasi Gemini. Di sini menyimpan video mungkin diblokir (sedang diuji). Bila tidak bisa, buka gemini.google.com di Chrome lalu jalankan AutoKlip di sana.</p>
 
   <section class="kartu">
-    <h2>1. Pilih klip</h2>
+    <h2>1. Pilih video</h2>
     <input id="pilihFile" type="file" accept="video/mp4,video/*" multiple class="tersembunyi">
-    <button id="tombolPilih" class="lebar">+ Pilih klip dari Galeri</button>
+    <button id="tombolPilih" class="lebar">+ Pilih video dari Galeri</button>
     <div id="daftarKlip" style="margin-top:10px"></div>
     <p id="ringkasan" class="ringkas"></p>
   </section>
@@ -74,7 +80,7 @@
     <h2>2. Sambung</h2>
     <button id="tombolRender" class="lebar" disabled>Sambung &amp; render</button>
     <div class="bar"><div id="isiBar"></div></div>
-    <div id="status" class="status">Pilih minimal 2 klip dulu.</div>
+    <div id="status" class="status">Pilih 1 video atau lebih dulu.</div>
     <label class="cek"><input type="checkbox" id="paksaB"> Paksa cara B (cadangan) — hanya untuk uji</label>
   </section>
 
@@ -82,12 +88,22 @@
     <h2>3. Hasil</h2>
     <video id="pratinjau" controls playsinline></video>
     <div id="infoHasil" class="info"></div>
-    <button id="tombolBagikan" class="lebar" style="margin-top:10px">📤 Simpan / Kirim ke TikTok</button>
-    <div id="petunjukSimpan" class="info tersembunyi"></div>
     <div class="baris">
-      <a id="tombolUnduh" class="tombol tombol-kedua">⬇️ Unduh</a>
-      <button id="tombolTab" class="tombol-kedua">↗️ Buka di tab baru</button>
+      <a id="tombolUnduh" class="tombol">⬇️ Unduh ke HP</a>
+      <button id="tombolBagikan">📤 Simpan / Kirim ke TikTok</button>
     </div>
+    <div id="petunjukSimpan" class="info tersembunyi"></div>
+    <details id="caraLain" style="margin-top:8px">
+      <summary class="info" style="cursor:pointer">Coba cara simpan lain (uji)</summary>
+      <p class="info">Tekan satu per satu. Setelah tiap tombol, cek folder Download / Galeri, lalu kirim log.</p>
+      <div class="baris">
+        <button id="simpanData" class="tombol-kedua">1. Unduh (cara data)</button>
+        <button id="simpanJendela" class="tombol-kedua">2. Unduh di jendela baru</button>
+      </div>
+      <div class="baris">
+        <button id="tombolTab" class="tombol-kedua">3. Buka di tab baru</button>
+      </div>
+    </details>
   </section>
 
   <section class="kartu">
@@ -106,7 +122,7 @@ const SETELAN = {
   fps: 30,
   sampleRate: 48000, kanal: 2,    // audio hasil
   potongBawaan: 0.5,              // detik
-  minKlip: 2, maksKlip: 4,
+  minKlip: 1, maksKlip: 4,
   fadeSambungan: 0.008,           // 8 ms fade di tiap sambungan agar tidak "klik"
   versiMediabunny: '1.66.5',
 };
@@ -154,7 +170,8 @@ const el = {
   pilihFile: $('pilihFile'), tombolPilih: $('tombolPilih'), daftar: $('daftarKlip'), ringkasan: $('ringkasan'),
   render: $('tombolRender'), bar: $('isiBar'), status: $('status'), paksaB: $('paksaB'),
   kartuHasil: $('kartuHasil'), pratinjau: $('pratinjau'), infoHasil: $('infoHasil'),
-  unduh: $('tombolUnduh'), bagikan: $('tombolBagikan'), tab: $('tombolTab'), petunjuk: $('petunjukSimpan'), salinLog: $('tombolSalinLog'),
+  unduh: $('tombolUnduh'), bagikan: $('tombolBagikan'), tab: $('tombolTab'), petunjuk: $('petunjukSimpan'),
+  caraLain: $('caraLain'), simpanData: $('simpanData'), simpanJendela: $('simpanJendela'), salinLog: $('tombolSalinLog'),
 };
 let sedangRender = false;
 let hasilTerakhir = null; // { blob, nama, url }
@@ -169,7 +186,7 @@ function setKemajuan(rasio, teks) {
 // =====================================================================
 let MB = null;          // modul Mediabunny bila berhasil dimuat
 const muatMB = (async () => {
-  log('AutoKlip Uji Mesin v2 · ' + navigator.userAgent);
+  log('AutoKlip Uji Mesin v3 · ' + navigator.userAgent);
   log(`WebCodecs: VideoEncoder=${'VideoEncoder' in window}, VideoDecoder=${'VideoDecoder' in window}, AudioEncoder=${'AudioEncoder' in window}, AudioDecoder=${'AudioDecoder' in window}`);
   log(`MediaRecorder=${'MediaRecorder' in window}, captureStream=${'captureStream' in HTMLCanvasElement.prototype}, isSecureContext=${window.isSecureContext}`);
   try {
@@ -278,7 +295,7 @@ function perbaruiRingkasan() {
   const sahPotong = rencana.klip.every((k) => durasiDipakai(k) > 0);
   el.ringkasan.innerHTML = n ? `${n} klip · durasi hasil <b>${fmt(durasiTotal())}</b>` : '';
   el.render.disabled = sedangRender || n < SETELAN.minKlip || !sahPotong;
-  if (!sedangRender) el.status.textContent = n < SETELAN.minKlip ? 'Pilih minimal 2 klip dulu.' : (sahPotong ? 'Siap disambung.' : 'Periksa angka potongan.');
+  if (!sedangRender) el.status.textContent = n < SETELAN.minKlip ? 'Pilih 1 video atau lebih dulu.' : (sahPotong ? 'Siap diproses.' : 'Periksa angka potongan.');
 }
 
 // =====================================================================
@@ -292,6 +309,7 @@ el.render.onclick = async () => {
   // Siapkan AudioContext SEKARANG (masih dalam sentuhan pengguna) — dipakai cara B.
   const ctxAudio = new (window.AudioContext || window.webkitAudioContext)();
   ctxAudio.resume();
+  const pemutarB = bukaKunciPemutar();   // AK4: harus sebelum "await" pertama (masih dalam sentuhan)
   let kunciLayar = null;
   try { kunciLayar = await navigator.wakeLock?.request('screen'); } catch {}
 
@@ -315,7 +333,7 @@ el.render.onclick = async () => {
     }
     if (!hasil) {
       log('CARA B: putar ke <canvas> + MediaRecorder');
-      hasil = await renderCaraB(ctxAudio, (r, t) => setKemajuan(r, t));
+      hasil = await renderCaraB(ctxAudio, pemutarB, (r, t) => setKemajuan(r, t));
     }
     const detik = (performance.now() - mulai) / 1000;
     log(`Render selesai dalam ${detik.toFixed(1)} dtk dengan ${hasil.cara}. Ukuran ${(hasil.blob.size / 1e6).toFixed(2)} MB, tipe ${hasil.blob.type}`);
@@ -329,6 +347,7 @@ el.render.onclick = async () => {
     sedangRender = false;
     try { kunciLayar?.release(); } catch {}
     ctxAudio.close().catch(() => {});
+    pemutarB.forEach(({ v }) => { v.pause(); URL.revokeObjectURL(v.src); v.removeAttribute('src'); v.load(); });
     el.tombolPilih.disabled = rencana.klip.length >= SETELAN.maksKlip;
     el.render.disabled = rencana.klip.length < SETELAN.minKlip;
   }
@@ -511,7 +530,23 @@ function salinAudio(buf, offsetDetik, jalur, awalHasil, panjang, SR) {
 // =====================================================================
 //  CARA B — putar klip ke <canvas> + MediaRecorder (waktu nyata)
 // =====================================================================
-async function renderCaraB(ctxAudio, lapor) {
+// AK4: aplikasi Gemini hanya mengizinkan video bersuara diputar tepat setelah jari menyentuh layar.
+// Saat tombol render disentuh, semua klip diputar sekejap tanpa suara lalu dihentikan, supaya
+// masing-masing sudah "terbuka" ketika giliran direkam nanti.
+function bukaKunciPemutar() {
+  if (!('MediaRecorder' in window)) return [];
+  return rencana.klip.map((k) => {
+    const v = document.createElement('video');
+    v.playsInline = true; v.preload = 'auto'; v.volume = 0;
+    v.src = URL.createObjectURL(fileKlip.get(k.id));
+    let p;
+    try { p = v.play(); } catch (e) { p = Promise.reject(e); }
+    const terbuka = Promise.resolve(p).then(() => { v.pause(); return true; }, (e) => { log(`  ! klip "${k.nama}" belum terbuka: ${pesanGalat(e)}`); return false; });
+    return { v, terbuka };
+  });
+}
+
+async function renderCaraB(ctxAudio, pemutarB, lapor) {
   if (!('MediaRecorder' in window)) throw new Error('MediaRecorder tidak ada di browser ini');
   const { lebar, tinggi, fps } = rencana.keluaran;
   const kanvas = document.createElement('canvas');
@@ -528,16 +563,18 @@ async function renderCaraB(ctxAudio, lapor) {
 
   // Siapkan semua klip dan lompat ke titik awal masing-masing lebih dulu
   const pemutar = [];
-  for (const k of rencana.klip) {
-    const v = document.createElement('video');
-    v.playsInline = true; v.preload = 'auto';
-    v.src = URL.createObjectURL(fileKlip.get(k.id));
-    await new Promise((ok, gagal) => { v.onloadeddata = ok; v.onerror = () => gagal(new Error(`klip "${k.nama}" tidak bisa diputar`)); });
+  let nTerbuka = 0;
+  for (let i = 0; i < rencana.klip.length; i++) {
+    const k = rencana.klip[i], { v, terbuka } = pemutarB[i];
+    if (await terbuka) nTerbuka++;
+    if (v.readyState < 2) await new Promise((ok, gagal) => { v.onloadeddata = ok; v.onerror = () => gagal(new Error(`klip "${k.nama}" tidak bisa diputar`)); });
+    v.volume = 1;
     v.currentTime = k.potongAwal;
     await new Promise((ok) => { v.onseeked = ok; });
     ctxAudio.createMediaElementSource(v).connect(tujuanAudio);
     pemutar.push(v);
   }
+  log(`  kunci putar terbuka: ${nTerbuka} dari ${pemutar.length} klip`);
 
   const potongan = [];
   const perekam = new MediaRecorder(stream, { ...(mime ? { mimeType: mime } : {}), videoBitsPerSecond: 6_000_000 });
@@ -556,7 +593,14 @@ async function renderCaraB(ctxAudio, lapor) {
   for (let i = 0; i < pemutar.length; i++) {
     const v = pemutar[i], k = rencana.klip[i];
     const akhir = k.potongAwal + durasiDipakai(k);
-    await v.play();
+    try {
+      await v.play();
+    } catch (e) {
+      if (!e || e.name !== 'NotAllowedError') throw e;
+      log(`  ! klip ${i + 1} ditolak diputar bersuara → direkam TANPA suara`);
+      v.muted = true;
+      await v.play();
+    }
     await new Promise((ok) => {
       const langkah = () => {
         if (v.currentTime >= akhir || v.ended) { v.pause(); return ok(); }
@@ -570,7 +614,6 @@ async function renderCaraB(ctxAudio, lapor) {
   }
   perekam.stop();
   await selesai;
-  pemutar.forEach((v) => URL.revokeObjectURL(v.src));
   const tipe = perekam.mimeType || mime || 'video/webm';
   return { cara: 'Cara B (MediaRecorder)', blob: new Blob(potongan, { type: tipe.split(';')[0] }), ext: tipe.includes('mp4') ? 'mp4' : 'webm' };
 }
@@ -623,8 +666,12 @@ function aturTombolSimpan(hasil) {
   try { bisaFile = !!navigator.canShare?.({ files: [fileHasil()] }); } catch {}
   log(`Simpan: navigator.share=${adaShare}, bisa bagikan file=${bisaFile}, di dalam aplikasi (WebView)=${diDalamAplikasi}`);
   el.unduh.classList.toggle('tersembunyi', diDalamAplikasi);
+  el.bagikan.classList.toggle('tersembunyi', !adaShare);
   const petunjuk = [];
-  if (!bisaFile) petunjuk.push('Di tempat ini menu bagikan mungkin tidak tersedia. Bila tombol hijau tidak memunculkan apa pun, buka Canvas ini di browser Chrome, lalu render ulang dan pakai tombol Unduh di sana.');
+  if (diDalamAplikasi && !adaShare) {
+    petunjuk.push('Aplikasi Gemini belum mengizinkan video disimpan dengan cara biasa. Coba tombol di "Coba cara simpan lain" di bawah. Bila tidak ada yang berhasil, buka gemini.google.com di Chrome, jalankan AutoKlip di sana, lalu pakai tombol Unduh.');
+    el.caraLain.open = true;
+  }
   if (hasil.ext !== 'mp4') petunjuk.push('Catatan: hasil berformat ' + hasil.ext.toUpperCase() + ', bukan MP4; mungkin tidak diterima semua aplikasi.');
   el.petunjuk.textContent = petunjuk.join(' ');
   el.petunjuk.classList.toggle('tersembunyi', !petunjuk.length);
@@ -642,10 +689,34 @@ el.bagikan.onclick = async () => {
   }
 };
 el.unduh.onclick = () => log('Tombol Unduh ditekan');
+el.simpanData.onclick = () => {
+  if (!hasilTerakhir) return;
+  log('Cara 1 (data): menyiapkan… (bisa beberapa detik untuk video besar)');
+  const r = new FileReader();
+  r.onerror = () => log('Cara 1 (data) GAGAL: ' + pesanGalat(r.error));
+  r.onload = () => {
+    try {
+      const a = document.createElement('a');
+      a.href = r.result; a.download = hasilTerakhir.nama;
+      document.body.appendChild(a); a.click(); a.remove();
+      log(`Cara 1 (data): unduhan dicoba (${(r.result.length / 1e6).toFixed(1)} jt karakter) — cek folder Download`);
+    } catch (e) { log('Cara 1 (data) GAGAL: ' + pesanGalat(e)); }
+  };
+  r.readAsDataURL(hasilTerakhir.blob);
+};
+el.simpanJendela.onclick = () => {
+  if (!hasilTerakhir) return;
+  try {
+    const a = document.createElement('a');
+    a.href = hasilTerakhir.url; a.download = hasilTerakhir.nama; a.target = '_blank'; a.rel = 'noopener';
+    document.body.appendChild(a); a.click(); a.remove();
+    log('Cara 2 (jendela baru): unduhan dicoba — cek folder Download');
+  } catch (e) { log('Cara 2 GAGAL: ' + pesanGalat(e)); }
+};
 el.tab.onclick = () => {
   if (!hasilTerakhir) return;
   const w = window.open(hasilTerakhir.url, '_blank');
-  log('Buka di tab baru: ' + (w ? 'jendela dibuka' : 'diblokir (tidak ada jendela)'));
+  log('Cara 3 (tab baru): ' + (w ? 'jendela dibuka' : 'diblokir (tidak ada jendela)'));
 };
 el.salinLog.onclick = async () => {
   try { await navigator.clipboard.writeText(elLog.value); el.salinLog.textContent = 'Tersalin ✓'; }
@@ -653,6 +724,7 @@ el.salinLog.onclick = async () => {
   setTimeout(() => (el.salinLog.textContent = 'Salin log'), 1500);
 };
 
+if (diDalamAplikasi) $('peringatanAplikasi').classList.remove('tersembunyi');
 tampilkanDaftar();
 </script>
 </body>

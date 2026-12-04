@@ -49,7 +49,10 @@ Untuk setiap video baru pakai skill **`gaya-ustad-taysir`** (gaya edit "Ustad Ta
 - Lingkungan Claude Code ini tidak menyimpan instalasi antar-sesi: ulangi pemasangan `onnxruntime-node` bila perlu.
 
 ## AutoKlip (proyek terpisah: editor penyambung klip untuk Gemini Canvas)
-- `autoklip/tahap1-uji-mesin.html` = Tahap 1 (uji mesin sambung 2–4 klip → MP4). Satu file HTML.
+- Arah produk (diputuskan pemilik 4 Des 2026): AutoKlip = editor otomatis **1 video mentah → video hasil edit profesional** (orang bicara/podcast/video Flow); menyambung beberapa klip = fitur tambahan.
+- Alur kerja seperti Sugi: temuan diberi nomor **AK** (AK1, AK2, …), dijelaskan + diusulkan, dikerjakan setelah pemilik bilang "kerjakan". Selesai: AK1, AK3, AK4, AK6 (AK2 bukan bug). Terbuka: AK5 (aplikasi Gemini memblokir semua cara simpan: unduh, share, tab baru, menu Download video; v3 menambah "Coba cara simpan lain"; cek lewat Chrome gemini.google.com belum dilakukan).
+- `autoklip/tahap1-uji-mesin.html` = Tahap 1 (uji mesin, 1–4 video → MP4), versi v3. Satu file HTML.
+- Hasil di HP pemilik (Android 16, aplikasi Gemini, WebView Chrome 158): Cara A lolos (2×41 dtk HEVC → MP4 H.264/AAC 80,8 dtk dalam 24–27 dtk, selisih durasi 0,000). Cara B: perekam MP4 avc1 didukung; v2 gagal di klip 2 karena aturan sentuhan (diperbaiki v3, AK4).
 - Cara uji seperti Sugi: Canvas hanya diberi `autoklip/pemanggil-tahap1.html` (±50 baris) yang mengambil aplikasi dari `raw.githubusercontent.com/elhabsyihauto-ai/AutoEditing-videos/ccr-6e478e83-vie11q/...` (repo publik) dan menjalankan script lewat `textContent` (tanpa `document.write`). Perbaikan cukup di-push; Canvas tidak perlu dibuat ulang (cache raw GitHub ±5 menit). AutoKlip tidak memanggil AI, jadi pemanggil tidak perlu penanda AI.
 - Cara A: WebCodecs + Mediabunny 1.66.5 (MPL-2.0, dari CDN jsDelivr `+esm`); AAC cadangan `@mediabunny/aac-encoder` bila HP tidak punya AAC bawaan. Cara B (cadangan otomatis): canvas + MediaRecorder.
 - Diuji di Chromium headless: 3 klip (720p + 1080p/44,1 kHz mono) → MP4 H.264/AAC 25,003 dtk (target 25,000), sambungan tanpa frame hitam, audio sinkron. Belum diuji di HP/Gemini Canvas.
