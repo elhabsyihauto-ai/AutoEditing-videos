@@ -3,9 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Generator Slide — Tahap 1: Uji Mesin (v1.2)</title>
+<title>Generator Slide — Tahap 1: Uji Mesin (v1.3)</title>
 <!--
   Generator Slide — Tahap 1 (uji mesin) v1.1. Ditulis dari nol.
+  v1.3: tombol Salin log diperbaiki (salin lewat kotak teks + kotak teks tampil untuk salin manual + bagikan log).
   v1.2: tepi hitam di gambar 1 diperbaiki (zoom dasar 1.04); 3 suara dibuat bersamaan; narasi contoh dipendekkan (≤4 detik).
   v1.1: dimuat lewat pemanggil Canvas (pemanggil.html) dari GitHub; apiKey diambil dari pemanggil.
   Pustaka luar (dimuat dari CDN saat Render):
@@ -38,7 +39,7 @@
 </style>
 </head>
 <body>
-<h1>Generator Slide — Tahap 1: Uji Mesin <small>v1.2</small></h1>
+<h1>Generator Slide — Tahap 1: Uji Mesin <small>v1.3</small></h1>
 
 <div class="box">
   <h2>1. Gambar (3 adegan)</h2>
@@ -100,6 +101,11 @@
     <button class="sec" id="btnSalin">Salin log</button>
   </div>
   <div id="log"></div>
+  <div id="salinBox" style="display:none;margin-top:8px">
+    <div class="meta" id="salinInfo"></div>
+    <textarea id="salinTeks" rows="8" readonly style="font:12px ui-monospace,monospace"></textarea>
+    <button class="sec" id="btnBagiLog">Bagikan log (WhatsApp, dll.)</button>
+  </div>
   <details style="margin-top:8px"><summary>Kunci API (opsional, hanya bila dibuka di luar Gemini Canvas)</summary>
     <input id="key" type="password" placeholder="Kosongkan bila di Gemini Canvas">
   </details>
@@ -109,7 +115,7 @@
 "use strict";
 // ================= Pengaturan =================
 var apiKey = window.apiKey || ""; // Diisi otomatis oleh Gemini Canvas (penanda AI ada di pemanggil).
-const VERSI = "Tahap 1 · v1.2";
+const VERSI = "Tahap 1 · v1.3";
 const W = 720, H = 1280, FPS = 30, SR = 48000;
 const GAYA = "children's storybook illustration, soft watercolor painting, warm gentle colors, clean soft outlines, simple background";
 const SUDUT = ["wide establishing shot, full body, village scenery", "medium shot, character walking through a small market", "close-up shot of the character's happy face, holding a big fish"];
@@ -714,13 +720,41 @@ document.getElementById("btnRingkas").onclick = () => {
   log("   Pustaka mp4-muxer dari CDN: " + report.muxerCDN);
   log("4) Unduh: " + report.unduh);
 };
-document.getElementById("btnSalin").onclick = async () => {
+document.getElementById("btnSalin").onclick = (ev) => {
+  const btn = ev.target;
   const txt = logEl.innerText;
-  try { await navigator.clipboard.writeText(txt); log("Log disalin", "i"); }
-  catch (e) {
-    const r = document.createRange(); r.selectNodeContents(logEl);
-    const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r);
-    log("Salin otomatis diblokir: teks log sudah diblok, tekan lama → Salin", "w");
+  const ta = document.getElementById("salinTeks");
+  const box = document.getElementById("salinBox");
+  const info = document.getElementById("salinInfo");
+  ta.value = txt;
+  box.style.display = "block";
+  // Cara 1: salin lewat kotak teks (harus langsung saat tombol ditekan)
+  let ok = false;
+  try { ta.focus(); ta.select(); ta.setSelectionRange(0, txt.length); ok = document.execCommand("copy"); } catch (e) {}
+  if (ok) {
+    info.textContent = "✅ Log tersalin. Tempel di percakapan Claude. (Kotak di bawah ini cadangan bila ternyata kosong saat ditempel.)";
+    btn.textContent = "Tersalin ✓"; setTimeout(() => btn.textContent = "Salin log", 2000);
+    return;
+  }
+  // Cara 2: clipboard modern
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(() => {
+      info.textContent = "✅ Log tersalin. Tempel di percakapan Claude.";
+      btn.textContent = "Tersalin ✓"; setTimeout(() => btn.textContent = "Salin log", 2000);
+    }).catch(() => {
+      info.textContent = "Salin otomatis diblokir Canvas. Tekan lama teks di kotak bawah → Pilih semua → Salin. Atau pakai tombol Bagikan log.";
+    });
+  } else {
+    info.textContent = "Salin otomatis tidak tersedia. Tekan lama teks di kotak bawah → Pilih semua → Salin. Atau pakai tombol Bagikan log.";
+  }
+};
+document.getElementById("btnBagiLog").onclick = async () => {
+  const txt = document.getElementById("salinTeks").value;
+  try {
+    if (!navigator.share) throw new Error("menu Bagikan tidak tersedia di Canvas");
+    await navigator.share({ title: "Log Generator Slide", text: txt });
+  } catch (e) {
+    document.getElementById("salinInfo").textContent = "Bagikan gagal (" + e.message + "). Tekan lama teks di kotak → Pilih semua → Salin.";
   }
 };
 
