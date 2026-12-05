@@ -70,3 +70,4 @@ Setelah lolos: uji durasi 1, 3, dan 5 menit, lalu bangun Papan cerita dan tampil
 - Render: Cara A (WebCodecs H.264 avc1.42001f + AAC mp4a.40.2 + mp4-muxer dari jsDelivr) JALAN: 400 frame dalam 2,6 s.
 - Canvas: `navigator.share` tidak ada; `navigator.clipboard` diblokir (v1.3 pakai execCommand + kotak teks).
 - Belum terbukti: video DENGAN suara diputar di Galeri, unggah TikTok, file benar-benar masuk folder Download.
+- Unduh (v1.5): di aplikasi Gemini (Android WebView, UA berisi "; wv)") tombol unduh tidak menyimpan file. Di **Chrome → gemini.google.com** tombol "Unduh ke HP" BERHASIL (4,49 MB, notifikasi "download selesai"). v1.6 menampilkan peringatan otomatis bila dibuka di aplikasi Gemini. Di Chrome, `navigator.share` tersedia.

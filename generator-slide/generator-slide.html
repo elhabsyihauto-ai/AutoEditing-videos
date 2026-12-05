@@ -3,9 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Generator Slide — Tahap 1: Uji Mesin (v1.5)</title>
+<title>Generator Slide — Tahap 1: Uji Mesin (v1.6)</title>
 <!--
   Generator Slide — Tahap 1 (uji mesin) v1.1. Ditulis dari nol.
+  v1.6: deteksi aplikasi Gemini (WebView) → peringatan "unduh lewat Chrome di gemini.google.com".
   v1.5: pratinjau menampilkan gambar pertama (bukan hitam); tombol uji unduh cara 2 (data URL) dan cara 3 (klik otomatis).
   v1.4: model gambar Gemini dicoba dulu (Imagen ditolak 401 di Canvas); tombol Bagikan disembunyikan bila tidak didukung.
   v1.3: tombol Salin log diperbaiki (salin lewat kotak teks + kotak teks tampil untuk salin manual + bagikan log).
@@ -41,8 +42,12 @@
 </style>
 </head>
 <body>
-<h1>Generator Slide — Tahap 1: Uji Mesin <small>v1.5</small></h1>
+<h1>Generator Slide — Tahap 1: Uji Mesin <small>v1.6</small></h1>
 
+<div class="box" id="wvNote" style="display:none;background:#fff6d6;border-color:#e6c15a">
+  ⚠️ Anda membuka lewat <b>aplikasi Gemini</b>. Di sini video bisa dibuat, tetapi <b>tidak bisa diunduh</b>.
+  Untuk mengunduh: buka <b>Chrome</b> → <b>gemini.google.com</b> → buka percakapan dan Canvas ini.
+</div>
 <div class="box">
   <h2>1. Gambar (3 adegan)</h2>
   <label>Deskripsi tokoh (sama untuk semua gambar)</label>
@@ -119,7 +124,7 @@
 "use strict";
 // ================= Pengaturan =================
 var apiKey = window.apiKey || ""; // Diisi otomatis oleh Gemini Canvas (penanda AI ada di pemanggil).
-const VERSI = "Tahap 1 · v1.5";
+const VERSI = "Tahap 1 · v1.6";
 const W = 720, H = 1280, FPS = 30, SR = 48000;
 const GAYA = "children's storybook illustration, soft watercolor painting, warm gentle colors, clean soft outlines, simple background";
 const SUDUT = ["wide establishing shot, full body, village scenery", "medium shot, character walking through a small market", "close-up shot of the character's happy face, holding a big fish"];
@@ -687,6 +692,7 @@ function showResult(blob) {
   a.onclick = () => { report.unduh = "tombol unduh ditekan (cek apakah file muncul di folder Download)"; log("Unduh: tautan unduhan dipicu (uji-mesin." + ext + ")"); };
   document.getElementById("dlInfo").innerHTML = "File tersimpan di folder <b>Download</b> HP (buka aplikasi <i>File Saya / Files</i> → <i>Download</i>). Nama file: <b>uji-mesin." + ext + "</b>. Bila tombol Unduh tidak bereaksi, coba tombol cadangan.";
   document.getElementById("hasilBox").style.display = "block";
+  if (IS_WV) { document.getElementById("dlInfo").innerHTML = "⚠️ Di aplikasi Gemini tombol Unduh tidak menyimpan file. Buka <b>Chrome → gemini.google.com</b>, buka Canvas ini, lalu render dan unduh di sana."; log("Terdeteksi aplikasi Gemini (WebView): unduhan tidak didukung, pakai Chrome.", "w"); }
 }
 document.getElementById("btnShare").onclick = async () => {
   if (!lastBlob) return;
@@ -787,6 +793,8 @@ document.getElementById("btnBagiLog").onclick = async () => {
 };
 
 // ================= Mulai =================
+const IS_WV = /; wv\)/.test(navigator.userAgent);
+if (IS_WV) document.getElementById("wvNote").style.display = "block";
 if (!navigator.share) { document.getElementById("btnShare").style.display = "none"; document.getElementById("btnBagiLog").style.display = "none"; }
 renderScenes();
 log("Generator Slide " + VERSI + (window.SG_PEMANGGIL ? " · dimuat lewat pemanggil dari " + window.SG_PEMANGGIL : " · dibuka langsung") + ". Siap. Urutan uji: Buat 3 gambar → Buat suara → Render → Unduh → Ringkasan.", "i");
