@@ -63,3 +63,10 @@ Setelah lolos: uji durasi 1, 3, dan 5 menit, lalu bangun Papan cerita dan tampil
 - Pemanggil sekarang menunjuk cabang `ccr-9599f8c6-4gzy7y` (konstanta `CABANG`). Pindah ke `main` hanya setelah pemilik setuju; lalu ubah `CABANG` dan pemilik membuat ulang Canvas.
 - GitHub raw menyimpan salinan lama ±5 menit setelah unggah. Versi tampil di judul dan baris pertama log.
 - Perintah ke Gemini: "Buat Canvas HTML dengan kode di bawah ini PERSIS apa adanya. Jangan ubah, jangan perbaiki, jangan tambah apa pun. Langsung tampilkan." + isi pemanggil. Pakai percakapan Gemini baru.
+
+## Hasil uji Tahap 1 di HP pemilik (5 Des 2026, Android 16, Chrome 158 WebView, v1.1)
+- AI gambar: `gemini-2.5-flash-image-preview` JALAN (±11 s/gambar, 768×1376). Imagen 3/4 ditolak HTTP 401 di Canvas.
+- Suara AI: `gemini-2.5-flash-preview-tts` JALAN (PCM 24 kHz, 18–32 s proses per kalimat bila berurutan; v1.2 membuatnya bersamaan).
+- Render: Cara A (WebCodecs H.264 avc1.42001f + AAC mp4a.40.2 + mp4-muxer dari jsDelivr) JALAN: 400 frame dalam 2,6 s.
+- Canvas: `navigator.share` tidak ada; `navigator.clipboard` diblokir (v1.3 pakai execCommand + kotak teks).
+- Belum terbukti: video DENGAN suara diputar di Galeri, unggah TikTok, file benar-benar masuk folder Download.
