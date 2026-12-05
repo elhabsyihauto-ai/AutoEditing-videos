@@ -33,7 +33,7 @@ Produk publik (akan dijual), berdiri sendiri. Nama produk belum ditentukan (seme
 6. Pilihan teks subtitle: sama dengan narasi (bawaan), kata kunci saja, tulis sendiri per adegan, atau tanpa subtitle. Adegan dialog: nama tokoh boleh ditampilkan/disembunyikan. Subtitle bisa diperbaiki sebelum render.
 7. Batas berdasarkan DURASI, bukan jumlah gambar. Render ditulis bertahap (tidak ditumpuk di memori) agar video panjang aman.
 
-## TAHAP 1 (kerjakan sekarang): uji mesin
+## TAHAP 1: uji mesin — ✅ LOLOS (5 Des 2026, v1.8)
 Tujuan: membuktikan bagian paling berisiko jalan di Gemini Canvas di HP. Belum perlu tampilan cantik.
 
 Satu layar polos:
@@ -74,3 +74,4 @@ Setelah lolos: uji durasi 1, 3, dan 5 menit, lalu bangun Papan cerita dan tampil
 - Suara (v1.6, aplikasi Gemini): pemilik melaporkan video hasil Cara A **tanpa suara** di pratinjau. Penyebab belum pasti. v1.7 menambah cek otomatis: kekerasan suara gabungan, info encoder AAC (description ada/tidak), dan membaca ulang suara dari file MP4 (decodeAudioData); bila file bisu → otomatis Cara B (MediaRecorder).
 - v1.7 di Chrome (Android 10 UA): encoder AAC description 2 byte, **cek suara di dalam file MP4: ADA SUARA** (puncak 0,85). Jadi Cara A memang menyimpan suara. Suara 3 gagal HTTP 401 setelah ±60 s (sementara?) dan pro-tts 403 → v1.8 mencoba ulang 401, membuang pro-tts, Buat suara hanya membuat yang belum ada, Render ditahan saat suara masih dibuat.
 - v1.8: pemilik memastikan **video unduhan bersuara** saat diputar. Tahap 1 hampir lolos; tinggal konfirmasi unggah TikTok.
+- ✅ Video berhasil diunggah ke TikTok (5 Des 2026). **Tahap 1 LOLOS.** Berikutnya: uji durasi 1/3/5 menit, lalu Papan cerita + tampilan lengkap.
