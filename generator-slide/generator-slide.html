@@ -3,9 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Generator Slide — Tahap 1: Uji Mesin (v1.4)</title>
+<title>Generator Slide — Tahap 1: Uji Mesin (v1.5)</title>
 <!--
   Generator Slide — Tahap 1 (uji mesin) v1.1. Ditulis dari nol.
+  v1.5: pratinjau menampilkan gambar pertama (bukan hitam); tombol uji unduh cara 2 (data URL) dan cara 3 (klik otomatis).
   v1.4: model gambar Gemini dicoba dulu (Imagen ditolak 401 di Canvas); tombol Bagikan disembunyikan bila tidak didukung.
   v1.3: tombol Salin log diperbaiki (salin lewat kotak teks + kotak teks tampil untuk salin manual + bagikan log).
   v1.2: tepi hitam di gambar 1 diperbaiki (zoom dasar 1.04); 3 suara dibuat bersamaan; narasi contoh dipendekkan (≤4 detik).
@@ -40,7 +41,7 @@
 </style>
 </head>
 <body>
-<h1>Generator Slide — Tahap 1: Uji Mesin <small>v1.4</small></h1>
+<h1>Generator Slide — Tahap 1: Uji Mesin <small>v1.5</small></h1>
 
 <div class="box">
   <h2>1. Gambar (3 adegan)</h2>
@@ -89,6 +90,8 @@
   <div class="row" style="margin-top:8px">
     <a id="dl" download="uji-mesin.mp4"><button type="button">Unduh ke HP</button></a>
     <button id="btnShare" class="sec">Bagikan / simpan (cadangan)</button>
+    <button id="btnDl2" class="sec">Unduh cara 2</button>
+    <button id="btnDl3" class="sec">Unduh cara 3</button>
     <button id="btnTab" class="sec">Buka di tab baru (cadangan)</button>
   </div>
   <div class="meta" id="dlInfo"></div>
@@ -116,7 +119,7 @@
 "use strict";
 // ================= Pengaturan =================
 var apiKey = window.apiKey || ""; // Diisi otomatis oleh Gemini Canvas (penanda AI ada di pemanggil).
-const VERSI = "Tahap 1 · v1.4";
+const VERSI = "Tahap 1 · v1.5";
 const W = 720, H = 1280, FPS = 30, SR = 48000;
 const GAYA = "children's storybook illustration, soft watercolor painting, warm gentle colors, clean soft outlines, simple background";
 const SUDUT = ["wide establishing shot, full body, village scenery", "medium shot, character walking through a small market", "close-up shot of the character's happy face, holding a big fish"];
@@ -674,7 +677,10 @@ function showResult(blob) {
   const ext = blob.type.includes("webm") ? "webm" : "mp4";
   const v = document.getElementById("preview");
   v.src = lastUrl;
-  v.onloadedmetadata = () => log("Pratinjau terbaca: durasi " + v.duration.toFixed(2) + " s, " + v.videoWidth + "×" + v.videoHeight);
+  v.onloadedmetadata = () => {
+    log("Pratinjau terbaca: durasi " + v.duration.toFixed(2) + " s, " + v.videoWidth + "×" + v.videoHeight);
+    try { v.currentTime = 0.05; } catch (e) {} // tampilkan gambar pertama, bukan layar hitam
+  };
   v.onerror = () => log("Pratinjau tidak bisa memutar file ini", "e");
   const a = document.getElementById("dl");
   a.href = lastUrl; a.download = "uji-mesin." + ext;
@@ -692,6 +698,28 @@ document.getElementById("btnShare").onclick = async () => {
     report.unduh = "BISA lewat menu Bagikan";
     log("Bagikan berhasil dibuka", "i");
   } catch (e) { log("Bagikan gagal: " + e.message, "e"); }
+};
+// Uji unduh cara 2: tautan data: (isi video ditulis langsung di alamat)
+document.getElementById("btnDl2").onclick = () => {
+  if (!lastBlob) return;
+  log("Unduh cara 2: menyiapkan tautan data (" + (lastBlob.size / 1048576).toFixed(1) + " MB)…");
+  const fr = new FileReader();
+  fr.onload = () => {
+    const a = document.createElement("a");
+    a.href = fr.result; a.download = "uji-mesin-2." + (lastBlob.type.includes("webm") ? "webm" : "mp4");
+    document.body.appendChild(a); a.click(); a.remove();
+    log("Unduh cara 2: dipicu (uji-mesin-2). Cek folder Download.");
+  };
+  fr.onerror = () => log("Unduh cara 2 gagal membaca video", "e");
+  fr.readAsDataURL(lastBlob);
+};
+// Uji unduh cara 3: tautan baru diklik otomatis dengan target _blank
+document.getElementById("btnDl3").onclick = () => {
+  if (!lastUrl) return;
+  const a = document.createElement("a");
+  a.href = lastUrl; a.download = "uji-mesin-3." + (lastBlob.type.includes("webm") ? "webm" : "mp4"); a.target = "_blank"; a.rel = "noopener";
+  document.body.appendChild(a); a.click(); a.remove();
+  log("Unduh cara 3: dipicu (uji-mesin-3). Cek folder Download.");
 };
 document.getElementById("btnTab").onclick = () => {
   if (!lastUrl) return;
