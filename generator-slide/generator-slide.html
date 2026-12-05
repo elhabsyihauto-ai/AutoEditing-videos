@@ -3,9 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Generator Slide — Tahap 1: Uji Mesin (v1.1)</title>
+<title>Generator Slide — Tahap 1: Uji Mesin (v1.2)</title>
 <!--
   Generator Slide — Tahap 1 (uji mesin) v1.1. Ditulis dari nol.
+  v1.2: tepi hitam di gambar 1 diperbaiki (zoom dasar 1.04); 3 suara dibuat bersamaan; narasi contoh dipendekkan (≤4 detik).
   v1.1: dimuat lewat pemanggil Canvas (pemanggil.html) dari GitHub; apiKey diambil dari pemanggil.
   Pustaka luar (dimuat dari CDN saat Render):
     - mp4-muxer 5.2.2 oleh Vanilagy — lisensi MIT — https://github.com/Vanilagy/mp4-muxer
@@ -37,7 +38,7 @@
 </style>
 </head>
 <body>
-<h1>Generator Slide — Tahap 1: Uji Mesin <small>v1.1</small></h1>
+<h1>Generator Slide — Tahap 1: Uji Mesin <small>v1.2</small></h1>
 
 <div class="box">
   <h2>1. Gambar (3 adegan)</h2>
@@ -108,15 +109,15 @@
 "use strict";
 // ================= Pengaturan =================
 var apiKey = window.apiKey || ""; // Diisi otomatis oleh Gemini Canvas (penanda AI ada di pemanggil).
-const VERSI = "Tahap 1 · v1.1";
+const VERSI = "Tahap 1 · v1.2";
 const W = 720, H = 1280, FPS = 30, SR = 48000;
 const GAYA = "children's storybook illustration, soft watercolor painting, warm gentle colors, clean soft outlines, simple background";
 const SUDUT = ["wide establishing shot, full body, village scenery", "medium shot, character walking through a small market", "close-up shot of the character's happy face, holding a big fish"];
 const AKSI = ["standing in front of a small cozy village house in the morning", "running happily to a traditional market", "smiling proudly with a big fish"];
 const NARASI = [
-  "Di sebuah desa kecil, hiduplah kucing oranye bernama Oyen.",
-  "Setiap pagi, Oyen berlari ke pasar mencari ikan segar.",
-  "Hari ini, Oyen pulang membawa ikan paling besar!"
+  "Ini Oyen, kucing oranye dari desa.",
+  "Tiap pagi, Oyen lari ke pasar.",
+  "Hari ini, ikannya paling besar!"
 ];
 const IMG_MODELS = [
   { model: "imagen-4.0-generate-001", type: "imagen" },
@@ -325,28 +326,27 @@ document.getElementById("btnSuara").onclick = async (ev) => {
   const voice = document.getElementById("voice").value;
   log("=== Membuat suara AI Gemini (suara " + voice + ") ===", "i");
   let ok = 0;
-  try {
-    for (let i = 0; i < 3; i++) {
-      const text = scenes[i].text.trim();
-      if (!text) { log("Adegan " + (i + 1) + " kosong, dilewati", "w"); continue; }
-      const list = workingTts ? [workingTts, ...TTS_MODELS.filter(m => m !== workingTts)] : TTS_MODELS;
-      let done = false;
-      for (const m of list) {
-        try {
-          log("Suara " + (i + 1) + ": coba model " + m + "…");
-          const t0 = performance.now();
-          scenes[i].audio = await tts(m, text, voice);
-          scenes[i].audioSrc = "AI " + voice;
-          workingTts = m;
-          log("Suara " + (i + 1) + " BERHASIL: durasi " + scenes[i].audio.duration.toFixed(2) + " s (" + ((performance.now() - t0) / 1000).toFixed(1) + " s proses)", "i");
-          done = true; ok++;
-          break;
-        } catch (e) { log("  gagal (" + m + "): " + e.message, "e"); }
-      }
-      if (!done) log("Suara " + (i + 1) + " gagal. Cadangan: unggah file suara (rekaman/MP3).", "e");
-      updateMeta();
+  log("3 suara dibuat bersamaan (lebih cepat)…");
+  async function satu(i) {
+    const text = scenes[i].text.trim();
+    if (!text) { log("Adegan " + (i + 1) + " kosong, dilewati", "w"); return; }
+    const list = workingTts ? [workingTts, ...TTS_MODELS.filter(m => m !== workingTts)] : TTS_MODELS;
+    for (const m of list) {
+      try {
+        log("Suara " + (i + 1) + ": coba model " + m + "…");
+        const t0 = performance.now();
+        scenes[i].audio = await tts(m, text, voice);
+        scenes[i].audioSrc = "AI " + voice;
+        workingTts = m;
+        log("Suara " + (i + 1) + " BERHASIL: durasi " + scenes[i].audio.duration.toFixed(2) + " s (" + ((performance.now() - t0) / 1000).toFixed(1) + " s proses)", "i");
+        ok++; updateMeta();
+        return;
+      } catch (e) { log("  Suara " + (i + 1) + " gagal (" + m + "): " + e.message, "e"); }
     }
-  } finally { btn.disabled = false; }
+    log("Suara " + (i + 1) + " gagal. Cadangan: unggah file suara (rekaman/MP3).", "e");
+  }
+  try { await Promise.all([0, 1, 2].map(satu)); }
+  finally { btn.disabled = false; updateMeta(); }
   report.suara = ok === 3 ? "BISA — model " + workingTts : ok > 0 ? "SEBAGIAN (" + ok + "/3)" : "TIDAK BISA (lihat error). Catatan: suara bawaan browser (speechSynthesis) tidak bisa direkam ke video, jadi cadangannya unggah file suara.";
   log("Hasil uji suara: " + report.suara, ok === 3 ? "i" : "w");
 };
@@ -425,7 +425,7 @@ function drawImageLayer(i, p, alpha) {
     const cover = Math.max(W / iw, H / ih);
     const e = ease(Math.min(1, Math.max(0, p)));
     const zoomIn = i % 2 === 0;
-    const z = zoomIn ? 1.0 + 0.10 * e : 1.10 - 0.10 * e;     // zoom pelan
+    const z = zoomIn ? 1.04 + 0.08 * e : 1.12 - 0.08 * e;    // zoom pelan; min 1.04 agar geser tidak memperlihatkan tepi hitam
     const panX = (i % 3 - 1) * 18 * (e - 0.5);               // geser pelan
     ctx.translate(W / 2 + panX, H / 2);
     ctx.scale(cover * z, cover * z);
@@ -629,7 +629,8 @@ document.getElementById("btnRender").onclick = async (ev) => {
   log("=== Render dimulai ===", "i");
   try {
     if (scenes.some(s => !s.img)) log("Ada adegan tanpa gambar → dipakai latar warna pengganti", "w");
-    if (scenes.some(s => !s.audio)) log("Ada adegan tanpa suara → durasi ditebak dari jumlah kata (video tanpa suara di adegan itu)", "w");
+    if (scenes.every(s => !s.audio)) log("PERHATIAN: belum ada suara sama sekali → video akan BISU. Tekan 'Buat suara' dulu dan tunggu sampai 3 suara BERHASIL.", "e");
+    else if (scenes.some(s => !s.audio)) log("Ada adegan tanpa suara → durasi ditebak dari jumlah kata (video tanpa suara di adegan itu)", "w");
     const tl = buildTimeline();
     log("Linimasa: " + tl.items.map(it => "A" + (it.i + 1) + " " + it.start.toFixed(2) + "→" + (it.start + it.dur).toFixed(2) + " s").join(" | ") + " · total " + tl.total.toFixed(2) + " s");
     const mixed = await mixAudio(tl);
