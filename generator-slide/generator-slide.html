@@ -3,9 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Generator Slide — Tahap 1: Uji Mesin</title>
+<title>Generator Slide — Tahap 1: Uji Mesin (v1.1)</title>
 <!--
-  Generator Slide — Tahap 1 (uji mesin). Ditulis dari nol.
+  Generator Slide — Tahap 1 (uji mesin) v1.1. Ditulis dari nol.
+  v1.1: dimuat lewat pemanggil Canvas (pemanggil.html) dari GitHub; apiKey diambil dari pemanggil.
   Pustaka luar (dimuat dari CDN saat Render):
     - mp4-muxer 5.2.2 oleh Vanilagy — lisensi MIT — https://github.com/Vanilagy/mp4-muxer
   Selebihnya memakai fitur bawaan browser (WebCodecs, Web Audio, MediaRecorder, Canvas).
@@ -36,7 +37,7 @@
 </style>
 </head>
 <body>
-<h1>Generator Slide — Tahap 1: Uji Mesin</h1>
+<h1>Generator Slide — Tahap 1: Uji Mesin <small>v1.1</small></h1>
 
 <div class="box">
   <h2>1. Gambar (3 adegan)</h2>
@@ -106,7 +107,8 @@
 <script>
 "use strict";
 // ================= Pengaturan =================
-const apiKey = ""; // Di Gemini Canvas kunci diisi otomatis oleh Canvas.
+var apiKey = window.apiKey || ""; // Diisi otomatis oleh Gemini Canvas (penanda AI ada di pemanggil).
+const VERSI = "Tahap 1 · v1.1";
 const W = 720, H = 1280, FPS = 30, SR = 48000;
 const GAYA = "children's storybook illustration, soft watercolor painting, warm gentle colors, clean soft outlines, simple background";
 const SUDUT = ["wide establishing shot, full body, village scenery", "medium shot, character walking through a small market", "close-up shot of the character's happy face, holding a big fish"];
@@ -700,6 +702,7 @@ async function cekKemampuan() {
   log("MediaRecorder: " + (window.MediaRecorder ? "ada; MP4=" + MediaRecorder.isTypeSupported("video/mp4") + ", WEBM=" + MediaRecorder.isTypeSupported("video/webm") : "TIDAK ada"));
   log("Berbagi file (navigator.share): " + (navigator.canShare ? "ada" : "tidak ada"));
   log("Di dalam iframe (Canvas): " + (window.self !== window.top ? "ya" : "tidak"));
+  log("Pembungkus AI Canvas pada fetch: " + (/\[native code\]/.test(String(window.fetch)) ? "TIDAK terpasang (fetch asli) — AI mungkin ditolak 403" : "terpasang"));
 }
 document.getElementById("btnCek").onclick = cekKemampuan;
 document.getElementById("btnRingkas").onclick = () => {
@@ -722,7 +725,7 @@ document.getElementById("btnSalin").onclick = async () => {
 
 // ================= Mulai =================
 renderScenes();
-log("Siap. Urutan uji: Buat 3 gambar → Buat suara → Render → Unduh → Ringkasan.", "i");
+log("Generator Slide " + VERSI + (window.SG_PEMANGGIL ? " · dimuat lewat pemanggil dari " + window.SG_PEMANGGIL : " · dibuka langsung") + ". Siap. Urutan uji: Buat 3 gambar → Buat suara → Render → Unduh → Ringkasan.", "i");
 cekKemampuan();
 </script>
 </body>

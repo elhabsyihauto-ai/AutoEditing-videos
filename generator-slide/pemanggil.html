@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Generator Slide</title>
+<!-- Pemanggil Generator Slide v1: memuat aplikasi dari GitHub. Tempel PERSIS apa adanya ke Gemini Canvas. -->
+</head>
+<body style="margin:0;font-family:system-ui,Roboto,sans-serif;background:#f4f4f6">
+<div id="sg-muat" style="padding:40px 20px;text-align:center;color:#444">Memuat Generator Slide…</div>
+<script>
+/* Penanda AI: Gemini Canvas hanya mengizinkan AI bila kode Canvas sendiri menyebut alamat AI Gemini. Jangan dihapus. */
+var apiKey = "";
+var GEMINI_API = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=" + apiKey;
+var GEMINI_TTS = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=" + apiKey;
+var GEMINI_IMG = "https://generativelanguage.googleapis.com/v1beta/models/imagen-4.0-generate-001:predict?key=" + apiKey;
+
+(function () {
+  var PEMILIK = "elhabsyihauto-ai", REPO = "AutoEditing-videos";
+  var CABANG = "ccr-9599f8c6-4gzy7y";
+  var JALUR = "generator-slide/generator-slide.html";
+  var SUMBER = [
+    "https://raw.githubusercontent.com/" + PEMILIK + "/" + REPO + "/" + CABANG + "/" + JALUR,
+    "https://cdn.jsdelivr.net/gh/" + PEMILIK + "/" + REPO + "@" + CABANG + "/" + JALUR
+  ];
+  var galat = [];
+
+  function pesan(teks) { document.getElementById("sg-muat").textContent = teks; }
+
+  function ambil(i) {
+    if (i >= SUMBER.length) {
+      var box = document.getElementById("sg-muat");
+      box.textContent = "Gagal memuat aplikasi dari GitHub. Periksa internet, lalu coba lagi. (" + galat.join(" | ") + ") ";
+      var b = document.createElement("button");
+      b.textContent = "Coba lagi";
+      b.style.cssText = "font-size:16px;padding:10px 16px;margin-top:12px";
+      b.onclick = function () { galat = []; pesan("Memuat Generator Slide…"); ambil(0); };
+      box.appendChild(document.createElement("br"));
+      box.appendChild(b);
+      return;
+    }
+    fetch(SUMBER[i], { cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.text(); })
+      .then(function (html) { pasang(html, SUMBER[i]); })
+      .catch(function (e) { galat.push((i === 0 ? "GitHub" : "jsDelivr") + ": " + e.message); ambil(i + 1); });
+  }
+
+  function pasang(html, asal) {
+    var doc = new DOMParser().parseFromString(html, "text/html");
+    if (doc.title) document.title = doc.title;
+    var gaya = doc.head.querySelectorAll("style, link[rel=stylesheet]");
+    for (var g = 0; g < gaya.length; g++) document.head.appendChild(document.importNode(gaya[g], true));
+    var skrip = Array.prototype.slice.call(doc.body.querySelectorAll("script"));
+    skrip.forEach(function (s) { s.parentNode.removeChild(s); });
+    window.SG_PEMANGGIL = asal.indexOf("jsdelivr") >= 0 ? "jsDelivr" : "GitHub";
+    document.body.removeAttribute("style");
+    document.body.innerHTML = doc.body.innerHTML;
+    jalankan(skrip, 0);
+  }
+
+  // Skrip dijalankan berurutan lewat textContent (tanpa document.write).
+  function jalankan(daftar, i) {
+    if (i >= daftar.length) return;
+    var asli = daftar[i], s = document.createElement("script");
+    if (asli.src) {
+      s.src = asli.src;
+      s.onload = s.onerror = function () { jalankan(daftar, i + 1); };
+      document.body.appendChild(s);
+    } else {
+      s.textContent = asli.textContent;
+      document.body.appendChild(s);
+      jalankan(daftar, i + 1);
+    }
+  }
+
+  ambil(0);
+})();
+</script>
+</body>
+</html>

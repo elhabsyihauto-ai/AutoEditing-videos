@@ -55,3 +55,11 @@ Ukuran berhasil:
 - Suara dan subtitle selaras dengan gambar; tidak ada jeda hitam.
 
 Setelah lolos: uji durasi 1, 3, dan 5 menit, lalu bangun Papan cerita dan tampilan lengkap.
+
+## Cara distribusi (pola pemanggil, seperti Sugi)
+- Kode aplikasi: `generator-slide/generator-slide.html` di repo publik `elhabsyihauto-ai/AutoEditing-videos`. Jangan diubah nama/jalurnya (pemanggil bergantung padanya).
+- Yang ditempel ke Gemini Canvas hanya `generator-slide/pemanggil.html`: ia mengambil aplikasi dari raw.githubusercontent.com (cadangan jsDelivr), lalu menjalankan skrip lewat `textContent` (tanpa `document.write`).
+- Pemanggil WAJIB memuat penanda AI (`var apiKey = ""` + alamat generativelanguage.googleapis.com); tanpa itu Canvas menolak AI (403). Aplikasi memakai `var apiKey = window.apiKey || ""` (jangan `const apiKey`, bentrok dengan pemanggil).
+- Pemanggil sekarang menunjuk cabang `ccr-9599f8c6-4gzy7y` (konstanta `CABANG`). Pindah ke `main` hanya setelah pemilik setuju; lalu ubah `CABANG` dan pemilik membuat ulang Canvas.
+- GitHub raw menyimpan salinan lama ±5 menit setelah unggah. Versi tampil di judul dan baris pertama log.
+- Perintah ke Gemini: "Buat Canvas HTML dengan kode di bawah ini PERSIS apa adanya. Jangan ubah, jangan perbaiki, jangan tambah apa pun. Langsung tampilkan." + isi pemanggil. Pakai percakapan Gemini baru.
