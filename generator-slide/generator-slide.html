@@ -3,9 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Generator Slide — Tahap 1: Uji Mesin (v1.6)</title>
+<title>Generator Slide — Tahap 1: Uji Mesin (v1.7)</title>
 <!--
   Generator Slide — Tahap 1 (uji mesin) v1.1. Ditulis dari nol.
+  v1.7: cek suara otomatis (suara gabungan & suara di dalam file MP4); bila file bisu → otomatis coba Cara B; tombol dengar suara gabungan.
   v1.6: deteksi aplikasi Gemini (WebView) → peringatan "unduh lewat Chrome di gemini.google.com".
   v1.5: pratinjau menampilkan gambar pertama (bukan hitam); tombol uji unduh cara 2 (data URL) dan cara 3 (klik otomatis).
   v1.4: model gambar Gemini dicoba dulu (Imagen ditolak 401 di Canvas); tombol Bagikan disembunyikan bila tidak didukung.
@@ -42,7 +43,7 @@
 </style>
 </head>
 <body>
-<h1>Generator Slide — Tahap 1: Uji Mesin <small>v1.6</small></h1>
+<h1>Generator Slide — Tahap 1: Uji Mesin <small>v1.7</small></h1>
 
 <div class="box" id="wvNote" style="display:none;background:#fff6d6;border-color:#e6c15a">
   ⚠️ Anda membuka lewat <b>aplikasi Gemini</b>. Di sini video bisa dibuat, tetapi <b>tidak bisa diunduh</b>.
@@ -86,6 +87,7 @@
   </div>
   <div class="bar"><div id="prog"></div></div>
   <div class="meta" id="progTxt"></div>
+  <div class="row"><button class="sec" id="btnMix">▶ Dengar suara gabungan</button></div>
   <canvas id="stage" width="720" height="1280"></canvas>
 </div>
 
@@ -124,7 +126,7 @@
 "use strict";
 // ================= Pengaturan =================
 var apiKey = window.apiKey || ""; // Diisi otomatis oleh Gemini Canvas (penanda AI ada di pemanggil).
-const VERSI = "Tahap 1 · v1.6";
+const VERSI = "Tahap 1 · v1.7";
 const W = 720, H = 1280, FPS = 30, SR = 48000;
 const GAYA = "children's storybook illustration, soft watercolor painting, warm gentle colors, clean soft outlines, simple background";
 const SUDUT = ["wide establishing shot, full body, village scenery", "medium shot, character walking through a small market", "close-up shot of the character's happy face, holding a big fish"];
@@ -560,7 +562,16 @@ async function renderWebCodecs(tl, mixed) {
   let encErr = null;
   const venc = new VideoEncoder({ output: (c, m) => muxer.addVideoChunk(c, m), error: e => encErr = e });
   venc.configure(vcfg);
-  const aenc = new AudioEncoder({ output: (c, m) => muxer.addAudioChunk(c, m), error: e => encErr = e });
+  let aChunks = 0, aBytes = 0, aMetaLogged = false;
+  const aenc = new AudioEncoder({ output: (c, m) => {
+    aChunks++; aBytes += c.byteLength;
+    if (!aMetaLogged && m && m.decoderConfig) {
+      aMetaLogged = true;
+      const d = m.decoderConfig.description;
+      log("Info encoder suara: " + m.decoderConfig.codec + " " + m.decoderConfig.sampleRate + " Hz, " + m.decoderConfig.numberOfChannels + " ch, description " + (d ? (d.byteLength + " byte") : "TIDAK ADA"));
+    }
+    muxer.addAudioChunk(c, m);
+  }, error: e => encErr = e });
   aenc.configure(ap.cfg);
 
   // Audio
@@ -574,7 +585,7 @@ async function renderWebCodecs(tl, mixed) {
   }
   await aenc.flush();
   if (encErr) throw encErr;
-  log("Audio selesai dienkode");
+  log("Audio selesai dienkode: " + aChunks + " potongan, " + (aBytes / 1024).toFixed(0) + " KB" + (aChunks === 0 ? " — KOSONG!" : ""), aChunks === 0 ? "e" : "");
 
   // Video
   const nFrames = Math.ceil(tl.total * FPS);
@@ -637,6 +648,36 @@ function setProg(p, txt) {
   document.getElementById("prog").style.width = (Math.min(1, p) * 100).toFixed(1) + "%";
   document.getElementById("progTxt").textContent = txt;
 }
+let lastMixed = null;
+function levelOf(buf) {
+  const d = buf.getChannelData(0);
+  let s = 0, pk = 0, n = 0;
+  for (let i = 0; i < d.length; i += 4) { const v = d[i]; s += v * v; n++; if (Math.abs(v) > pk) pk = Math.abs(v); }
+  return { rms: Math.sqrt(s / Math.max(1, n)), pk };
+}
+// Baca kembali suara dari file video yang sudah jadi, untuk membuktikan suaranya benar-benar ada.
+async function cekSuaraFile(blob) {
+  try {
+    const ab = await blob.arrayBuffer();
+    const buf = await new OfflineAudioContext(1, 1, SR).decodeAudioData(ab);
+    const lv = levelOf(buf);
+    const ok = lv.pk >= 0.01;
+    log("Cek suara DI DALAM FILE: " + buf.duration.toFixed(2) + " s, kekerasan " + lv.rms.toFixed(4) + " (puncak " + lv.pk.toFixed(2) + ") → " + (ok ? "ADA SUARA ✅" : "BISU ❌"), ok ? "i" : "e");
+    report.suaraFile = ok ? "ADA" : "BISU";
+    return { ok };
+  } catch (e) {
+    log("Cek suara di file: tidak bisa dibaca (" + e.message + ")", "e");
+    report.suaraFile = "tidak terbaca: " + e.message;
+    return { ok: false };
+  }
+}
+document.getElementById("btnMix").onclick = () => {
+  if (!lastMixed) { log("Belum ada suara gabungan. Tekan Render dulu.", "w"); return; }
+  const ac = getAC();
+  if (playing) try { playing.stop(); } catch (e) {}
+  playing = ac.createBufferSource(); playing.buffer = lastMixed; playing.connect(ac.destination); playing.start();
+  log("Memutar suara gabungan (langsung dari memori, bukan dari file video).");
+};
 document.getElementById("btnRender").onclick = async (ev) => {
   const btn = ev.target; btn.disabled = true;
   const ac = getAC(); // dibuat saat tombol ditekan (syarat browser untuk audio)
@@ -648,7 +689,9 @@ document.getElementById("btnRender").onclick = async (ev) => {
     const tl = buildTimeline();
     log("Linimasa: " + tl.items.map(it => "A" + (it.i + 1) + " " + it.start.toFixed(2) + "→" + (it.start + it.dur).toFixed(2) + " s").join(" | ") + " · total " + tl.total.toFixed(2) + " s");
     const mixed = await mixAudio(tl);
-    log("Suara digabung: " + mixed.duration.toFixed(2) + " s @ " + mixed.sampleRate + " Hz");
+    lastMixed = mixed;
+    const mixLv = levelOf(mixed);
+    log("Suara digabung: " + mixed.duration.toFixed(2) + " s @ " + mixed.sampleRate + " Hz · kekerasan " + mixLv.rms.toFixed(4) + " (puncak " + mixLv.pk.toFixed(2) + ")" + (mixLv.pk < 0.01 ? " — SUARA GABUNGAN KOSONG!" : " — ada suara"), mixLv.pk < 0.01 ? "e" : "");
     let blob = null, how = "";
     if (!document.getElementById("forceRec").checked) {
       try {
@@ -659,10 +702,18 @@ document.getElementById("btnRender").onclick = async (ev) => {
         log("Cara A gagal: " + e.message, "e");
       }
     }
+    if (blob && mixLv.pk >= 0.01) {
+      const cek = await cekSuaraFile(blob);
+      if (!cek.ok) {
+        log("Suara di file Cara A hilang/tidak terbaca → otomatis mencoba Cara B (MediaRecorder).", "w");
+        blob = null;
+      }
+    }
     if (!blob) {
       log("Cara B: canvas + MediaRecorder…");
       blob = await renderRecorder(tl, mixed, ac);
       how = "Cara B (canvas + MediaRecorder) → " + blob.type;
+      if (mixLv.pk >= 0.01) await cekSuaraFile(blob);
     }
     report.render = "JALAN — " + how + ", " + (blob.size / 1048576).toFixed(2) + " MB, " + tl.total.toFixed(1) + " s";
     setProg(1, "Selesai: " + how + " · " + (blob.size / 1048576).toFixed(2) + " MB");
@@ -752,6 +803,7 @@ document.getElementById("btnRingkas").onclick = () => {
   log("2) Suara AI Gemini dari Canvas: " + report.suara + (report.render.startsWith("JALAN") && report.suara.startsWith("BISA") ? " — dan suaranya ikut masuk ke file video (cek dengar di Galeri)" : ""));
   log("3) Pendekatan render: " + report.render);
   log("   Pustaka mp4-muxer dari CDN: " + report.muxerCDN);
+  log("   Suara di dalam file video: " + (report.suaraFile || "belum dicek"));
   log("4) Unduh: " + report.unduh);
 };
 document.getElementById("btnSalin").onclick = (ev) => {

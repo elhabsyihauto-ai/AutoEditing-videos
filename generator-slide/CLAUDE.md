@@ -71,3 +71,4 @@ Setelah lolos: uji durasi 1, 3, dan 5 menit, lalu bangun Papan cerita dan tampil
 - Canvas: `navigator.share` tidak ada; `navigator.clipboard` diblokir (v1.3 pakai execCommand + kotak teks).
 - Belum terbukti: video DENGAN suara diputar di Galeri, unggah TikTok, file benar-benar masuk folder Download.
 - Unduh (v1.5): di aplikasi Gemini (Android WebView, UA berisi "; wv)") tombol unduh tidak menyimpan file. Di **Chrome → gemini.google.com** tombol "Unduh ke HP" BERHASIL (4,49 MB, notifikasi "download selesai"). v1.6 menampilkan peringatan otomatis bila dibuka di aplikasi Gemini. Di Chrome, `navigator.share` tersedia.
+- Suara (v1.6, aplikasi Gemini): pemilik melaporkan video hasil Cara A **tanpa suara** di pratinjau. Penyebab belum pasti. v1.7 menambah cek otomatis: kekerasan suara gabungan, info encoder AAC (description ada/tidak), dan membaca ulang suara dari file MP4 (decodeAudioData); bila file bisu → otomatis Cara B (MediaRecorder).
