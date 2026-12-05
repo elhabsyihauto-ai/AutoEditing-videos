@@ -3,9 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Generator Slide — Tahap 1: Uji Mesin (v1.7)</title>
+<title>Generator Slide — Tahap 1: Uji Mesin (v1.8)</title>
 <!--
   Generator Slide — Tahap 1 (uji mesin) v1.1. Ditulis dari nol.
+  v1.8: HTTP 401 dicoba ulang (sering sementara di Canvas); model TTS pro dibuang (403); "Buat suara" hanya membuat yang belum ada; Render menunggu suara selesai.
   v1.7: cek suara otomatis (suara gabungan & suara di dalam file MP4); bila file bisu → otomatis coba Cara B; tombol dengar suara gabungan.
   v1.6: deteksi aplikasi Gemini (WebView) → peringatan "unduh lewat Chrome di gemini.google.com".
   v1.5: pratinjau menampilkan gambar pertama (bukan hitam); tombol uji unduh cara 2 (data URL) dan cara 3 (klik otomatis).
@@ -43,7 +44,7 @@
 </style>
 </head>
 <body>
-<h1>Generator Slide — Tahap 1: Uji Mesin <small>v1.7</small></h1>
+<h1>Generator Slide — Tahap 1: Uji Mesin <small>v1.8</small></h1>
 
 <div class="box" id="wvNote" style="display:none;background:#fff6d6;border-color:#e6c15a">
   ⚠️ Anda membuka lewat <b>aplikasi Gemini</b>. Di sini video bisa dibuat, tetapi <b>tidak bisa diunduh</b>.
@@ -126,7 +127,7 @@
 "use strict";
 // ================= Pengaturan =================
 var apiKey = window.apiKey || ""; // Diisi otomatis oleh Gemini Canvas (penanda AI ada di pemanggil).
-const VERSI = "Tahap 1 · v1.7";
+const VERSI = "Tahap 1 · v1.8";
 const W = 720, H = 1280, FPS = 30, SR = 48000;
 const GAYA = "children's storybook illustration, soft watercolor painting, warm gentle colors, clean soft outlines, simple background";
 const SUDUT = ["wide establishing shot, full body, village scenery", "medium shot, character walking through a small market", "close-up shot of the character's happy face, holding a big fish"];
@@ -141,7 +142,7 @@ const IMG_MODELS = [
   { model: "gemini-2.5-flash-image", type: "gemini" },
   { model: "imagen-4.0-generate-001", type: "imagen" }         // ditolak 401 di Canvas
 ];
-const TTS_MODELS = ["gemini-2.5-flash-preview-tts", "gemini-2.5-pro-preview-tts"];
+const TTS_MODELS = ["gemini-2.5-flash-preview-tts"]; // pro-tts ditolak 403 di Canvas
 const MUXER_URLS = [
   "https://cdn.jsdelivr.net/npm/mp4-muxer@5.2.2/build/mp4-muxer.js",
   "https://unpkg.com/mp4-muxer@5.2.2/build/mp4-muxer.js"
@@ -219,6 +220,11 @@ async function callGemini(model, method, body) {
     if (res.ok) return res.json();
     const txt = (await res.text()).slice(0, 300);
     lastErr = new Error("HTTP " + res.status + ": " + txt);
+    if (res.status === 401 && attempt < 2 && !/imagen/.test(model)) {
+      log("  " + model + " ditolak sementara (HTTP 401), coba lagi…", "w");
+      await sleep(2000 * (attempt + 1));
+      continue;
+    }
     if (res.status === 429 || res.status >= 500) {
       log("  " + model + " sibuk (HTTP " + res.status + "), coba lagi…", "w");
       await sleep(1500 * 2 ** attempt);
@@ -337,15 +343,18 @@ async function tts(model, text, voice) {
   const m = mime.match(/rate=(\d+)/);
   return pcmToAudioBuffer(bytes, m ? +m[1] : 24000);
 }
+let ttsBusy = false, lastVoice = "Kore";
 document.getElementById("btnSuara").onclick = async (ev) => {
-  const btn = ev.target; btn.disabled = true;
+  const btn = ev.target; btn.disabled = true; ttsBusy = true;
   const voice = document.getElementById("voice").value;
+  if (voice !== lastVoice) { scenes.forEach(s => { if (s.audioSrc.startsWith("AI")) { s.audio = null; s.audioSrc = ""; } }); lastVoice = voice; }
   log("=== Membuat suara AI Gemini (suara " + voice + ") ===", "i");
   let ok = 0;
   log("3 suara dibuat bersamaan (lebih cepat)…");
   async function satu(i) {
     const text = scenes[i].text.trim();
     if (!text) { log("Adegan " + (i + 1) + " kosong, dilewati", "w"); return; }
+    if (scenes[i].audio) { log("Suara " + (i + 1) + " sudah ada, dilewati (ubah teksnya untuk membuat ulang)"); ok++; return; }
     const list = workingTts ? [workingTts, ...TTS_MODELS.filter(m => m !== workingTts)] : TTS_MODELS;
     for (const m of list) {
       try {
@@ -362,7 +371,7 @@ document.getElementById("btnSuara").onclick = async (ev) => {
     log("Suara " + (i + 1) + " gagal. Cadangan: unggah file suara (rekaman/MP3).", "e");
   }
   try { await Promise.all([0, 1, 2].map(satu)); }
-  finally { btn.disabled = false; updateMeta(); }
+  finally { btn.disabled = false; ttsBusy = false; updateMeta(); }
   report.suara = ok === 3 ? "BISA — model " + workingTts : ok > 0 ? "SEBAGIAN (" + ok + "/3)" : "TIDAK BISA (lihat error). Catatan: suara bawaan browser (speechSynthesis) tidak bisa direkam ke video, jadi cadangannya unggah file suara.";
   log("Hasil uji suara: " + report.suara, ok === 3 ? "i" : "w");
 };
@@ -679,6 +688,7 @@ document.getElementById("btnMix").onclick = () => {
   log("Memutar suara gabungan (langsung dari memori, bukan dari file video).");
 };
 document.getElementById("btnRender").onclick = async (ev) => {
+  if (ttsBusy) { log("Tunggu dulu: suara masih dibuat. Render setelah log menulis 'Hasil uji suara'.", "w"); return; }
   const btn = ev.target; btn.disabled = true;
   const ac = getAC(); // dibuat saat tombol ditekan (syarat browser untuk audio)
   log("=== Render dimulai ===", "i");
